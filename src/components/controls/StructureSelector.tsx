@@ -5,6 +5,8 @@ import { STRUCTURE_META } from "../labels";
 export interface StructureSelectorProps {
   readonly value: StructureType;
   readonly onChange: (structure: StructureType) => void;
+  /** Ringkas untuk header: hanya label, tanpa tagline. */
+  readonly compact?: boolean;
 }
 
 const STRUCTURES: readonly StructureType[] = [
@@ -14,7 +16,11 @@ const STRUCTURES: readonly StructureType[] = [
   "bst",
 ];
 
-export function StructureSelector({ value, onChange }: StructureSelectorProps) {
+export function StructureSelector({
+  value,
+  onChange,
+  compact = false,
+}: StructureSelectorProps) {
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const focusTab = (index: number) => {
@@ -56,7 +62,7 @@ export function StructureSelector({ value, onChange }: StructureSelectorProps) {
     <div
       role="tablist"
       aria-label="Pilih struktur data"
-      className="flex flex-wrap gap-2 rounded-xl border border-border bg-surface p-2 shadow-sm sm:flex-nowrap"
+      className="flex items-center gap-1 overflow-x-auto"
     >
       {STRUCTURES.map((structure, index) => {
         const meta = STRUCTURE_META[structure];
@@ -77,24 +83,26 @@ export function StructureSelector({ value, onChange }: StructureSelectorProps) {
             onClick={() => onChange(structure)}
             onKeyDown={(event) => handleKeyDown(event, index)}
             className={[
-              "flex-1 basis-40 rounded-lg border px-3 py-2 text-left transition-colors sm:basis-auto",
+              "shrink-0 rounded-sm border-b-2 px-2 py-1.5 text-left transition-colors",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
               selected
-                ? "border-primary bg-primary text-on-primary shadow-sm"
-                : "border-transparent bg-surface text-ink hover:border-border-strong hover:bg-surface-muted",
+                ? "border-primary text-primary"
+                : "border-transparent text-ink-muted hover:border-border-strong hover:text-ink",
             ].join(" ")}
           >
-            <span className="block text-sm font-semibold leading-tight">
-              {meta.label}
-            </span>
             <span
               className={[
-                "mt-0.5 block text-[11px] leading-tight",
-                selected ? "text-on-primary/85" : "text-ink-muted",
+                "block text-sm leading-tight whitespace-nowrap",
+                selected ? "font-semibold" : "font-medium",
               ].join(" ")}
             >
-              {meta.tagline}
+              {meta.label}
             </span>
+            {compact ? null : (
+              <span className="mt-0.5 block text-[11px] leading-tight text-ink-muted">
+                {meta.tagline}
+              </span>
+            )}
           </button>
         );
       })}

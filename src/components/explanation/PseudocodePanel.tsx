@@ -1,6 +1,5 @@
 import type { OperationName, StructureType } from "../../models/types";
 import { getPseudocode } from "../../core/pseudocode";
-import { IconEmpty } from "../icons";
 
 export interface PseudocodePanelProps {
   readonly structure: StructureType;
@@ -13,8 +12,8 @@ export interface PseudocodePanelProps {
 }
 
 const ROW_BASE =
-  "flex items-start gap-1.5 px-2 py-1.5 rounded-lg text-sm leading-relaxed";
-const NUMBER_BASE = "w-5 text-[11px] font-mono font-semibold";
+  "flex items-start gap-1.5 px-2 py-1.5 text-sm leading-relaxed";
+const NUMBER_BASE = "w-5 text-[11px] font-mono font-semibold tabular-nums";
 
 export function PseudocodePanel({
   structure,
@@ -26,26 +25,19 @@ export function PseudocodePanel({
   const isActive = activeLine !== null;
 
   return (
-    <section aria-labelledby="pseudocode-heading" className="flex min-w-0 flex-col rounded-2xl border border-border bg-surface shadow-sm">
-      <header className="border-b border-border px-4 py-3">
-        <h2 id="pseudocode-heading" className="text-base font-semibold text-ink">
+    <section aria-labelledby="pseudocode-heading" className="flex min-w-0 flex-col border border-border rounded-sm bg-surface">
+      <header className="border-b border-border px-3 py-2">
+        <h2 id="pseudocode-heading" className="text-sm font-semibold text-ink">
           Pseudocode
         </h2>
       </header>
 
-      <div className="flex min-w-0 flex-col gap-3 px-4 py-4">
+      <div className="px-3 py-3 space-y-1">
         {!isActive || !hasLines ? (
-          <div className="rounded-lg border border-border bg-surface-muted p-3 text-center">
-            <IconEmpty
-              width="20"
-              height="20"
-              className="mx-auto mb-2 shrink-0 text-ink-muted"
-              aria-hidden="true"
-            />
+          <div className="border border-border rounded-sm bg-surface-muted p-3 text-center">
             <p className="text-sm text-ink-muted leading-relaxed">
-              Belum ada operasi aktif. Pilih struktur dan operasi di panel
-              sebelah kiri, lalu jalankan operasi untuk melihat pseudocode
-              langkah demi langkahnya.
+              Belum ada operasi aktif. Jalankan operasi untuk melihat
+              pseudocode langkah demi langkahnya.
             </p>
           </div>
         ) : (
@@ -60,14 +52,14 @@ export function PseudocodePanel({
                   className={[
                     ROW_BASE,
                     current
-                      ? "bg-primary-soft border border-primary/40 text-primary font-semibold"
+                      ? "bg-primary-soft text-primary font-semibold border border-primary/40"
                       : "text-ink",
                   ].join(" ")}
                 >
                   <span
                     className={[
                       NUMBER_BASE,
-                      current ? "text-primary font-bold" : "text-ink-muted",
+                      current ? "text-primary" : "text-ink-muted",
                     ].join(" ")}
                   >
                     {number}

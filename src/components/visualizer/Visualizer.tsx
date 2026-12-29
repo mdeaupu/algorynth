@@ -38,24 +38,24 @@ export function Visualizer({
   return (
     <section
       aria-label={`Visualisasi ${meta.label}`}
-      className="flex min-w-0 flex-col rounded-2xl border border-border bg-surface shadow-sm"
+      className="flex min-w-0 flex-1 flex-col border border-border rounded-sm bg-surface"
     >
-      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-3 py-2">
         <div className="min-w-0">
-          <h2 className="text-base font-semibold text-ink">{meta.label}</h2>
-          <p className="text-xs text-ink-muted">{meta.tagline}</p>
+          <h2 className="text-sm font-semibold text-ink">{meta.label}</h2>
+          <p className="text-[10px] text-ink-muted">{meta.tagline}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           {hasRun && isWarning ? (
-            <span className="inline-flex items-center gap-1 rounded-full border border-warning bg-warning-soft px-2 py-0.5 text-[11px] font-medium text-warning">
+            <span className="inline-flex items-center gap-1 rounded-sm border border-warning bg-warning-soft px-2 py-0.5 text-[10px] font-medium text-warning">
               <span aria-hidden="true">!</span>
               Nilai tidak ditemukan
             </span>
           ) : null}
           <span
             className={[
-              "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium",
+              "inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 text-[10px] font-medium",
               playbackVisual.className,
             ].join(" ")}
           >
@@ -75,16 +75,16 @@ export function Visualizer({
 
       <InfoStrip structure={structure} nodes={nodes} />
 
-      <div className="flex flex-1 flex-col">
+      <div className="canvas-drafting flex min-h-[340px] flex-1 flex-col">
         {isEmpty ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-3 px-4 py-12 text-center">
-            <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-dashed border-border-strong bg-surface-muted text-ink-muted">
-              <IconEmpty width="28" height="28" aria-hidden="true" />
+          <div className="flex flex-1 flex-col items-center justify-center gap-2 px-4 py-10 text-center">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-dashed border-border-strong bg-surface text-ink-muted">
+              <IconEmpty width="22" height="22" aria-hidden="true" />
             </span>
             <h3 className="text-sm font-semibold text-ink">
               {hasRun ? "Tidak ada node pada langkah ini" : `${meta.label} masih kosong`}
             </h3>
-            <p className="max-w-md text-xs leading-relaxed text-ink-muted">
+            <p className="max-w-md text-[10px] leading-relaxed text-ink-muted">
               {hasRun
                 ? "Langkah ini menampilkan struktur kosong, misalnya setelah node terakhir dihapus."
                 : meta.emptyHint}
@@ -104,28 +104,28 @@ export function Visualizer({
         )}
       </div>
 
-      <footer className="border-t border-border px-4 py-3">
-        <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
+      <footer className="border-t border-border px-3 py-2">
+        <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-muted">
           Legenda status node{" "}
           <span className="font-normal normal-case">
-            (dibedakan warna, label, dan simbol)
+            (warna, label, simbol)
           </span>
         </p>
-        <ul className="flex flex-wrap gap-x-4 gap-y-2">
+        <ul className="flex flex-wrap gap-x-3 gap-y-1.5">
           {STATUS_ORDER.map((status) => {
             const visual = STATUS_VISUAL[status];
             return (
               <li key={status} className="inline-flex items-center gap-1.5">
                 <span
                   className={[
-                    "inline-flex h-6 min-w-6 items-center justify-center px-1 text-[10px] font-bold",
+                    "inline-flex h-5 min-w-5 items-center justify-center px-1 text-[10px] font-bold",
                     visual.boxClass,
                   ].join(" ")}
                   aria-hidden="true"
                 >
                   {visual.symbol || "–"}
                 </span>
-                <span className="text-[11px] font-medium text-ink">
+                <span className="text-[10px] font-medium text-ink">
                   {visual.label}
                 </span>
               </li>

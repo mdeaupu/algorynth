@@ -19,7 +19,7 @@ export function StatusBadge({ status }: StatusBadgeProps) {
   return (
     <span
       className={[
-        "absolute -right-2 -top-2 z-10 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold shadow-sm",
+        "absolute -right-2 -top-2 z-10 flex h-5 w-5 items-center justify-center rounded-sm text-[10px] font-bold",
         visual.badgeClass,
       ].join(" ")}
       aria-hidden="true"

@@ -50,7 +50,7 @@ export function InfoStrip({ structure, nodes }: InfoStripProps) {
   }
 
   return (
-    <div className="border-b border-border px-4 py-2 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+    <div className="border-b border-border px-3 py-1.5 flex flex-wrap items-center justify-between gap-3">
       <div className="flex flex-wrap items-center gap-4 text-xs leading-tight">
         <span className="font-semibold text-ink-muted">Ukuran:</span>
         <span className="font-mono text-ink tabular-nums">{nodes.length}</span>
@@ -60,14 +60,14 @@ export function InfoStrip({ structure, nodes }: InfoStripProps) {
         </span>
         {pointer !== null ? (
           <span
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-border bg-surface text-ink-muted"
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm border border-border bg-surface text-ink-muted"
           >
             <span className="font-semibold text-ink">{pointer}</span>
           </span>
         ) : null}
       </div>
       <span
-        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border px-2 text-[10px] font-bold tracking-wide uppercase ${valid ? "border-success bg-success-soft text-success" : "border-danger bg-danger-soft text-danger"}`}
+        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-sm border text-[10px] font-bold tracking-wide uppercase ${valid ? "border-success bg-success-soft text-success" : "border-danger bg-danger-soft text-danger"}`}
       >
         {valid ? "Invariant Valid" : "Invariant Tidak Valid"}
       </span>

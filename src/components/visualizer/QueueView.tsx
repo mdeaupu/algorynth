@@ -16,7 +16,7 @@ function EdgeTag({
   return (
     <span
       className={[
-        "inline-flex h-5 items-center rounded-md border px-1.5 text-[10px] font-bold tracking-wide",
+        "inline-flex h-5 items-center rounded-sm border px-1.5 text-[10px] font-bold tracking-wide",
         tone === "front"
           ? "border-info bg-info-soft text-info"
           : "border-success bg-success-soft text-success",

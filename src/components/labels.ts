@@ -19,26 +19,22 @@ export const STRUCTURE_META: Readonly<Record<StructureType, StructureMeta>> = {
   stack: {
     label: "Stack",
     tagline: "LIFO · bottom → top",
-    emptyHint:
-      "Stack masih kosong. Muat Contoh Data atau jalankan operasi Push untuk menambah node pertama.",
+    emptyHint: "Stack kosong. Muat Contoh Data atau jalankan Push.",
   },
   queue: {
     label: "Queue",
     tagline: "FIFO · front → back",
-    emptyHint:
-      "Queue masih kosong. Muat Contoh Data atau jalankan operasi Enqueue untuk menambah node pertama.",
+    emptyHint: "Queue kosong. Muat Contoh Data atau jalankan Enqueue.",
   },
   "linked-list": {
     label: "Singly Linked List",
     tagline: "Node berantai · head → tail",
-    emptyHint:
-      "Singly Linked List masih kosong. Muat Contoh Data atau jalankan Insert Head / Insert Tail untuk menambah node pertama.",
+    emptyHint: "List kosong. Muat Contoh Data atau jalankan Insert Head / Insert Tail.",
   },
   bst: {
     label: "Binary Search Tree",
     tagline: "Pohon · kiri < node < kanan",
-    emptyHint:
-      "BST masih kosong. Muat Contoh Data atau jalankan operasi Insert untuk menambah node pertama.",
+    emptyHint: "BST kosong. Muat Contoh Data atau jalankan Insert.",
   },
 } as const satisfies Readonly<Record<StructureType, StructureMeta>>;
 
@@ -54,59 +50,59 @@ export interface OperationMeta {
 export const OPERATION_META: Readonly<Record<OperationName, OperationMeta>> = {
   push: {
     label: "Push",
-    hint: "Tambahkan nilai ke puncak (top) Stack.",
+    hint: "Tambah nilai ke puncak (top).",
   },
   pop: {
     label: "Pop",
-    hint: "Ambil dan hapus nilai dari puncak (top) Stack.",
+    hint: "Ambil dan hapus nilai puncak (top).",
   },
   peek: {
     label: "Peek",
-    hint: "Lihat nilai puncak (top) Stack tanpa menghapusnya.",
+    hint: "Lihat nilai puncak (top) tanpa menghapus.",
   },
   enqueue: {
     label: "Enqueue",
-    hint: "Tambahkan nilai ke belakang (back) Queue.",
+    hint: "Tambah nilai ke belakang (back).",
   },
   dequeue: {
     label: "Dequeue",
-    hint: "Ambil dan hapus nilai dari depan (front) Queue.",
+    hint: "Ambil dan hapus nilai depan (front).",
   },
   peekFront: {
     label: "Peek Front",
-    hint: "Lihat nilai depan (front) Queue tanpa menghapusnya.",
+    hint: "Lihat nilai depan (front) tanpa menghapus.",
   },
   insertHead: {
     label: "Insert Head",
-    hint: "Tambahkan node baru di awal (head) Singly Linked List.",
+    hint: "Tambah node baru di awal (head).",
   },
   insertTail: {
     label: "Insert Tail",
-    hint: "Tambahkan node baru di akhir (tail) Singly Linked List.",
+    hint: "Tambah node baru di akhir (tail).",
   },
   delete: {
     label: "Delete",
-    hint: "Hapus kemunculan pertama node yang nilainya cocok.",
+    hint: "Hapus kemunculan pertama nilai yang cocok.",
   },
   search: {
     label: "Search",
-    hint: "Cari kemunculan pertama nilai dari head atau root.",
+    hint: "Cari kemunculan pertama dari head atau root.",
   },
   insert: {
     label: "Insert",
-    hint: "Tambahkan nilai mengikuti aturan BST; nilai duplikat ditolak.",
+    hint: "Tambah nilai mengikuti aturan BST; duplikat ditolak.",
   },
   inOrder: {
     label: "In-order",
-    hint: "Telusuri subtree kiri → root → subtree kanan.",
+    hint: "Telusuri kiri → root → kanan.",
   },
   preOrder: {
     label: "Pre-order",
-    hint: "Telusuri root → subtree kiri → subtree kanan.",
+    hint: "Telusuri root → kiri → kanan.",
   },
   postOrder: {
     label: "Post-order",
-    hint: "Telusuri subtree kiri → subtree kanan → root.",
+    hint: "Telusuri kiri → kanan → root.",
   },
 } as const satisfies Readonly<Record<OperationName, OperationMeta>>;
 
@@ -120,10 +116,10 @@ export interface ComplexityRow {
 }
 
 export const COMPLEXITY_ROWS: readonly ComplexityRow[] = [
-  { key: "timeBest", label: "Waktu terbaik (Best)" },
-  { key: "timeAverage", label: "Waktu rata-rata (Average)" },
-  { key: "timeWorst", label: "Waktu terburuk (Worst)" },
-  { key: "space", label: "Ruang (Space)" },
+  { key: "timeBest", label: "Best" },
+  { key: "timeAverage", label: "Avg" },
+  { key: "timeWorst", label: "Worst" },
+  { key: "space", label: "Space" },
 ];
 
 /* ------------------------------------------------------------------ */

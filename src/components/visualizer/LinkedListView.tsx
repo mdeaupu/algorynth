@@ -31,7 +31,7 @@ function EndTag({
   return (
     <span
       className={[
-        "inline-flex h-5 items-center rounded-md border px-1.5 text-[10px] font-bold tracking-wide",
+        "inline-flex h-5 items-center rounded-sm border px-1.5 text-[10px] font-bold tracking-wide",
         tone === "head"
           ? "border-info bg-info-soft text-info"
           : "border-success bg-success-soft text-success",
@@ -119,7 +119,7 @@ export function LinkedListView({ nodes, onPickValue }: LinkedListViewProps) {
           <div className="h-5" aria-hidden="true" />
           <div className="flex h-10 items-center gap-1">
             <span
-              className="flex h-10 min-w-14 items-center justify-center rounded-lg border-2 border-dotted border-border-strong bg-surface px-2 font-mono text-xs font-semibold text-ink-muted"
+              className="flex h-10 min-w-14 items-center justify-center rounded-sm border-2 border-dotted border-border-strong bg-surface px-2 font-mono text-xs font-semibold text-ink-muted"
               aria-hidden="true"
             >
               NULL

@@ -13,10 +13,10 @@ import { OperationForm } from "./components/controls/OperationForm";
 import { PlaybackControls } from "./components/controls/PlaybackControls";
 import { ExplanationPanel } from "./components/explanation/ExplanationPanel";
 import { ComplexityPanel } from "./components/explanation/ComplexityPanel";
+import { PseudocodePanel } from "./components/explanation/PseudocodePanel";
 import { Visualizer } from "./components/visualizer/Visualizer";
 import { HistoryPanel } from "./components/visualizer/HistoryPanel";
 import { IconSun, IconMoon } from "./components/icons";
-import { STRUCTURE_META } from "./components/labels";
 
 const THEME_STORAGE_KEY = "algorynth:theme";
 
@@ -158,47 +158,67 @@ export default function App() {
     run !== null && run.isWarning && session.feedback === null;
   const canClear =
     session.committedNodes.length > 0 || run !== null || session.feedback !== null;
+  const activePseudocodeLine =
+    run !== null ? run?.steps[run.stepIndex]?.pseudocodeLine ?? null : null;
 
   return (
     <div className="min-h-screen bg-canvas">
-      <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
-        <header
-          className="mb-5 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3"
-        >
-          <div>
-            <h1 className="text-[28px] font-bold leading-tight tracking-tight text-ink sm:text-[30px]">
-              Algorynth — Data Structure Visualizer
-            </h1>
-            <p className="mt-1 max-w-3xl text-sm leading-relaxed text-ink-muted">
-              Visualisasi interaktif langkah demi langkah untuk Stack, Queue,
-              Singly Linked List, dan Binary Search Tree. Pilih struktur,
-              jalankan operasi, lalu telusuri setiap langkahnya.
-            </p>
-          </div>
-          <button
-            type="button"
-            aria-pressed={theme === "dark"}
-            aria-label={
-              theme === "light" ? "Ganti ke tema gelap" : "Ganti ke tema terang"
-            }
-            onClick={handleToggleTheme}
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      <header className="border-b border-border bg-surface">
+        <div className="mx-auto max-w-7xl px-4 py-2 lg:py-0">
+          <div
+            className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 items-center
+            lg:grid-cols-[1fr_auto_1fr] lg:h-14 lg:gap-y-0"
           >
-            {theme === "light" ? (
-              <IconMoon width="18" height="18" />
-            ) : (
-              <IconSun width="18" height="18" />
-            )}
-            <span>
-              {theme === "light" ? "Tema Gelap" : "Tema Terang"}
-            </span>
-          </button>
-        </header>
+            {/* Kiri: judul + badge versi. */}
+            <div className="flex shrink-0 items-center gap-2 lg:col-start-1">
+              <h1 className="font-serif text-[20px] font-semibold leading-none tracking-tight text-ink">
+                Algorynth
+              </h1>
+              <span className="inline-flex items-center rounded-sm border border-primary-soft bg-primary-soft px-1.5 py-0.5 text-[10px] font-semibold leading-none text-primary">
+                v1.0
+              </span>
+            </div>
 
-        <StructureSelector value={structure} onChange={handleSelectStructure} />
+            {/* Tengah (desktop) / baris penuh (mobile): pemilih struktur. */}
+            <div className="col-span-2 lg:col-start-2 lg:justify-self-center lg:min-w-0">
+              <StructureSelector
+                value={structure}
+                onChange={handleSelectStructure}
+                compact
+              />
+            </div>
 
-        <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:items-start">
-          <div className="order-1 min-w-0 lg:col-start-1 lg:row-start-1">
+            {/* Kanan: toggle tema. */}
+            <div className="col-start-2 lg:col-start-3 lg:justify-self-end min-w-0">
+              <button
+                type="button"
+                aria-pressed={theme === "dark"}
+                aria-label={
+                  theme === "light"
+                    ? "Ganti ke tema gelap"
+                    : "Ganti ke tema terang"
+                }
+                onClick={handleToggleTheme}
+                className="inline-flex items-center justify-center gap-1.5 rounded-sm border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                {theme === "light" ? (
+                  <IconMoon width="15" height="15" />
+                ) : (
+                  <IconSun width="15" height="15" />
+                )}
+                <span className="hidden sm:inline">
+                  {theme === "light" ? "Gelap" : "Terang"}
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-7xl px-4 py-4 lg:py-5">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px]">
+          {/* Kolom kiri: kanvas utama, playback, dock penjelasan 2 kolom. */}
+          <div className="min-w-0 border-b border-border pb-4 lg:border-b-0 lg:border-r lg:border-border lg:pb-0 lg:pr-4">
             <Visualizer
               structure={structure}
               nodes={visualization.nodes}
@@ -207,26 +227,37 @@ export default function App() {
               isWarning={isWarning}
               onPickValue={(value) => handlePickNodeValue(structure, value)}
             />
-            <HistoryPanel history={history} />
+            <PlaybackControls
+              playback={playback}
+              stepIndex={visualization.stepIndex}
+              stepCount={stepCount}
+              speedMs={state.playbackSpeedMs}
+              onStepBackward={stepBackward}
+              onStepForward={stepForward}
+              onPlay={play}
+              onPause={pause}
+              onReplay={replaySteps}
+              onGoToStep={goToStep}
+              onSpeedChange={setSpeed}
+            />
+            <div className="mt-3 grid grid-cols-1 gap-3 xl:grid-cols-2">
+              <ExplanationPanel
+                description={visualization.description}
+                output={visualization.output}
+                message={run?.message ?? null}
+                isWarning={run !== null && run.isWarning}
+                hasRun={hasRun}
+              />
+              <PseudocodePanel
+                structure={structure}
+                operation={activeOperation}
+                activeLine={activePseudocodeLine}
+              />
+            </div>
           </div>
 
-          <section
-            aria-labelledby="operations-heading"
-            className="order-2 flex min-w-0 flex-col gap-4 rounded-2xl border border-border bg-surface p-4 shadow-sm lg:col-start-2 lg:row-start-1"
-          >
-            <div>
-              <h2 id="operations-heading" className="text-base font-semibold text-ink">
-                Operasi &amp; Kontrol
-              </h2>
-              <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
-                Struktur aktif:{" "}
-                <strong className="text-ink">
-                  {STRUCTURE_META[structure].label}
-                </strong>
-                . Hanya operasi yang didukung struktur ini yang ditampilkan.
-              </p>
-            </div>
-
+          {/* Kolom kanan: inspector sidebar 340px. */}
+          <aside className="min-w-0 pt-4 lg:pt-0 lg:pl-4">
             <OperationForm
               key={structure}
               structure={structure}
@@ -247,49 +278,18 @@ export default function App() {
               feedback={session.feedback}
               warning={isWarning ? (run?.message ?? null) : null}
             />
-
-            <PlaybackControls
-              playback={playback}
-              stepIndex={visualization.stepIndex}
-              stepCount={stepCount}
-              speedMs={state.playbackSpeedMs}
-              onStepBackward={stepBackward}
-              onStepForward={stepForward}
-              onPlay={play}
-              onPause={pause}
-              onReplay={replaySteps}
-              onGoToStep={goToStep}
-              onSpeedChange={setSpeed}
-            />
-          </section>
-
-          <div className="order-3 min-w-0 lg:col-start-1 lg:row-start-2">
-            <ExplanationPanel
-              structure={structure}
-              operation={run !== null ? visualization.complexity.operation : activeOperation}
-              pseudocodeLine={run?.steps[run.stepIndex]?.pseudocodeLine ?? null}
-              description={visualization.description}
-              output={visualization.output}
-              message={run?.message ?? null}
-              isWarning={run !== null && run.isWarning}
-              hasRun={hasRun}
-            />
-          </div>
-
-          <div className="order-4 min-w-0 lg:col-start-2 lg:row-start-2">
             <ComplexityPanel
               complexity={visualization.complexity}
               hasRun={hasRun}
             />
-          </div>
+            <HistoryPanel history={history} />
+          </aside>
         </div>
 
-        <footer className="mt-8 border-t border-border pt-4 text-[11px] leading-relaxed text-ink-muted">
-          Algorynth berjalan sepenuhnya di browser Anda. Tidak ada backend,
-          database, login, atau telemetry; state simulasi hanya tersimpan di
-          memori browser selama sesi ini.
+        <footer className="mt-5 border-t border-border pt-3 text-[11px] leading-none text-ink-muted">
+          Algorynth · Interactive Data Structure Visualizer · Client-side
         </footer>
-      </div>
+      </main>
     </div>
   );
 }

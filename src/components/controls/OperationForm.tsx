@@ -67,6 +67,7 @@ export function OperationForm({
   const canBatch =
     needsValue && BATCH_OPERATIONS.has(selectedOperation);
   const [batchText, setBatchText] = useState("");
+  const [batchOpen, setBatchOpen] = useState(false);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -143,10 +144,10 @@ export function OperationForm({
                 aria-checked={active}
                 onClick={() => handleSelectOperation(operation)}
                 className={[
-                  "min-h-10 rounded-lg border px-2 py-2 text-sm font-medium leading-tight transition-colors",
+                  "min-h-10 rounded-sm border px-2 py-2 text-sm font-medium leading-tight transition-colors",
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                   active
-                    ? "border-primary bg-primary text-on-primary shadow-sm"
+                    ? "border-primary bg-primary text-on-primary"
                     : "border-border bg-surface text-ink hover:border-border-strong hover:bg-surface-muted",
                 ].join(" ")}
               >
@@ -155,20 +156,20 @@ export function OperationForm({
             );
           })}
         </div>
-        <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+        <p className="mt-1.5 text-xs leading-tight text-ink-muted">
           {OPERATION_META[selectedOperation].hint}
         </p>
       </div>
 
       {needsValue ? (
-        <div className="space-y-1">
+        <div className="flex flex-col gap-1">
           <label
             htmlFor={`value-${structure}`}
-            className="block text-sm font-medium text-ink"
+            className="text-sm font-medium text-ink"
           >
-            Nilai{" "}
+            Nilai
             <span className="font-normal text-ink-muted">
-              (bilangan bulat -999 sampai 999)
+              (bilangan bulat −999 sampai 999)
             </span>
           </label>
           <input
@@ -181,64 +182,79 @@ export function OperationForm({
             onChange={(event) => onValueChange(event.currentTarget.value)}
             placeholder="Contoh: 42"
             aria-describedby={`value-help-${structure}`}
-            className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-ink placeholder:text-ink-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:max-w-56"
+            className="w-full rounded-sm border border-border bg-surface px-3 py-2 text-ink placeholder:text-ink-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:max-w-56"
           />
-          <p
-            id={`value-help-${structure}`}
-            className="text-xs text-ink-muted"
-          >
+          <p id={`value-help-${structure}`} className="text-[10px] text-ink-muted">
             Hanya bilangan bulat biasa (bukan desimal atau notasi eksponen).
           </p>
         </div>
       ) : null}
 
       {canBatch ? (
-        <div className="space-y-1">
-          <label
-            htmlFor={`batch-${structure}`}
-            className="block text-sm font-medium text-ink"
-          >
-            Input Cepat / Batch Build
-          </label>
-          <input
-            id={`batch-${structure}`}
-            name="batch"
-            type="text"
-            autoComplete="off"
-            value={batchText}
-            onChange={(event) => setBatchText(event.currentTarget.value)}
-            placeholder="50, 30, 70, 20, 40"
-            aria-describedby={`batch-help-${structure}`}
-            className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-ink placeholder:text-ink-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:max-w-56"
-          />
-          <p
-            id={`batch-help-${structure}`}
-            className="text-xs text-ink-muted"
-          >
-            Masukkan daftar bilangan bulat dipisahkan koma. Setiap angka
-            divalidasi secara ketat oleh core; proses berhenti pada angka
-            pertama yang tidak valid.
-          </p>
+        <div className="space-y-1.5">
           <button
             type="button"
-            disabled={batchText.trim().length === 0}
-            onClick={handleBatchSubmit}
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
+            onClick={() => setBatchOpen((open) => !open)}
+            className="inline-flex items-center gap-1 rounded-sm border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            Tambah Semua
+            <span aria-hidden="true">{batchOpen ? "▲" : "▼"}</span>
+            Input Cepat / Batch Build
           </button>
+          {batchOpen && (
+            <div className="space-y-1.5">
+              <label
+                htmlFor={`batch-${structure}`}
+                className="text-sm font-medium text-ink"
+              >
+                Masukkan nilai
+              </label>
+              <input
+                id={`batch-${structure}`}
+                name="batch"
+                type="text"
+                autoComplete="off"
+                value={batchText}
+                onChange={(event) => setBatchText(event.currentTarget.value)}
+                placeholder="50, 30, 70, 20, 40"
+                className="w-full rounded-sm border border-border bg-surface px-3 py-2 text-ink placeholder:text-ink-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:max-w-56"
+              />
+              <p className="text-[10px] text-ink-muted">
+                Daftar bilangan bulat dipisahkan koma; proses berhenti pada
+                angka pertama yang tidak valid.
+              </p>
+              <button
+                type="button"
+                disabled={batchText.trim().length === 0}
+                onClick={handleBatchSubmit}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-sm border border-border bg-surface px-4 py-2 text-xs font-medium text-ink transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Tambah Semua
+              </button>
+            </div>
+          )}
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-        <button
-          type="submit"
-          className="inline-flex items-center justify-center gap-2 rounded-lg border border-primary bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
-          <IconPlay width="14" height="14" />
-          Jalankan Operasi
-        </button>
-        <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:gap-2">
+      <div className="space-y-1.5">
+        <div className="flex gap-2 sm:flex-row">
+          <button
+            type="submit"
+            className="flex-1 min-w-0 inline-flex items-center justify-center gap-2 rounded-sm border border-primary bg-primary px-4 py-2 text-xs font-semibold text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-sm"
+          >
+            <IconPlay width="13" height="13" />
+            Jalankan Operasi
+          </button>
+          <button
+            type="button"
+            onClick={onClear}
+            disabled={!canClear}
+            className="flex-1 min-w-0 inline-flex items-center justify-center gap-2 rounded-sm border border-border bg-surface px-4 py-2 text-xs font-medium text-ink transition-colors hover:border-danger hover:bg-danger-soft hover:text-danger focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
+          >
+            <IconClear width="14" height="14" />
+            Kosongkan
+          </button>
+        </div>
+        <div className="flex flex-col gap-1">
           <label
             htmlFor={`preset-${structure}`}
             className="text-xs font-medium text-ink-muted"
@@ -249,7 +265,7 @@ export function OperationForm({
             id={`preset-${structure}`}
             value=""
             onChange={handlePresetChange}
-            className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:max-w-56"
+            className="w-full rounded-sm border border-border bg-surface px-3 py-2 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:max-w-56"
           >
             <option value="" disabled>
               Pilih preset…
@@ -261,26 +277,17 @@ export function OperationForm({
             ))}
           </select>
         </div>
-        <button
-          type="button"
-          onClick={onClear}
-          disabled={!canClear}
-          className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-danger hover:bg-danger-soft hover:text-danger focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          <IconClear width="15" height="15" />
-          Kosongkan Struktur
-        </button>
       </div>
 
       {feedback !== null ? (
         <div
           role="alert"
           aria-live="assertive"
-          className="flex items-start gap-2 rounded-lg border border-danger bg-danger-soft p-3 text-danger"
+          className="flex items-start gap-1.5 rounded-sm border border-danger bg-danger-soft p-2.5 text-danger"
         >
-          <IconError width="16" height="16" className="mt-0.5 shrink-0" />
+          <IconError width="15" height="15" className="mt-0.5 shrink-0" />
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-wide">
+            <p className="text-[10px] font-bold uppercase tracking-wide">
               Kesalahan validasi
             </p>
             <p className="mt-0.5 text-sm leading-relaxed break-words">
@@ -294,11 +301,11 @@ export function OperationForm({
         <div
           role="status"
           aria-live="polite"
-          className="flex items-start gap-2 rounded-lg border border-warning bg-warning-soft p-3 text-warning"
+          className="flex items-start gap-1.5 rounded-sm border border-warning bg-warning-soft p-2.5 text-warning"
         >
-          <IconWarning width="16" height="16" className="mt-0.5 shrink-0" />
+          <IconWarning width="15" height="15" className="mt-0.5 shrink-0" />
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-wide">
+            <p className="text-[10px] font-bold uppercase tracking-wide">
               Peringatan · nilai tidak ditemukan
             </p>
             <p className="mt-0.5 text-sm leading-relaxed break-words">

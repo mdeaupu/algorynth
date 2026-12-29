@@ -1,16 +1,8 @@
 import type { ReactNode } from "react";
-import type {
-  OperationName,
-  OperationOutput,
-  StructureType,
-} from "../../models/types";
+import type { OperationOutput } from "../../models/types";
 import { IconSuccess, IconWarning } from "../icons";
-import { PseudocodePanel } from "./PseudocodePanel";
 
 export interface ExplanationPanelProps {
-  readonly structure: StructureType;
-  readonly operation: OperationName;
-  readonly pseudocodeLine: number | null;
   readonly description: string;
   readonly output: OperationOutput;
   readonly message: string | null;
@@ -19,9 +11,6 @@ export interface ExplanationPanelProps {
 }
 
 export function ExplanationPanel({
-  structure,
-  operation,
-  pseudocodeLine,
   description,
   output,
   message,
@@ -32,7 +21,7 @@ export function ExplanationPanel({
     if (output.kind === "none") {
       return (
         <span className="text-xs text-ink-muted">
-          Tidak ada nilai output untuk operasi ini.
+          Tanpa nilai output untuk operasi ini.
         </span>
       );
     }
@@ -40,7 +29,7 @@ export function ExplanationPanel({
     if (output.kind === "value") {
       return (
         <span className="flex items-baseline gap-1">
-          <span className="text-xs font-bold uppercase tracking-wide text-ink-muted">
+          <span className="text-[10px] font-bold uppercase tracking-wide text-ink-muted">
             Nilai
           </span>
           <code className="font-mono text-sm font-semibold text-ink">
@@ -60,13 +49,13 @@ export function ExplanationPanel({
 
     return (
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-bold uppercase tracking-wide text-ink-muted">
-          Hasil traversal
+        <span className="text-[10px] font-bold uppercase tracking-wide text-ink-muted">
+          Hasil kunjungan
         </span>
         {output.values.map((value) => (
           <span
             key={value}
-            className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-2 py-0.5 text-[10px] font-medium text-ink tabular-nums"
+            className="inline-flex items-center gap-1 rounded-sm border border-border bg-surface px-2 py-0.5 text-[10px] font-medium text-ink tabular-nums"
           >
             {value}
           </span>
@@ -78,18 +67,18 @@ export function ExplanationPanel({
     );
   }
   return (
-    <section aria-labelledby="explanation-heading" className="flex min-w-0 flex-col rounded-2xl border border-border bg-surface shadow-sm">
-      <header className="border-b border-border px-4 py-3">
-        <h2 id="explanation-heading" className="text-base font-semibold text-ink">
+    <section aria-labelledby="explanation-heading" className="flex min-w-0 flex-col border border-border rounded-sm bg-surface">
+      <header className="border-b border-border px-3 py-2">
+        <h2 id="explanation-heading" className="text-sm font-semibold text-ink">
           Penjelasan Langkah
         </h2>
       </header>
 
-      <div className="flex flex-col gap-3 px-4 py-4">
+      <div className="px-3 py-3 space-y-3">
         {hasRun ? (
           <>
-            <div className="rounded-lg border border-border bg-surface-muted p-3">
-              <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
+            <div className="border border-border rounded-sm bg-surface-muted p-2.5">
+              <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-ink-muted">
                 Langkah aktif
               </p>
               <p className="text-sm leading-relaxed text-ink" aria-live="polite" aria-atomic="true">
@@ -102,19 +91,19 @@ export function ExplanationPanel({
                 role="status"
                 aria-live="polite"
                 className={[
-                  "flex items-start gap-2 rounded-lg border border-solid p-3 text-sm leading-relaxed",
+                  "flex items-start gap-1.5 rounded-sm border p-2.5 text-sm leading-relaxed",
                   isWarning
                     ? "border-warning bg-warning-soft text-warning"
                     : "border-success bg-success-soft text-success",
                 ].join(" ")}
               >
                 {isWarning ? (
-                  <IconWarning width="16" height="16" className="mt-0.5 shrink-0" />
+                  <IconWarning width="15" height="15" className="mt-0.5 shrink-0" />
                 ) : (
-                  <IconSuccess width="16" height="16" className="mt-0.5 shrink-0" />
+                  <IconSuccess width="15" height="15" className="mt-0.5 shrink-0" />
                 )}
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wide">
+                  <p className="text-[10px] font-bold uppercase tracking-wide">
                     {isWarning ? "Peringatan · nilai tidak ditemukan" : "Hasil operasi"}
                   </p>
                   <p className="mt-0.5 text-ink break-words">{message}</p>
@@ -122,28 +111,22 @@ export function ExplanationPanel({
               </div>
             ) : null}
 
-            <div className="rounded-lg border border-border bg-surface p-3">
-              <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
+            <div className="border border-border rounded-sm p-2.5">
+              <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-ink-muted">
                 Output
               </p>
               <div className="text-sm leading-relaxed">{renderOperationOutput(output)}</div>
             </div>
           </>
         ) : (
-          <div className="rounded-lg border border-border bg-surface-muted p-3 text-center">
+          <div className="border border-border rounded-sm bg-surface-muted p-3 text-center">
             <p className="text-sm text-ink-muted leading-relaxed">
-              Belum ada operasi yang dijalankan pada struktur ini. Pilih operasi
-              di panel Operasi &amp; Kontrol, lalu tekan "Jalankan Operasi" untuk
-              melihat penjelasan langkah demi langkah.
+              Belum ada operasi yang dijalankan pada struktur ini. Pilih
+              operasi di sebelah kanan, lalu jalankan untuk melihat penjelasan
+              setiap langkah.
             </p>
           </div>
         )}
-
-        <PseudocodePanel
-          structure={structure}
-          operation={operation}
-          activeLine={pseudocodeLine}
-        />
       </div>
     </section>
   );
