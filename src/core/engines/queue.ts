@@ -148,6 +148,7 @@ export function executeQueueOperation(
         stepIndex: 0,
         description: `State awal queue (front → back): ${formatQueueValues(base)}. Siap menjalankan enqueue(${value}).`,
         nodes: cloneNodes(base),
+        pseudocodeLine: 1,
       };
 
       const addedNode: NodeModel = {
@@ -161,6 +162,7 @@ export function executeQueueOperation(
         stepIndex: 1,
         description: `Node baru ${addedNode.id} bernilai ${value} ditambahkan ke belakang queue (back).`,
         nodes: cloneNodes(afterEnqueue),
+        pseudocodeLine: 2,
       };
 
       const steps: readonly OperationStep[] = [initialStep, finalStep];
@@ -186,6 +188,7 @@ export function executeQueueOperation(
         stepIndex: 0,
         description: `State awal queue (front → back): ${formatQueueValues(base)}. Siap menjalankan dequeue.`,
         nodes: cloneNodes(base),
+        pseudocodeLine: 1,
       };
 
       const highlighted = markNodeStatus(base, 0, "highlight");
@@ -193,6 +196,7 @@ export function executeQueueOperation(
         stepIndex: 1,
         description: `Periksa front queue: node ${front.id} bernilai ${front.value}.`,
         nodes: cloneNodes(highlighted),
+        pseudocodeLine: 2,
       };
 
       const remaining = base.slice(1);
@@ -200,6 +204,7 @@ export function executeQueueOperation(
         stepIndex: 2,
         description: `Node front ${front.id} bernilai ${front.value} dihapus dari queue.`,
         nodes: cloneNodes(remaining),
+        pseudocodeLine: 3,
       };
 
       const steps: readonly OperationStep[] = [
@@ -229,6 +234,7 @@ export function executeQueueOperation(
         stepIndex: 0,
         description: `State awal queue (front → back): ${formatQueueValues(base)}. Siap menjalankan peekFront.`,
         nodes: cloneNodes(base),
+        pseudocodeLine: 1,
       };
 
       const highlighted = markNodeStatus(base, 0, "highlight");
@@ -236,6 +242,7 @@ export function executeQueueOperation(
         stepIndex: 1,
         description: `Periksa front queue: node ${front.id} bernilai ${front.value}.`,
         nodes: cloneNodes(highlighted),
+        pseudocodeLine: 2,
       };
 
       const found = markNodeStatus(base, 0, "found");
@@ -243,6 +250,7 @@ export function executeQueueOperation(
         stepIndex: 2,
         description: `Peek front berhasil. Nilai front queue adalah ${front.value}; isi queue tidak berubah.`,
         nodes: cloneNodes(found),
+        pseudocodeLine: 3,
       };
 
       const steps: readonly OperationStep[] = [

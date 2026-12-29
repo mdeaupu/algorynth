@@ -4,12 +4,16 @@ import type {
   ErrorCode,
   NodeModel,
   OperationOutput,
+  OperationName,
   OperationRequest,
   OperationStep,
   PlaybackStatus,
   StructureType,
   VisualizationState,
 } from "../models/types";
+
+/** Maksimal entri riwayat yang dipertahankan; entri terlama dibuang dulu. */
+export const HISTORY_LIMIT = 15;
 
 export const DEFAULT_PLAYBACK_SPEED_MS = 700;
 
@@ -39,10 +43,23 @@ export interface SimulationSession {
   readonly feedback: string | null;
 }
 
+/**
+ * Riwayat satu operasi yang telah dijalankan. Disimpan di level atas
+ * `SimulationState` (bukan di dalam `SimulationSession`) agar riwayat tetap
+ * terhubung ke state utama dan pengujian `toEqual` eksak pada sesi tidak
+ * terpengaruh.
+ */
+export interface HistoryEntry {
+  readonly structure: StructureType;
+  readonly operation: OperationName;
+  readonly value?: number;
+}
+
 export interface SimulationState {
   readonly activeStructure: StructureType;
   readonly playbackSpeedMs: number;
   readonly sessions: Readonly<Record<StructureType, SimulationSession>>;
+  readonly history: readonly HistoryEntry[];
 }
 
 export type SimulationAction =
@@ -66,7 +83,8 @@ export type SimulationAction =
       readonly nextIdCounter: number;
     }
   | { readonly type: "SET_SPEED"; readonly speedMs: number }
-  | { readonly type: "CLEAR_FEEDBACK" };
+  | { readonly type: "CLEAR_FEEDBACK" }
+  | { readonly type: "GO_TO_STEP"; readonly stepIndex: number };
 
 const IDLE_COMPLEXITY: ComplexityInfo = {
   operation: "push",
@@ -100,6 +118,7 @@ export const initialSimulationState: SimulationState = {
   activeStructure: "stack",
   playbackSpeedMs: DEFAULT_PLAYBACK_SPEED_MS,
   sessions: createInitialSessions(),
+  history: [],
 };
 
 function updateActiveSession(
@@ -230,6 +249,17 @@ export function simulationReducer(
           run: createRun(result, isWarning, action.autoPlay === true),
           feedback: null,
         };
+        const entry: HistoryEntry = {
+          structure,
+          operation: action.request.operation,
+          ...(typeof action.request.value === "number"
+            ? { value: action.request.value }
+            : {}),
+        };
+        const history: readonly HistoryEntry[] = [
+          ...state.history,
+          entry,
+        ].slice(-HISTORY_LIMIT);
 
         return {
           ...state,
@@ -237,6 +267,7 @@ export function simulationReducer(
             ...state.sessions,
             [structure]: nextSession,
           },
+          history,
         };
       }
 
@@ -373,7 +404,7 @@ export function simulationReducer(
     }
 
     case "CLEAR_STRUCTURE": {
-      return updateActiveSession(state, (session) => {
+      const cleared = updateActiveSession(state, (session) => {
         if (
           session.committedNodes.length === 0 &&
           session.nextIdCounter === 1 &&
@@ -385,6 +416,10 @@ export function simulationReducer(
 
         return createEmptySession();
       });
+
+      return cleared.history.length === 0
+        ? cleared
+        : { ...cleared, history: [] };
     }
 
     case "LOAD_PRESET": {
@@ -392,12 +427,14 @@ export function simulationReducer(
         return state;
       }
 
-      return updateActiveSession(state, () => ({
+      const loaded = updateActiveSession(state, () => ({
         committedNodes: action.nodes,
         nextIdCounter: action.nextIdCounter,
         run: null,
         feedback: null,
       }));
+
+      return loaded.history.length === 0 ? loaded : { ...loaded, history: [] };
     }
 
     case "SET_SPEED": {
@@ -423,10 +460,39 @@ export function simulationReducer(
       );
     }
 
+    case "GO_TO_STEP": {
+      return updateActiveRun(state, (run) => goToStepRun(run, action.stepIndex));
+    }
+
     default: {
       return state;
     }
   }
+}
+
+/** Action creator untuk melompat ke langkah tertentu pada run aktif. */
+export function goToStep(stepIndex: number): SimulationAction {
+  return { type: "GO_TO_STEP", stepIndex };
+}
+
+function goToStepRun(
+  run: SimulationRun,
+  stepIndex: number,
+): SimulationRun {
+  const lastIndex = run.steps.length - 1;
+
+  if (!Number.isInteger(stepIndex) || stepIndex < 0 || stepIndex > lastIndex) {
+    return run;
+  }
+
+  const playback: PlaybackStatus =
+    stepIndex === lastIndex ? "completed" : "paused";
+
+  if (stepIndex === run.stepIndex && playback === run.playback) {
+    return run;
+  }
+
+  return { ...run, stepIndex, playback };
 }
 
 export function selectVisualizationState(

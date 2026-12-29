@@ -145,6 +145,7 @@ export function executeStackOperation(
         stepIndex: 0,
         description: `State awal stack (bottom → top): ${formatStackValues(base)}. Siap menjalankan push(${value}).`,
         nodes: cloneNodes(base),
+        pseudocodeLine: 1,
       };
 
       const addedNode: NodeModel = {
@@ -158,6 +159,7 @@ export function executeStackOperation(
         stepIndex: 1,
         description: `Node baru ${addedNode.id} bernilai ${value} ditambahkan ke puncak stack (top).`,
         nodes: cloneNodes(afterPush),
+        pseudocodeLine: 2,
       };
 
       const steps: readonly OperationStep[] = [initialStep, finalStep];
@@ -184,6 +186,7 @@ export function executeStackOperation(
         stepIndex: 0,
         description: `State awal stack (bottom → top): ${formatStackValues(base)}. Siap menjalankan pop.`,
         nodes: cloneNodes(base),
+        pseudocodeLine: 1,
       };
 
       const highlighted = markNodeStatus(base, topIndex, "highlight");
@@ -191,6 +194,7 @@ export function executeStackOperation(
         stepIndex: 1,
         description: `Periksa puncak stack (top): node ${top.id} bernilai ${top.value}.`,
         nodes: cloneNodes(highlighted),
+        pseudocodeLine: 2,
       };
 
       const remaining = base.slice(0, topIndex);
@@ -198,6 +202,7 @@ export function executeStackOperation(
         stepIndex: 2,
         description: `Node puncak ${top.id} bernilai ${top.value} dihapus dari stack.`,
         nodes: cloneNodes(remaining),
+        pseudocodeLine: 3,
       };
 
       const steps: readonly OperationStep[] = [
@@ -228,6 +233,7 @@ export function executeStackOperation(
         stepIndex: 0,
         description: `State awal stack (bottom → top): ${formatStackValues(base)}. Siap menjalankan peek.`,
         nodes: cloneNodes(base),
+        pseudocodeLine: 1,
       };
 
       const highlighted = markNodeStatus(base, topIndex, "highlight");
@@ -235,6 +241,7 @@ export function executeStackOperation(
         stepIndex: 1,
         description: `Periksa puncak stack (top): node ${top.id} bernilai ${top.value}.`,
         nodes: cloneNodes(highlighted),
+        pseudocodeLine: 2,
       };
 
       const found = markNodeStatus(base, topIndex, "found");
@@ -242,6 +249,7 @@ export function executeStackOperation(
         stepIndex: 2,
         description: `Peek berhasil. Nilai puncak stack adalah ${top.value}; isi stack tidak berubah.`,
         nodes: cloneNodes(found),
+        pseudocodeLine: 3,
       };
 
       const steps: readonly OperationStep[] = [

@@ -167,6 +167,7 @@ function handleInsert(
       stepIndex: 0,
       description: `State awal BST kosong. Siap menjalankan insert(${value}).`,
       nodes: cloneNodes(base),
+      pseudocodeLine: 1,
     };
 
     const newId = createNodeId(BST_PREFIX, nextIdCounter);
@@ -183,6 +184,7 @@ function handleInsert(
       stepIndex: 1,
       description: `Node baru ${newId} bernilai ${value} menjadi root BST pada depth 0.`,
       nodes: cloneNodes(afterInsert),
+      pseudocodeLine: 2,
     };
 
     const steps: readonly OperationStep[] = [initialStep, finalStep];
@@ -254,6 +256,7 @@ function handleInsert(
       stepIndex: 0,
       description: `State awal BST: ${describeTree(base)}. Siap menjalankan insert(${value}).`,
       nodes: cloneNodes(base),
+      pseudocodeLine: 1,
     },
   ];
 
@@ -269,6 +272,7 @@ function handleInsert(
       stepIndex: steps.length,
       description,
       nodes: cloneNodes(markNodeStatus(base, entry.node.id, "highlight")),
+      pseudocodeLine: isLast ? 4 : 3,
     });
   });
 
@@ -296,6 +300,7 @@ function handleInsert(
     stepIndex: steps.length,
     description: `Node baru ${newId} bernilai ${value} disisipkan sebagai anak ${insertSide === "left" ? "kiri" : "kanan"} node ${parent.id} pada depth ${insertDepth}.`,
     nodes: cloneNodes(afterInsert),
+    pseudocodeLine: 4,
   };
   steps.push(finalStep);
 
@@ -329,6 +334,7 @@ function handleSearch(
           ? `State awal BST kosong. Siap menjalankan search(${value}).`
           : `State awal BST: ${describeTree(base)}. Siap menjalankan search(${value}).`,
       nodes: cloneNodes(base),
+      pseudocodeLine: 1,
     },
   ];
 
@@ -337,6 +343,7 @@ function handleSearch(
       stepIndex: steps.length,
       description: `BST kosong; tidak ada node untuk ditelusuri. Nilai ${value} tidak ditemukan.`,
       nodes: cloneNodes(base),
+      pseudocodeLine: 4,
     });
     return notFoundOutcome(
       "search",
@@ -358,6 +365,7 @@ function handleSearch(
         stepIndex: steps.length,
         description: `Penelusuran mencapai node ${current.id}: nilai ${current.value} cocok dengan target ${value}.`,
         nodes: cloneNodes(foundNodes),
+        pseudocodeLine: 3,
       });
 
       const finalNodes = cloneNodes(foundNodes);
@@ -387,6 +395,7 @@ function handleSearch(
       stepIndex: steps.length,
       description,
       nodes: cloneNodes(markNodeStatus(base, current.id, "highlight")),
+      pseudocodeLine: nextId ? 2 : 4,
     });
 
     if (!nextId) {
@@ -421,6 +430,7 @@ function handleDelete(
           ? `State awal BST kosong. Siap menjalankan delete(${value}).`
           : `State awal BST: ${describeTree(base)}. Siap menjalankan delete(${value}).`,
       nodes: cloneNodes(base),
+      pseudocodeLine: 1,
     },
   ];
 
@@ -429,6 +439,7 @@ function handleDelete(
       stepIndex: steps.length,
       description: `BST kosong; tidak ada node untuk ditelusuri. Nilai ${value} tidak ditemukan.`,
       nodes: cloneNodes(base),
+      pseudocodeLine: 3,
     });
     return notFoundOutcome(
       "delete",
@@ -453,6 +464,7 @@ function handleDelete(
         stepIndex: steps.length,
         description: `Penelusuran mencapai node ${current.id}: nilai ${current.value} cocok dengan target ${value} dan akan dihapus.`,
         nodes: cloneNodes(markNodeStatus(base, current.id, "found")),
+        pseudocodeLine: 4,
       });
       break;
     }
@@ -469,6 +481,7 @@ function handleDelete(
       stepIndex: steps.length,
       description,
       nodes: cloneNodes(markNodeStatus(base, current.id, "highlight")),
+      pseudocodeLine: nextId ? 2 : 3,
     });
 
     if (!nextId) {
@@ -497,10 +510,12 @@ function handleDelete(
   const rightId = target.rightId ?? null;
   let remaining: readonly NodeModel[];
   let mutationDescription: string;
+  let mutationLine: number;
 
   if (leftId === null && rightId === null) {
     if (parentId === null) {
       remaining = [];
+      mutationLine = 6;
       mutationDescription = `Node ${targetId} bernilai ${targetValue} adalah root tanpa anak; node dihapus dan BST menjadi kosong.`;
     } else {
       remaining = base
@@ -516,6 +531,7 @@ function handleDelete(
               }
             : { ...node, status: "default" as const },
         );
+      mutationLine = 6;
       mutationDescription = `Node daun ${targetId} bernilai ${targetValue} dihapus; pointer ${sideFromParent === "left" ? "kiri" : "kanan"} node ${parentId} diatur menjadi null.`;
     }
   } else if (leftId === null || rightId === null) {
@@ -533,6 +549,7 @@ function handleDelete(
         child,
         ...withoutTarget.filter((_, index) => index !== childIndex),
       ];
+      mutationLine = 7;
       mutationDescription = `Node root ${targetId} bernilai ${targetValue} dengan satu anak dihapus; node ${childId} bernilai ${child?.value ?? "?"} menjadi root baru pada depth 0.`;
     } else {
       remaining = base
@@ -546,6 +563,7 @@ function handleDelete(
             ? { ...node, status: "default" as const, leftId: childId }
             : { ...node, status: "default" as const, rightId: childId };
         });
+      mutationLine = 7;
       mutationDescription = `Node ${targetId} bernilai ${targetValue} dengan satu anak dihapus; pointer ${sideFromParent === "left" ? "kiri" : "kanan"} node ${parentId} disambungkan langsung ke anak ${childId}.`;
     }
   } else {
@@ -575,6 +593,7 @@ function handleDelete(
       stepIndex: steps.length,
       description: `In-order successor untuk node ${targetId} (nilai ${targetValue}) adalah node ${successor.id} bernilai ${successor.value}, yaitu node terkecil di subtree kanan. Nilai successor akan disalin ke node target lalu node successor dihapus dalam satu langkah atomik.`,
       nodes: cloneNodes(markNodeStatus(base, successor.id, "highlight")),
+      pseudocodeLine: 5,
     });
 
     const withoutSuccessor = base.filter(
@@ -605,6 +624,7 @@ function handleDelete(
       return { ...node, status: "default" as const };
     });
 
+    mutationLine = 8;
     mutationDescription = `Copy-successor atomik: nilai ${successor.value} dari node successor ${successor.id} disalin ke node ${targetId} (ID target dipertahankan); node successor ${successor.id} dihapus dan pointer anak kirinya digantikan ${successorRightId ?? "null"}.`;
   }
 
@@ -612,6 +632,7 @@ function handleDelete(
     stepIndex: steps.length,
     description: mutationDescription,
     nodes: cloneNodes(remaining),
+    pseudocodeLine: mutationLine,
   });
 
   const finalNodes = cloneNodes(remaining);
@@ -738,6 +759,7 @@ function handleTraversal(
         description: `BST kosong; traversal ${operation} tidak mengunjungi node apa pun.`,
         nodes: cloneNodes(base),
         outputSoFar: [],
+        pseudocodeLine: 5,
       },
     ];
 
@@ -756,6 +778,12 @@ function handleTraversal(
     };
   }
 
+  const visitLine: Record<TraversalOperation, number> = {
+    inOrder: 3,
+    preOrder: 2,
+    postOrder: 4,
+  };
+
   const order = collectTraversalOrder(base, operation);
   const steps: OperationStep[] = [
     {
@@ -763,6 +791,7 @@ function handleTraversal(
       description: `State awal BST: ${describeTree(base)}. Siap menjalankan traversal ${operation}.`,
       nodes: cloneNodes(base),
       outputSoFar: [],
+      pseudocodeLine: 1,
     },
   ];
   const visitedIds = new Set<string>();
@@ -777,6 +806,7 @@ function handleTraversal(
       description: `Kunjungi node ${node.id} bernilai ${node.value} (${operation}, urutan ke-${values.length} dari ${order.length}).`,
       nodes: cloneNodes(markVisitedStatuses(base, visitedIds)),
       outputSoFar: [...values],
+      pseudocodeLine: visitLine[operation],
     });
   }
 
@@ -785,6 +815,7 @@ function handleTraversal(
     description: `Traversal ${operation} selesai dengan urutan nilai: ${values.join(", ")}. Struktur BST tidak berubah.`,
     nodes: cloneNodes(base),
     outputSoFar: [...values],
+    pseudocodeLine: 5,
   });
 
   const finalNodes = cloneNodes(base);

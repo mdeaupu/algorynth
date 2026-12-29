@@ -83,6 +83,7 @@ function traverseFromHead(
       stepIndex: 0,
       description: `State awal singly linked list (head → tail): ${formatLinkedListValues(base)}. Siap menjalankan ${operation}(${target}).`,
       nodes: cloneNodes(base),
+      pseudocodeLine: 1,
     },
   ];
 
@@ -100,6 +101,7 @@ function traverseFromHead(
         stepIndex: steps.length,
         description,
         nodes: cloneNodes(foundNodes),
+        pseudocodeLine: 3,
       });
 
       return { steps, foundIndex: index };
@@ -116,6 +118,7 @@ function traverseFromHead(
       stepIndex: steps.length,
       description,
       nodes: cloneNodes(markNodeStatus(base, index, "highlight")),
+      pseudocodeLine: isLast ? 4 : 2,
     });
   }
 
@@ -124,6 +127,7 @@ function traverseFromHead(
       stepIndex: steps.length,
       description: `Singly linked list kosong; tidak ada node yang dapat ditelusuri. Nilai ${target} tidak ditemukan.`,
       nodes: cloneNodes(base),
+      pseudocodeLine: 4,
     });
   }
 
@@ -254,6 +258,7 @@ export function executeLinkedListOperation(
         stepIndex: 0,
         description: `State awal singly linked list (head → tail): ${formatLinkedListValues(base)}. Siap menjalankan ${normalized.operation}(${value}).`,
         nodes: cloneNodes(base),
+        pseudocodeLine: 1,
       };
 
       const addedNode: NodeModel = {
@@ -284,6 +289,7 @@ export function executeLinkedListOperation(
         stepIndex: 1,
         description: resultDescription,
         nodes: cloneNodes(afterInsert),
+        pseudocodeLine: 2,
       };
 
       const steps: readonly OperationStep[] = [initialStep, finalStep];
@@ -338,6 +344,7 @@ export function executeLinkedListOperation(
         stepIndex: traversal.steps.length,
         description: describeDeleteRemoval(base, targetIndex),
         nodes: cloneNodes(remaining),
+        pseudocodeLine: 5,
       };
 
       const steps: readonly OperationStep[] = [

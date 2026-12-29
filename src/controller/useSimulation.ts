@@ -9,6 +9,7 @@ import {
   initialSimulationState,
   selectVisualizationState,
   simulationReducer,
+  type HistoryEntry,
   type SimulationAction,
   type SimulationState,
 } from "./simulation";
@@ -38,6 +39,8 @@ export interface UseSimulationResult {
   readonly clearStructure: () => void;
   readonly setSpeed: (speedMs: number) => void;
   readonly clearFeedback: () => void;
+  readonly goToStep: (stepIndex: number) => void;
+  readonly history: readonly HistoryEntry[];
 }
 
 export function useSimulation(): UseSimulationResult {
@@ -122,6 +125,10 @@ export function useSimulation(): UseSimulationResult {
     dispatch({ type: "CLEAR_FEEDBACK" });
   }, []);
 
+  const goToStep = useCallback((stepIndex: number) => {
+    dispatch({ type: "GO_TO_STEP", stepIndex });
+  }, []);
+
   return {
     state,
     visualization: selectVisualizationState(state),
@@ -136,5 +143,7 @@ export function useSimulation(): UseSimulationResult {
     loadPreset,
     setSpeed,
     clearFeedback,
+    goToStep,
+    history: state.history,
   };
 }
