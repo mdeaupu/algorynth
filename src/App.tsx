@@ -1,122 +1,184 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useCallback, useState } from "react";
+import type {
+  OperationName,
+  OperationRequest,
+  StructureType,
+} from "./models/types";
+import { OPERATIONS_BY_STRUCTURE } from "./core/constants";
+import { useSimulation } from "./controller/useSimulation";
+import { loadSamplePreset } from "./core/samples";
+import { StructureSelector } from "./components/controls/StructureSelector";
+import { OperationForm } from "./components/controls/OperationForm";
+import { PlaybackControls } from "./components/controls/PlaybackControls";
+import { ExplanationPanel } from "./components/explanation/ExplanationPanel";
+import { ComplexityPanel } from "./components/explanation/ComplexityPanel";
+import { Visualizer } from "./components/visualizer/Visualizer";
+import { STRUCTURE_META } from "./components/labels";
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const {
+    state,
+    visualization,
+    selectStructure,
+    runOperation,
+    stepForward,
+    stepBackward,
+    play,
+    pause,
+    replaySteps,
+    clearStructure,
+    loadPreset,
+    setSpeed,
+  } = useSimulation();
+
+  const [selectedByStructure, setSelectedByStructure] = useState<
+    Partial<Record<StructureType, OperationName>>
+  >({});
+
+  const structure = visualization.structure;
+  const session = state.sessions[structure];
+  const run = session.run;
+
+  const supportedOperations: readonly OperationName[] =
+    OPERATIONS_BY_STRUCTURE[structure];
+  const storedOperation = selectedByStructure[structure];
+  const activeOperation: OperationName =
+    storedOperation !== undefined &&
+    supportedOperations.includes(storedOperation)
+      ? storedOperation
+      : (supportedOperations[0] as OperationName);
+
+  const handleSelectStructure = useCallback(
+    (next: StructureType) => {
+      selectStructure(next);
+    },
+    [selectStructure],
+  );
+
+  const handleRunOperation = useCallback(
+    (request: OperationRequest) => {
+      runOperation(request);
+    },
+    [runOperation],
+  );
+
+  const handleLoadSample = useCallback(() => {
+    const preset = loadSamplePreset(structure);
+    loadPreset(structure, preset.nodes, preset.nextIdCounter);
+  }, [structure, loadPreset]);
+
+  const handleClearStructure = useCallback(() => {
+    clearStructure();
+  }, [clearStructure]);
+
+  const stepCount = visualization.stepCount;
+  const playback = visualization.playback;
+  const hasRun = stepCount > 0;
+  const isWarning =
+    run !== null && run.isWarning && session.feedback === null;
+  const canClear =
+    session.committedNodes.length > 0 || run !== null || session.feedback !== null;
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
+    <div className="min-h-screen bg-canvas">
+      <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
+        <header className="mb-5">
+          <h1 className="text-[28px] font-bold leading-tight tracking-tight text-ink sm:text-[30px]">
+            Algorynth — Data Structure Visualizer
+          </h1>
+          <p className="mt-1 max-w-3xl text-sm leading-relaxed text-ink-muted">
+            Visualisasi interaktif langkah demi langkah untuk Stack, Queue,
+            Singly Linked List, dan Binary Search Tree. Pilih struktur, jalankan
+            operasi, lalu telusuri setiap langkahnya.
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+        </header>
 
-      <div className="ticks"></div>
+        <StructureSelector value={structure} onChange={handleSelectStructure} />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:items-start">
+          <div className="order-1 min-w-0 lg:col-start-1 lg:row-start-1">
+            <Visualizer
+              structure={structure}
+              nodes={visualization.nodes}
+              stepCount={stepCount}
+              playback={playback}
+              isWarning={isWarning}
+            />
+          </div>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+          <section
+            aria-labelledby="operations-heading"
+            className="order-2 flex min-w-0 flex-col gap-4 rounded-2xl border border-border bg-surface p-4 shadow-sm lg:col-start-2 lg:row-start-1"
+          >
+            <div>
+              <h2 id="operations-heading" className="text-base font-semibold text-ink">
+                Operasi &amp; Kontrol
+              </h2>
+              <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
+                Struktur aktif:{" "}
+                <strong className="text-ink">
+                  {STRUCTURE_META[structure].label}
+                </strong>
+                . Hanya operasi yang didukung struktur ini yang ditampilkan.
+              </p>
+            </div>
+
+            <OperationForm
+              key={structure}
+              structure={structure}
+              selectedOperation={activeOperation}
+              onSelectOperation={(operation) => {
+                setSelectedByStructure((previous) => ({
+                  ...previous,
+                  [structure]: operation,
+                }));
+              }}
+              onRun={handleRunOperation}
+              onLoadSample={handleLoadSample}
+              onClear={handleClearStructure}
+              canClear={canClear}
+              feedback={session.feedback}
+              warning={isWarning ? (run?.message ?? null) : null}
+            />
+
+            <PlaybackControls
+              playback={playback}
+              stepIndex={visualization.stepIndex}
+              stepCount={stepCount}
+              speedMs={state.playbackSpeedMs}
+              onStepBackward={stepBackward}
+              onStepForward={stepForward}
+              onPlay={play}
+              onPause={pause}
+              onReplay={replaySteps}
+              onSpeedChange={setSpeed}
+            />
+          </section>
+
+          <div className="order-3 min-w-0 lg:col-start-1 lg:row-start-2">
+            <ExplanationPanel
+              description={visualization.description}
+              output={visualization.output}
+              message={run?.message ?? null}
+              isWarning={run !== null && run.isWarning}
+              hasRun={hasRun}
+            />
+          </div>
+
+          <div className="order-4 min-w-0 lg:col-start-2 lg:row-start-2">
+            <ComplexityPanel
+              complexity={visualization.complexity}
+              hasRun={hasRun}
+            />
+          </div>
+        </div>
+
+        <footer className="mt-8 border-t border-border pt-4 text-[11px] leading-relaxed text-ink-muted">
+          Algorynth berjalan sepenuhnya di browser Anda. Tidak ada backend,
+          database, login, atau telemetry; state simulasi hanya tersimpan di
+          memori browser selama sesi ini.
+        </footer>
+      </div>
+    </div>
+  );
 }
-
-export default App

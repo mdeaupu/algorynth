@@ -1,0 +1,139 @@
+import type { SVGProps } from "react";
+
+type IconProps = SVGProps<SVGSVGElement>;
+
+function baseProps(props: IconProps): IconProps {
+  return {
+    width: 16,
+    height: 16,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 2,
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    "aria-hidden": true,
+    focusable: false,
+    ...props,
+  };
+}
+
+export function IconPlay(props: IconProps) {
+  return (
+    <svg {...baseProps(props)}>
+      <path d="M7 4.5v15l12-7.5-12-7.5Z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function IconPause(props: IconProps) {
+  return (
+    <svg {...baseProps(props)}>
+      <rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none" />
+      <rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function IconStepBackward(props: IconProps) {
+  return (
+    <svg {...baseProps(props)}>
+      <path d="M6 5v14" />
+      <path d="M19 5.5 9 12l10 6.5v-13Z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function IconStepForward(props: IconProps) {
+  return (
+    <svg {...baseProps(props)}>
+      <path d="M18 5v14" />
+      <path d="M5 5.5 15 12 5 18.5v-13Z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function IconReplay(props: IconProps) {
+  return (
+    <svg {...baseProps(props)}>
+      <path d="M4 12a8 8 0 1 0 2.6-5.9" />
+      <path d="M4 4v4h4" />
+    </svg>
+  );
+}
+
+export function IconSample(props: IconProps) {
+  return (
+    <svg {...baseProps(props)}>
+      <rect x="4" y="4" width="16" height="16" rx="3" />
+      <path d="M8 9h8M8 12h8M8 15h5" />
+    </svg>
+  );
+}
+
+export function IconClear(props: IconProps) {
+  return (
+    <svg {...baseProps(props)}>
+      <path d="M4 7h16" />
+      <path d="M9 7V4.5h6V7" />
+      <path d="M6.5 7 7.5 19.5h9L17.5 7" />
+      <path d="M10 11v5M14 11v5" />
+    </svg>
+  );
+}
+
+export function IconWarning(props: IconProps) {
+  return (
+    <svg {...baseProps(props)}>
+      <path d="M12 3.5 22 20H2L12 3.5Z" />
+      <path d="M12 10v4.5" />
+      <circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function IconError(props: IconProps) {
+  return (
+    <svg {...baseProps(props)}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9 9l6 6M15 9l-6 6" />
+    </svg>
+  );
+}
+
+export function IconSuccess(props: IconProps) {
+  return (
+    <svg {...baseProps(props)}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8 12.5 2.5 2.5L16 9.5" />
+    </svg>
+  );
+}
+
+export function IconInfo(props: IconProps) {
+  return (
+    <svg {...baseProps(props)}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5" />
+      <circle cx="12" cy="8" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function IconArrowRight(props: IconProps) {
+  return (
+    <svg {...baseProps(props)}>
+      <path d="M4 12h15" />
+      <path d="m13 6 6 6-6 6" />
+    </svg>
+  );
+}
+
+export function IconEmpty(props: IconProps) {
+  return (
+    <svg {...baseProps(props)}>
+      <rect x="3.5" y="5" width="17" height="14" rx="3" strokeDasharray="4 3" />
+      <path d="M9 12h6" />
+    </svg>
+  );
+}

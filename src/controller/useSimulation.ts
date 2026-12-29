@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useReducer } from "react";
 import type {
+  NodeModel,
   OperationRequest,
   StructureType,
   VisualizationState,
@@ -19,6 +20,11 @@ export interface RunOperationOptions {
 export interface UseSimulationResult {
   readonly state: SimulationState;
   readonly visualization: VisualizationState;
+  readonly loadPreset: (
+    structure: StructureType,
+    nodes: readonly NodeModel[],
+    nextIdCounter: number,
+  ) => void;
   readonly selectStructure: (structure: StructureType) => void;
   readonly runOperation: (
     request: OperationRequest,
@@ -58,6 +64,13 @@ export function useSimulation(): UseSimulationResult {
       window.clearTimeout(timerId);
     };
   }, [isPlaying, activeStepIndex, playbackSpeedMs]);
+
+  const loadPreset = useCallback(
+    (structure: StructureType, nodes: readonly NodeModel[], nextIdCounter: number) => {
+      dispatch({ type: "LOAD_PRESET", structure, nodes, nextIdCounter });
+    },
+    [],
+  );
 
   const selectStructure = useCallback((structure: StructureType) => {
     dispatch({ type: "SELECT_STRUCTURE", structure });
@@ -120,6 +133,7 @@ export function useSimulation(): UseSimulationResult {
     pause,
     replaySteps,
     clearStructure,
+    loadPreset,
     setSpeed,
     clearFeedback,
   };

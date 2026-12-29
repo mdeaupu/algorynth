@@ -59,6 +59,12 @@ export type SimulationAction =
   | { readonly type: "TICK" }
   | { readonly type: "REPLAY_STEPS" }
   | { readonly type: "CLEAR_STRUCTURE" }
+  | {
+      readonly type: "LOAD_PRESET";
+      readonly structure: StructureType;
+      readonly nodes: readonly NodeModel[];
+      readonly nextIdCounter: number;
+    }
   | { readonly type: "SET_SPEED"; readonly speedMs: number }
   | { readonly type: "CLEAR_FEEDBACK" };
 
@@ -379,6 +385,19 @@ export function simulationReducer(
 
         return createEmptySession();
       });
+    }
+
+    case "LOAD_PRESET": {
+      if (action.structure !== state.activeStructure) {
+        return state;
+      }
+
+      return updateActiveSession(state, () => ({
+        committedNodes: action.nodes,
+        nextIdCounter: action.nextIdCounter,
+        run: null,
+        feedback: null,
+      }));
     }
 
     case "SET_SPEED": {
