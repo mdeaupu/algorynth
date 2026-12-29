@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type {
   OperationName,
   OperationRequest,
@@ -14,7 +14,23 @@ import { PlaybackControls } from "./components/controls/PlaybackControls";
 import { ExplanationPanel } from "./components/explanation/ExplanationPanel";
 import { ComplexityPanel } from "./components/explanation/ComplexityPanel";
 import { Visualizer } from "./components/visualizer/Visualizer";
+import { HistoryPanel } from "./components/visualizer/HistoryPanel";
+import { IconSun, IconMoon } from "./components/icons";
 import { STRUCTURE_META } from "./components/labels";
+
+const THEME_STORAGE_KEY = "algorynth:theme";
+
+function loadTheme(): "light" | "dark" {
+  try {
+    const stored = localStorage.getItem(THEME_STORAGE_KEY);
+    if (stored === "light" || stored === "dark") {
+      return stored;
+    }
+  } catch {
+    // Biarkan default terang jika penyimpanan tidak tersedia.
+  }
+  return "light";
+}
 
 export default function App() {
   const {
@@ -31,11 +47,46 @@ export default function App() {
     loadPreset,
     setSpeed,
     goToStep,
+    history,
   } = useSimulation();
 
   const [selectedByStructure, setSelectedByStructure] = useState<
     Partial<Record<StructureType, OperationName>>
   >({});
+  const [valueByStructure, setValueByStructure] = useState<
+    Partial<Record<StructureType, string>>
+  >({});
+  const [theme, setTheme] = useState<"light" | "dark">(loadTheme);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Abaikan jika penyimpanan tidak tersedia.
+    }
+  }, [theme]);
+
+  const handleToggleTheme = useCallback(() => {
+    setTheme((previous) => (previous === "light" ? "dark" : "light"));
+  }, []);
+
+  const handleValueChange = useCallback(
+    (structure: StructureType, value: string) => {
+      setValueByStructure((previous) => ({ ...previous, [structure]: value }));
+    },
+    [],
+  );
+
+  const handlePickNodeValue = useCallback(
+    (structure: StructureType, value: number) => {
+      setValueByStructure((previous) => ({
+        ...previous,
+        [structure]: String(value),
+      }));
+    },
+    [],
+  );
 
   const structure = visualization.structure;
   const session = state.sessions[structure];
@@ -111,15 +162,37 @@ export default function App() {
   return (
     <div className="min-h-screen bg-canvas">
       <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
-        <header className="mb-5">
-          <h1 className="text-[28px] font-bold leading-tight tracking-tight text-ink sm:text-[30px]">
-            Algorynth — Data Structure Visualizer
-          </h1>
-          <p className="mt-1 max-w-3xl text-sm leading-relaxed text-ink-muted">
-            Visualisasi interaktif langkah demi langkah untuk Stack, Queue,
-            Singly Linked List, dan Binary Search Tree. Pilih struktur, jalankan
-            operasi, lalu telusuri setiap langkahnya.
-          </p>
+        <header
+          className="mb-5 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3"
+        >
+          <div>
+            <h1 className="text-[28px] font-bold leading-tight tracking-tight text-ink sm:text-[30px]">
+              Algorynth — Data Structure Visualizer
+            </h1>
+            <p className="mt-1 max-w-3xl text-sm leading-relaxed text-ink-muted">
+              Visualisasi interaktif langkah demi langkah untuk Stack, Queue,
+              Singly Linked List, dan Binary Search Tree. Pilih struktur,
+              jalankan operasi, lalu telusuri setiap langkahnya.
+            </p>
+          </div>
+          <button
+            type="button"
+            aria-pressed={theme === "dark"}
+            aria-label={
+              theme === "light" ? "Ganti ke tema gelap" : "Ganti ke tema terang"
+            }
+            onClick={handleToggleTheme}
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            {theme === "light" ? (
+              <IconMoon width="18" height="18" />
+            ) : (
+              <IconSun width="18" height="18" />
+            )}
+            <span>
+              {theme === "light" ? "Tema Gelap" : "Tema Terang"}
+            </span>
+          </button>
         </header>
 
         <StructureSelector value={structure} onChange={handleSelectStructure} />
@@ -132,7 +205,9 @@ export default function App() {
               stepCount={stepCount}
               playback={playback}
               isWarning={isWarning}
+              onPickValue={(value) => handlePickNodeValue(structure, value)}
             />
+            <HistoryPanel history={history} />
           </div>
 
           <section
@@ -167,6 +242,8 @@ export default function App() {
               onBatchAdd={handleBatchAdd}
               onClear={handleClearStructure}
               canClear={canClear}
+              valueText={valueByStructure[structure] ?? ""}
+              onValueChange={(value) => handleValueChange(structure, value)}
               feedback={session.feedback}
               warning={isWarning ? (run?.message ?? null) : null}
             />

@@ -13,7 +13,7 @@ export function StackView({ nodes }: StackViewProps) {
     <div className="flex min-h-[320px] flex-col items-center gap-3 overflow-y-auto py-3">
       <div className="flex flex-col items-center gap-0.5">
         <span
-          className="inline-flex items-center gap-1 rounded-md border border-primary bg-primary px-2 py-0.5 text-[10px] font-bold tracking-wide text-white shadow-sm"
+          className="inline-flex items-center gap-1 rounded-md border border-primary bg-primary px-2 py-0.5 text-[10px] font-bold tracking-wide text-on-primary shadow-sm"
           aria-hidden="true"
         >
           TOP
@@ -37,8 +37,9 @@ export function StackView({ nodes }: StackViewProps) {
             >
               <div
                 className={[
-                  "relative flex min-w-28 flex-col items-center gap-0.5 px-4 py-2 text-center",
+                  "relative flex min-w-28 flex-col items-center gap-0.5 px-4 py-2 text-center node-transition",
                   visual.boxClass,
+                  node.status === "active" ? "node-pulse" : "",
                 ].join(" ")}
               >
                 <StatusBadge status={node.status} />

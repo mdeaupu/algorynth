@@ -54,8 +54,9 @@ export function QueueView({ nodes }: QueueViewProps) {
                 </div>
                 <div
                   className={[
-                    "relative flex min-w-24 flex-col items-center gap-0.5 px-4 py-2 text-center",
+                    "relative flex min-w-24 flex-col items-center gap-0.5 px-4 py-2 text-center node-transition",
                     visual.boxClass,
+                    node.status === "active" ? "node-pulse" : "",
                   ].join(" ")}
                 >
                   <StatusBadge status={node.status} />

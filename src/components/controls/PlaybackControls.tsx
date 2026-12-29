@@ -169,7 +169,7 @@ export function PlaybackControls({
           disabled={!canPlay}
           onClick={isPlaying ? onPause : onPlay}
           aria-pressed={isPlaying}
-          className="inline-flex flex-1 basis-24 items-center justify-center gap-1.5 rounded-lg border border-primary bg-primary px-2.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-45 sm:text-sm"
+          className="inline-flex flex-1 basis-24 items-center justify-center gap-1.5 rounded-lg border border-primary bg-primary px-2.5 py-2 text-xs font-semibold text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-45 sm:text-sm"
         >
           {isPlaying ? (
             <>

@@ -5,6 +5,8 @@ import { IconArrowRight } from "../icons";
 
 export interface LinkedListViewProps {
   readonly nodes: readonly NodeModel[];
+  /** Jika diisi, klik node akan menyalin nilai node ke input nilai form operasi. */
+  readonly onPickValue?: (value: number) => void;
 }
 
 function PointerArrow() {
@@ -40,7 +42,7 @@ function EndTag({
   );
 }
 
-export function LinkedListView({ nodes }: LinkedListViewProps) {
+export function LinkedListView({ nodes, onPickValue }: LinkedListViewProps) {
   const lastIndex = nodes.length - 1;
 
   return (
@@ -53,49 +55,67 @@ export function LinkedListView({ nodes }: LinkedListViewProps) {
           const isHead = index === 0;
           const isTail = index === lastIndex;
           const visual = getStatusVisual(node.status);
+          const isActive = node.status === "active";
 
           return (
-            <li
-              key={node.id}
-              className="flex items-center"
-              aria-label={`Node ${node.id}, nilai ${node.value}, status ${visual.label}, posisi ${index + 1} dari ${nodes.length}`}
-            >
-              <div className="flex flex-col items-center gap-1.5">
-                <div className="flex h-5 items-center gap-1">
+            <li key={node.id} className="flex items-center">
+              <button
+                type="button"
+                tabIndex={0}
+                aria-label={`Pilih node ${node.id} bernilai ${node.value} (${visual.label}, posisi ${index + 1} dari ${nodes.length}) untuk diisi ke input nilai`}
+                onClick={() => {
+                  onPickValue?.(node.value);
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    onPickValue?.(node.value);
+                  }
+                }}
+                className={[
+                  "flex flex-col items-center gap-1.5 rounded-lg node-transition",
+                  isActive ? "node-pulse" : "",
+                  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                ].join(" ")}
+              >
+                <span className="flex h-5 items-center gap-1">
                   {isHead ? <EndTag label="HEAD" tone="head" /> : null}
                   {isTail ? <EndTag label="TAIL" tone="tail" /> : null}
-                </div>
+                </span>
 
-                <div
+                <span
                   className={[
                     "relative flex h-20 w-32 items-stretch",
                     visual.boxClass,
                   ].join(" ")}
                 >
                   <StatusBadge status={node.status} />
-                  <div className="flex flex-1 flex-col items-center justify-center gap-0.5">
+                  <span className="flex flex-1 flex-col items-center justify-center gap-0.5">
                     <span className="font-mono text-lg font-bold leading-none tabular-nums text-ink">
                       {node.value}
                     </span>
                     <span className="text-[10px] leading-none text-ink-muted">
                       {node.id}
                     </span>
-                  </div>
-                  <div
+                  </span>
+                  <span
                     className="flex w-9 flex-col items-center justify-center border-l-2 border-ink/20 text-[10px] font-semibold text-ink-muted"
                     aria-hidden="true"
                   >
                     next
-                  </div>
-                </div>
-              </div>
+                  </span>
+                </span>
+              </button>
 
               <PointerArrow />
             </li>
           );
         })}
 
-        <li className="flex flex-col items-center gap-1.5" aria-label="Akhir rantai: NULL">
+        <li
+          className="flex flex-col items-center gap-1.5"
+          aria-label="Akhir rantai: NULL"
+        >
           <div className="h-5" aria-hidden="true" />
           <div className="flex h-10 items-center gap-1">
             <span

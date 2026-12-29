@@ -8,6 +8,7 @@ import { StackView } from "./StackView";
 import { QueueView } from "./QueueView";
 import { LinkedListView } from "./LinkedListView";
 import { BstView } from "./BstView";
+import { InfoStrip } from "./InfoStrip";
 import { STATUS_ORDER, STATUS_VISUAL } from "./status";
 import { IconEmpty } from "../icons";
 
@@ -17,6 +18,8 @@ export interface VisualizerProps {
   readonly stepCount: number;
   readonly playback: PlaybackStatus;
   readonly isWarning: boolean;
+  /** Jika diisi, klik node pada Linked List / BST diisi ke input nilai form. */
+  readonly onPickValue?: (value: number) => void;
 }
 
 export function Visualizer({
@@ -25,6 +28,7 @@ export function Visualizer({
   stepCount,
   playback,
   isWarning,
+  onPickValue,
 }: VisualizerProps) {
   const meta = STRUCTURE_META[structure];
   const hasRun = stepCount > 0;
@@ -69,6 +73,8 @@ export function Visualizer({
         </div>
       </header>
 
+      <InfoStrip structure={structure} nodes={nodes} />
+
       <div className="flex flex-1 flex-col">
         {isEmpty ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-3 px-4 py-12 text-center">
@@ -89,9 +95,11 @@ export function Visualizer({
             {structure === "stack" ? <StackView nodes={nodes} /> : null}
             {structure === "queue" ? <QueueView nodes={nodes} /> : null}
             {structure === "linked-list" ? (
-              <LinkedListView nodes={nodes} />
+              <LinkedListView nodes={nodes} onPickValue={onPickValue} />
             ) : null}
-            {structure === "bst" ? <BstView nodes={nodes} /> : null}
+            {structure === "bst" ? (
+              <BstView nodes={nodes} onPickValue={onPickValue} />
+            ) : null}
           </div>
         )}
       </div>

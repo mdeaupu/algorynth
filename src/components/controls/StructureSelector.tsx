@@ -80,7 +80,7 @@ export function StructureSelector({ value, onChange }: StructureSelectorProps) {
               "flex-1 basis-40 rounded-lg border px-3 py-2 text-left transition-colors sm:basis-auto",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
               selected
-                ? "border-primary bg-primary text-white shadow-sm"
+                ? "border-primary bg-primary text-on-primary shadow-sm"
                 : "border-transparent bg-surface text-ink hover:border-border-strong hover:bg-surface-muted",
             ].join(" ")}
           >
@@ -90,7 +90,7 @@ export function StructureSelector({ value, onChange }: StructureSelectorProps) {
             <span
               className={[
                 "mt-0.5 block text-[11px] leading-tight",
-                selected ? "text-white/85" : "text-ink-muted",
+                selected ? "text-on-primary/85" : "text-ink-muted",
               ].join(" ")}
             >
               {meta.tagline}

@@ -66,3 +66,42 @@ Layout harus responsif. Visualisasi lebar (BST atau Linked List) boleh memakai a
 - [ ] Kontrol playback dapat diakses keyboard.
 - [ ] Layout responsif pada ukuran layar relevan.
 - [ ] README memiliki contoh tampilan dan penggunaan.
+
+## 7. Tema Gelap (Dark Mode)
+
+- Tema default tetap terang. Preferensi pengguna disimpan di `localStorage`
+  kunci `algorynth:theme` (hanya state klien, tanpa telemetry).
+- Dark mode diimplementasi sebagai override variabel CSS `--color-*` pada
+  `html.dark` di `src/index.css`, sehingga semua utilitas Tailwind (latar,
+  teks, border, dan warna SVG melalui variabel CSS) otomatis menyesuaikan
+  tanpa menambah kelas `dark:` berulang di setiap komponen.
+- Tombol toggle "Tema Gelap / Tema Terang" berada di header aplikasi.
+- Kontras teks, latar, border, dan warna node/edge/label SVG dipertahankan di
+  kedua tema. Warna latar primer juga memiliki varian foreground
+  `--color-on-*`.
+
+## 8. Animasi dan Transisi
+
+- Perubahan status node (warna dan border) menggunakan transisi halus melalui
+  kelas `node-transition`.
+- Node yang sedang aktif (`active`) mendapat animasi ringan `node-pulse`.
+- Seluruh animasi dan transisi dihentikan otomatis saat
+  `@media (prefers-reduced-motion: reduce)` aktif.
+
+## 9. Strip Info Live dan Riwayat Operasi Sesi
+
+- Strip metrik live di area Visualizer menampilkan `Ukuran: X/Y`,
+  pointer kontekstual (`Top` untuk Stack; `Front`/`Back` untuk Queue;
+  `Head`/`Tail` untuk Singly Linked List; `Depth: X/5` untuk BST), dan
+  badge `Invariant Valid` yang memverifikasi invariant snapshot node saat ini.
+- Riwayat operasi sesi (`history` dari `useSimulation`) ditampilkan dalam
+  panel kolapsibel yang dapat discroll, dan otomatis dikosongkan pada
+  `CLEAR_STRUCTURE` maupun `LOAD_PRESET`.
+
+## 10. Tindakan Cepat Klik Node
+
+- Node pada Singly Linked List dan BST dapat diklik, dan juga diakses
+  keyboard (`Enter` atau `Spasi`) dengan `tabIndex={0}` serta
+  `aria-label` yang jelas.
+- Klik node otomatis mengisi nilai node ke input nilai pada form operasi,
+  sehingga pengguna segera dapat menjalankan `Search` atau `Delete`.

@@ -26,6 +26,10 @@ export interface OperationFormProps {
   readonly onBatchAdd: (values: readonly number[]) => void;
   readonly onClear: () => void;
   readonly canClear: boolean;
+  /** Nilai input saat ini (dikontrol dari luar agar dapat diisi lewat klik node). */
+  readonly valueText: string;
+  /** Dipanggil saat teks input nilai berubah. */
+  readonly onValueChange: (value: string) => void;
   /** Pesan error validasi dari core (feedback sesi). */
   readonly feedback: string | null;
   /** Pesan peringatan VALUE_NOT_FOUND dari run terakhir. */
@@ -52,6 +56,8 @@ export function OperationForm({
   onBatchAdd,
   onClear,
   canClear,
+  valueText,
+  onValueChange,
   feedback,
   warning,
 }: OperationFormProps) {
@@ -60,7 +66,6 @@ export function OperationForm({
   const needsValue = isValueRequired(selectedOperation);
   const canBatch =
     needsValue && BATCH_OPERATIONS.has(selectedOperation);
-  const [valueText, setValueText] = useState("");
   const [batchText, setBatchText] = useState("");
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -141,7 +146,7 @@ export function OperationForm({
                   "min-h-10 rounded-lg border px-2 py-2 text-sm font-medium leading-tight transition-colors",
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                   active
-                    ? "border-primary bg-primary text-white shadow-sm"
+                    ? "border-primary bg-primary text-on-primary shadow-sm"
                     : "border-border bg-surface text-ink hover:border-border-strong hover:bg-surface-muted",
                 ].join(" ")}
               >
@@ -173,7 +178,7 @@ export function OperationForm({
             inputMode="numeric"
             autoComplete="off"
             value={valueText}
-            onChange={(event) => setValueText(event.currentTarget.value)}
+            onChange={(event) => onValueChange(event.currentTarget.value)}
             placeholder="Contoh: 42"
             aria-describedby={`value-help-${structure}`}
             className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-ink placeholder:text-ink-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:max-w-56"
@@ -228,7 +233,7 @@ export function OperationForm({
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-2 rounded-lg border border-primary bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="inline-flex items-center justify-center gap-2 rounded-lg border border-primary bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <IconPlay width="14" height="14" />
           Jalankan Operasi
