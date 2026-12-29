@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import {
   IconStepBackward,
   IconStepForward,
@@ -18,6 +19,7 @@ export interface PlaybackControlsProps {
   readonly onPlay: () => void;
   readonly onPause: () => void;
   readonly onReplay: () => void;
+  readonly onGoToStep: (stepIndex: number) => void;
   readonly onSpeedChange: (speedMs: number) => void;
 }
 
@@ -40,6 +42,7 @@ export function PlaybackControls({
   onPlay,
   onPause,
   onReplay,
+  onGoToStep,
   onSpeedChange,
 }: PlaybackControlsProps) {
   const hasRun = stepCount > 0;
@@ -49,6 +52,58 @@ export function PlaybackControls({
   const canPlay = hasRun && !atEnd;
   const status = PLAYBACK_STATUS_LABELS[playback];
   const displayStep = hasRun ? stepIndex + 1 : 0;
+  const scrubberMax = Math.max(0, stepCount - 1);
+
+  // Pintasan keyboard hanya aktif saat fokus bukan pada elemen input teks,
+  // sehingga mengetik di dalam form tetap aman.
+  useEffect(() => {
+    const handleKeyDown = (event: globalThis.KeyboardEvent) => {
+      const target = event.target;
+      if (
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement
+      ) {
+        return;
+      }
+
+      switch (event.key) {
+        case " ":
+          event.preventDefault();
+          if (isPlaying) {
+            onPause();
+          } else if (canPlay) {
+            onPlay();
+          }
+          break;
+        case "ArrowRight":
+          event.preventDefault();
+          if (!atEnd) {
+            onStepForward();
+          }
+          break;
+        case "ArrowLeft":
+          event.preventDefault();
+          if (!atStart) {
+            onStepBackward();
+          }
+          break;
+        case "r":
+        case "R":
+          if (hasRun) {
+            onReplay();
+          }
+          break;
+        default:
+          break;
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isPlaying, canPlay, onPause, onPlay, atEnd, onStepForward, atStart, onStepBackward, hasRun, onReplay]);
 
   return (
     <section
@@ -56,10 +111,23 @@ export function PlaybackControls({
       className="rounded-xl border border-border bg-surface p-3 shadow-sm"
     >
       <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-baseline gap-2">
-          <span className="text-xs font-medium text-ink-muted">Langkah</span>
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="text-xs font-medium text-ink-muted shrink-0">Langkah</span>
+          <input
+            type="range"
+            min="0"
+            max={scrubberMax}
+            value={stepIndex}
+            disabled={!hasRun}
+            aria-label="Langkah"
+            aria-valuenow={stepIndex}
+            aria-valuemin={0}
+            aria-valuemax={scrubberMax}
+            onChange={(event) => onGoToStep(Number(event.currentTarget.value))}
+            className="h-1.5 w-0 flex-1 rounded bg-surface-muted accent-primary cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+          />
           <span
-            className="font-mono text-sm font-semibold text-ink"
+            className="font-mono text-sm font-semibold text-ink min-w-[2.25rem] text-right"
             aria-live="polite"
             aria-atomic="true"
           >
@@ -171,6 +239,25 @@ export function PlaybackControls({
             );
           })}
         </div>
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-center gap-1 text-[10px] text-ink-muted">
+        <span className="font-medium">Pintasan:</span>
+        <kbd className="inline-flex items-center rounded-md border border-border bg-surface px-1.5 py-0.5 font-medium">
+          Space
+        </kbd>{" "}
+        Play / Jeda
+        <kbd className="inline-flex items-center rounded-md border border-border bg-surface px-1.5 py-0.5 font-medium">
+          ←
+        </kbd>{" "}
+        Langkah Sebelumnya
+        <kbd className="inline-flex items-center rounded-md border border-border bg-surface px-1.5 py-0.5 font-medium">
+          →
+        </kbd>{" "}
+        Langkah Berikutnya
+        <kbd className="inline-flex items-center rounded-md border border-border bg-surface px-1.5 py-0.5 font-medium">
+          R
+        </kbd> Ulangi Langkah
       </div>
     </section>
   );

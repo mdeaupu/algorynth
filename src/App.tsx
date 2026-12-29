@@ -6,7 +6,8 @@ import type {
 } from "./models/types";
 import { OPERATIONS_BY_STRUCTURE } from "./core/constants";
 import { useSimulation } from "./controller/useSimulation";
-import { loadSamplePreset } from "./core/samples";
+import { executeOperation } from "./core/engines";
+import type { Preset } from "./core/samples";
 import { StructureSelector } from "./components/controls/StructureSelector";
 import { OperationForm } from "./components/controls/OperationForm";
 import { PlaybackControls } from "./components/controls/PlaybackControls";
@@ -29,6 +30,7 @@ export default function App() {
     clearStructure,
     loadPreset,
     setSpeed,
+    goToStep,
   } = useSimulation();
 
   const [selectedByStructure, setSelectedByStructure] = useState<
@@ -62,10 +64,37 @@ export default function App() {
     [runOperation],
   );
 
-  const handleLoadSample = useCallback(() => {
-    const preset = loadSamplePreset(structure);
-    loadPreset(structure, preset.nodes, preset.nextIdCounter);
-  }, [structure, loadPreset]);
+  const handleLoadPreset = useCallback(
+    (preset: Preset) => {
+      loadPreset(structure, preset.nodes, preset.nextIdCounter);
+    },
+    [structure, loadPreset],
+  );
+
+  const handleBatchAdd = useCallback(
+    (values: readonly number[]) => {
+      // Setiap angka tetap divalidasi di core; dispatch valid prefix lalu
+      // angka pertama yang gagal agar pesan error core tampil.
+      let nodes = session.committedNodes;
+      let nextIdCounter = session.nextIdCounter;
+      for (const value of values) {
+        const request: OperationRequest = {
+          structure,
+          operation: activeOperation,
+          value,
+        };
+        const outcome = executeOperation(structure, nodes, request, nextIdCounter);
+        runOperation(request);
+        if (!outcome.result.success) {
+          break;
+        }
+        // Lanjut ke angka berikutnya dengan state yang dihasilkan core.
+        nodes = outcome.result.finalNodes;
+        nextIdCounter = outcome.nextIdCounter;
+      }
+    },
+    [structure, activeOperation, session, runOperation],
+  );
 
   const handleClearStructure = useCallback(() => {
     clearStructure();
@@ -134,7 +163,8 @@ export default function App() {
                 }));
               }}
               onRun={handleRunOperation}
-              onLoadSample={handleLoadSample}
+              onLoadPreset={handleLoadPreset}
+              onBatchAdd={handleBatchAdd}
               onClear={handleClearStructure}
               canClear={canClear}
               feedback={session.feedback}
@@ -151,12 +181,16 @@ export default function App() {
               onPlay={play}
               onPause={pause}
               onReplay={replaySteps}
+              onGoToStep={goToStep}
               onSpeedChange={setSpeed}
             />
           </section>
 
           <div className="order-3 min-w-0 lg:col-start-1 lg:row-start-2">
             <ExplanationPanel
+              structure={structure}
+              operation={run !== null ? visualization.complexity.operation : activeOperation}
+              pseudocodeLine={run?.steps[run.stepIndex]?.pseudocodeLine ?? null}
               description={visualization.description}
               output={visualization.output}
               message={run?.message ?? null}

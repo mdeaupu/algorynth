@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import type {
   OperationName,
   OperationRequest,
@@ -8,10 +8,10 @@ import {
   isValueRequired,
   OPERATIONS_BY_STRUCTURE,
 } from "../../core/constants";
+import { loadSamplePresets, type Preset } from "../../core/samples";
 import { OPERATION_META } from "../labels";
 import {
   IconPlay,
-  IconSample,
   IconClear,
   IconWarning,
   IconError,
@@ -22,7 +22,8 @@ export interface OperationFormProps {
   readonly selectedOperation: OperationName;
   readonly onSelectOperation: (operation: OperationName) => void;
   readonly onRun: (request: OperationRequest) => void;
-  readonly onLoadSample: () => void;
+  readonly onLoadPreset: (preset: Preset) => void;
+  readonly onBatchAdd: (values: readonly number[]) => void;
   readonly onClear: () => void;
   readonly canClear: boolean;
   /** Pesan error validasi dari core (feedback sesi). */
@@ -33,20 +34,34 @@ export interface OperationFormProps {
 
 const INTEGER_PATTERN = /^-?\d+$/;
 
+/** Operasi penambahan yang mendukung batch build (input cepat). */
+const BATCH_OPERATIONS: ReadonlySet<OperationName> = new Set([
+  "push",
+  "enqueue",
+  "insertHead",
+  "insertTail",
+  "insert",
+]);
+
 export function OperationForm({
   structure,
   selectedOperation,
   onSelectOperation,
   onRun,
-  onLoadSample,
+  onLoadPreset,
+  onBatchAdd,
   onClear,
   canClear,
   feedback,
   warning,
 }: OperationFormProps) {
   const operations = OPERATIONS_BY_STRUCTURE[structure];
-  const [valueText, setValueText] = useState("");
+  const presets = loadSamplePresets(structure);
   const needsValue = isValueRequired(selectedOperation);
+  const canBatch =
+    needsValue && BATCH_OPERATIONS.has(selectedOperation);
+  const [valueText, setValueText] = useState("");
+  const [batchText, setBatchText] = useState("");
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -70,6 +85,27 @@ export function OperationForm({
         : { structure, operation: selectedOperation, value };
 
     onRun(request);
+  };
+
+  const handlePresetChange = (event: ChangeEvent<HTMLSelectElement>) => {
+    const preset = presets.find((item) => item.id === event.currentTarget.value);
+    if (preset) {
+      onLoadPreset(preset);
+    }
+  };
+
+  const handleBatchSubmit = () => {
+    const values = batchText
+      .split(",")
+      .map((token) => token.trim())
+      .filter((token) => token.length > 0)
+      // Token non-integer dikirim sebagai NaN agar core menolak dengan INVALID_VALUE.
+      .map((token) => (INTEGER_PATTERN.test(token) ? Number(token) : Number.NaN));
+
+    if (values.length > 0) {
+      onBatchAdd(values);
+    }
+    setBatchText("");
   };
 
   const handleSelectOperation = (operation: OperationName) => {
@@ -151,6 +187,44 @@ export function OperationForm({
         </div>
       ) : null}
 
+      {canBatch ? (
+        <div className="space-y-1">
+          <label
+            htmlFor={`batch-${structure}`}
+            className="block text-sm font-medium text-ink"
+          >
+            Input Cepat / Batch Build
+          </label>
+          <input
+            id={`batch-${structure}`}
+            name="batch"
+            type="text"
+            autoComplete="off"
+            value={batchText}
+            onChange={(event) => setBatchText(event.currentTarget.value)}
+            placeholder="50, 30, 70, 20, 40"
+            aria-describedby={`batch-help-${structure}`}
+            className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-ink placeholder:text-ink-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:max-w-56"
+          />
+          <p
+            id={`batch-help-${structure}`}
+            className="text-xs text-ink-muted"
+          >
+            Masukkan daftar bilangan bulat dipisahkan koma. Setiap angka
+            divalidasi secara ketat oleh core; proses berhenti pada angka
+            pertama yang tidak valid.
+          </p>
+          <button
+            type="button"
+            disabled={batchText.trim().length === 0}
+            onClick={handleBatchSubmit}
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Tambah Semua
+          </button>
+        </div>
+      ) : null}
+
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
         <button
           type="submit"
@@ -159,14 +233,29 @@ export function OperationForm({
           <IconPlay width="14" height="14" />
           Jalankan Operasi
         </button>
-        <button
-          type="button"
-          onClick={onLoadSample}
-          className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
-          <IconSample width="15" height="15" />
-          Contoh Data
-        </button>
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:gap-2">
+          <label
+            htmlFor={`preset-${structure}`}
+            className="text-xs font-medium text-ink-muted"
+          >
+            Contoh Data
+          </label>
+          <select
+            id={`preset-${structure}`}
+            value=""
+            onChange={handlePresetChange}
+            className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:max-w-56"
+          >
+            <option value="" disabled>
+              Pilih preset…
+            </option>
+            {presets.map((preset) => (
+              <option key={preset.id} value={preset.id}>
+                {preset.label}
+              </option>
+            ))}
+          </select>
+        </div>
         <button
           type="button"
           onClick={onClear}

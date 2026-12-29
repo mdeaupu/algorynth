@@ -1,8 +1,16 @@
 import type { ReactNode } from "react";
-import type { OperationOutput } from "../../models/types";
+import type {
+  OperationName,
+  OperationOutput,
+  StructureType,
+} from "../../models/types";
 import { IconSuccess, IconWarning } from "../icons";
+import { PseudocodePanel } from "./PseudocodePanel";
 
 export interface ExplanationPanelProps {
+  readonly structure: StructureType;
+  readonly operation: OperationName;
+  readonly pseudocodeLine: number | null;
   readonly description: string;
   readonly output: OperationOutput;
   readonly message: string | null;
@@ -11,6 +19,9 @@ export interface ExplanationPanelProps {
 }
 
 export function ExplanationPanel({
+  structure,
+  operation,
+  pseudocodeLine,
   description,
   output,
   message,
@@ -127,6 +138,12 @@ export function ExplanationPanel({
             </p>
           </div>
         )}
+
+        <PseudocodePanel
+          structure={structure}
+          operation={operation}
+          activeLine={pseudocodeLine}
+        />
       </div>
     </section>
   );
