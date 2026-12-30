@@ -167,7 +167,7 @@ export function OperationForm({
             htmlFor={`value-${structure}`}
             className="text-sm font-medium text-ink"
           >
-            Nilai
+            Nilai{" "}
             <span className="font-normal text-ink-muted">
               (bilangan bulat −999 sampai 999)
             </span>
@@ -182,7 +182,7 @@ export function OperationForm({
             onChange={(event) => onValueChange(event.currentTarget.value)}
             placeholder="Contoh: 42"
             aria-describedby={`value-help-${structure}`}
-            className="w-full rounded-sm border border-border bg-surface px-3 py-2 text-ink placeholder:text-ink-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:max-w-56"
+            className="w-full rounded-sm border border-border bg-surface px-3 py-2 text-ink placeholder:text-ink-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           />
           <p id={`value-help-${structure}`} className="text-[10px] text-ink-muted">
             Hanya bilangan bulat biasa (bukan desimal atau notasi eksponen).
@@ -197,16 +197,16 @@ export function OperationForm({
             onClick={() => setBatchOpen((open) => !open)}
             className="inline-flex items-center gap-1 rounded-sm border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            <span aria-hidden="true">{batchOpen ? "▲" : "▼"}</span>
+            <span aria-hidden="true">{batchOpen ? "▾" : "▸"}</span>
             Input Cepat / Batch Build
           </button>
           {batchOpen && (
-            <div className="space-y-1.5">
+            <div className="space-y-1.5 rounded-sm border border-border bg-surface-muted p-2.5">
               <label
                 htmlFor={`batch-${structure}`}
                 className="text-sm font-medium text-ink"
               >
-                Masukkan nilai
+                Masukkan beberapa nilai sekaligus
               </label>
               <input
                 id={`batch-${structure}`}
@@ -216,11 +216,12 @@ export function OperationForm({
                 value={batchText}
                 onChange={(event) => setBatchText(event.currentTarget.value)}
                 placeholder="50, 30, 70, 20, 40"
-                className="w-full rounded-sm border border-border bg-surface px-3 py-2 text-ink placeholder:text-ink-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:max-w-56"
+                className="w-full rounded-sm border border-border bg-surface px-3 py-2 text-ink placeholder:text-ink-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               />
               <p className="text-[10px] text-ink-muted">
-                Daftar bilangan bulat dipisahkan koma; proses berhenti pada
-                angka pertama yang tidak valid.
+                Untuk input cepat beberapa angka sekaligus (dipisahkan koma);
+                tombol <strong>Tambah Semua</strong> hanya memproses daftar ini.
+                Proses berhenti pada angka pertama yang tidak valid.
               </p>
               <button
                 type="button"
@@ -239,16 +240,16 @@ export function OperationForm({
         <div className="flex gap-2 sm:flex-row">
           <button
             type="submit"
-            className="flex-1 min-w-0 inline-flex items-center justify-center gap-2 rounded-sm border border-primary bg-primary px-4 py-2 text-xs font-semibold text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-sm"
+            className="flex-1 min-w-0 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-primary bg-primary px-4 py-2 text-xs font-semibold text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-sm"
           >
             <IconPlay width="13" height="13" />
-            Jalankan Operasi
+            Jalankan
           </button>
           <button
             type="button"
             onClick={onClear}
             disabled={!canClear}
-            className="flex-1 min-w-0 inline-flex items-center justify-center gap-2 rounded-sm border border-border bg-surface px-4 py-2 text-xs font-medium text-ink transition-colors hover:border-danger hover:bg-danger-soft hover:text-danger focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
+            className="flex-1 min-w-0 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-border bg-surface px-4 py-2 text-xs font-medium text-ink transition-colors hover:border-danger hover:bg-danger-soft hover:text-danger focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
           >
             <IconClear width="14" height="14" />
             Kosongkan
@@ -265,7 +266,7 @@ export function OperationForm({
             id={`preset-${structure}`}
             value=""
             onChange={handlePresetChange}
-            className="w-full rounded-sm border border-border bg-surface px-3 py-2 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:max-w-56"
+            className="w-full rounded-sm border border-border bg-surface px-3 py-2 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <option value="" disabled>
               Pilih preset…
@@ -288,7 +289,7 @@ export function OperationForm({
           <IconError width="15" height="15" className="mt-0.5 shrink-0" />
           <div className="min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-wide">
-              Kesalahan validasi
+              Tidak bisa dijalankan
             </p>
             <p className="mt-0.5 text-sm leading-relaxed break-words">
               {feedback}

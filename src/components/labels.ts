@@ -11,6 +11,7 @@ import type {
 
 export interface StructureMeta {
   readonly label: string;
+  readonly shortLabel: string;
   readonly tagline: string;
   readonly emptyHint: string;
 }
@@ -18,23 +19,27 @@ export interface StructureMeta {
 export const STRUCTURE_META: Readonly<Record<StructureType, StructureMeta>> = {
   stack: {
     label: "Stack",
+    shortLabel: "Stack",
     tagline: "LIFO · bottom → top",
-    emptyHint: "Stack kosong. Muat Contoh Data atau jalankan Push.",
+    emptyHint: "Muat preset atau jalankan Push.",
   },
   queue: {
     label: "Queue",
+    shortLabel: "Queue",
     tagline: "FIFO · front → back",
-    emptyHint: "Queue kosong. Muat Contoh Data atau jalankan Enqueue.",
+    emptyHint: "Muat preset atau jalankan Enqueue.",
   },
   "linked-list": {
     label: "Singly Linked List",
+    shortLabel: "Linked List",
     tagline: "Node berantai · head → tail",
-    emptyHint: "List kosong. Muat Contoh Data atau jalankan Insert Head / Insert Tail.",
+    emptyHint: "Muat preset atau jalankan Insert Head / Insert Tail.",
   },
   bst: {
     label: "Binary Search Tree",
+    shortLabel: "BST",
     tagline: "Pohon · kiri < node < kanan",
-    emptyHint: "BST kosong. Muat Contoh Data atau jalankan Insert.",
+    emptyHint: "Muat preset atau jalankan Insert.",
   },
 } as const satisfies Readonly<Record<StructureType, StructureMeta>>;
 

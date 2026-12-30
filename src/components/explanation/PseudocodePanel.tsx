@@ -34,12 +34,10 @@ export function PseudocodePanel({
 
       <div className="px-3 py-3 space-y-1">
         {!isActive || !hasLines ? (
-          <div className="border border-border rounded-sm bg-surface-muted p-3 text-center">
-            <p className="text-sm text-ink-muted leading-relaxed">
-              Belum ada operasi aktif. Jalankan operasi untuk melihat
-              pseudocode langkah demi langkahnya.
-            </p>
-          </div>
+          <p className="text-sm text-ink-muted leading-relaxed">
+            Belum ada operasi aktif. Jalankan operasi untuk melihat
+            pseudocode langkah demi langkahnya.
+          </p>
         ) : (
           <ol role="list" className="divide-y divide-border">
             {lines.map((line, index) => {

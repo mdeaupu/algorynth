@@ -77,8 +77,18 @@ export function BstView({ nodes, onPickValue }: BstViewProps) {
     return null;
   }
 
-  const svgWidth = Math.max(layout.width, 280);
-  const svgHeight = Math.max(layout.height, 180);
+  // layout sudah menyisakan padding 32px di sekeliling node; margin tambahan di
+  // sini memberi ruang untuk ring fokus/badge di tepi dan label mikro
+  // `{id} · d:{depth}` di baris daun (sampai depth 5 / Rantai Miring).
+  const viewPadding = { top: 12, right: 16, bottom: 34, left: 12 } as const;
+  const svgWidth = Math.max(
+    layout.width + viewPadding.left + viewPadding.right,
+    280,
+  );
+  const svgHeight = Math.max(
+    layout.height + viewPadding.top + viewPadding.bottom,
+    180,
+  );
   const positionById = new Map(
     layout.positionedNodes.map((node) => [node.id, node]),
   );
@@ -97,10 +107,22 @@ export function BstView({ nodes, onPickValue }: BstViewProps) {
         aria-label={`Visualisasi Binary Search Tree dengan ${layout.positionedNodes.length} node: ${summary}`}
         width={svgWidth}
         height={svgHeight}
-        viewBox={`0 0 ${svgWidth} ${svgHeight}`}
+        viewBox={`${-viewPadding.left} ${-viewPadding.top} ${svgWidth} ${svgHeight}`}
         className="mx-auto block max-w-none"
       >
         <g aria-hidden="true">
+          <defs>
+            <marker
+              id="bst-edge-arrow"
+              markerWidth="8"
+              markerHeight="8"
+              refX="4"
+              refY="4"
+              orient="auto-start-reverse"
+            >
+              <path d="M0 0 L8 4 L0 8 Z" fill="var(--color-border-strong)" />
+            </marker>
+          </defs>
           {layout.edges.map((edge) => {
             const to = positionById.get(edge.toId);
             return (
@@ -117,6 +139,7 @@ export function BstView({ nodes, onPickValue }: BstViewProps) {
                 }
                 strokeWidth="2"
                 strokeLinecap="round"
+                markerEnd="url(#bst-edge-arrow)"
                 style={{ transition: "stroke 0.2s ease" }}
               />
             );
@@ -177,12 +200,14 @@ export function BstView({ nodes, onPickValue }: BstViewProps) {
                 </text>
                 <text
                   x={node.x}
-                  y={node.y + radius + 15}
+                  y={node.y + radius + 16}
                   textAnchor="middle"
                   fontSize="10"
                   fill="var(--color-ink-muted)"
+                  fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+                  letterSpacing="0.2"
                 >
-                  {node.id}
+                  {node.id} · d:{depthById.get(node.id) ?? 0}
                 </text>
 
                 {style.symbol !== "" ? (

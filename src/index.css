@@ -123,12 +123,26 @@ html.dark {
   animation: algorynth-node-pulse 2s ease-in-out infinite;
 }
 
+/* Node aktif: halo copper (ring) + geser mekanis halus pada HTML.
+   Diubah menjadi diam saat prefers-reduced-motion. */
+.node-active {
+  transform: translateY(-2px);
+}
+
 /* Tekstur dot-grid halus untuk kanvas Visualizer (drafting paper). */
 .canvas-drafting {
   background-color: var(--color-canvas);
   background-image: radial-gradient(
     var(--color-border-strong) 0.35px,
     transparent 0.35px
+  );
+  background-size: 16px 16px;
+}
+
+html.dark .canvas-drafting {
+  background-image: radial-gradient(
+    var(--color-border-strong) 0.5px,
+    transparent 0.5px
   );
   background-size: 16px 16px;
 }
@@ -163,6 +177,14 @@ input[type="range"]:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
+input[type="range"]:disabled::-webkit-slider-thumb {
+  background-color: var(--color-border-strong);
+  cursor: not-allowed;
+}
+input[type="range"]:disabled::-moz-range-thumb {
+  background-color: var(--color-border-strong);
+  cursor: not-allowed;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -171,5 +193,8 @@ input[type="range"]:disabled {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .node-active {
+    transform: none !important;
   }
 }

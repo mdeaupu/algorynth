@@ -138,6 +138,75 @@ export function IconEmpty(props: IconProps) {
   );
 }
 
+/* Ilustrasi kosong bergaris tinta (ink line art) per struktur data.
+   Semua warna diturunkan dari currentColor / variabel tema. */
+function inkLine(props: IconProps) {
+  return baseProps({
+    ...props,
+    viewBox: "0 0 64 64",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.5,
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+  });
+}
+
+export function IconStackEmpty(props: IconProps) {
+  return (
+    <svg {...inkLine(props)}>
+      <line x1="32" y1="56" x2="32" y2="12" />
+      <rect x="12" y="52" width="40" height="8" rx="1" />
+      <rect x="18" y="38" width="28" height="8" rx="1" />
+      <rect x="26" y="24" width="12" height="8" rx="1" />
+    </svg>
+  );
+}
+
+export function IconQueueEmpty(props: IconProps) {
+  return (
+    <svg {...inkLine(props)}>
+      <rect x="10" y="28" width="14" height="12" rx="1" />
+      <rect x="26" y="28" width="14" height="12" rx="1" />
+      <rect x="42" y="28" width="14" height="12" rx="1" />
+      <path d="M58 34h6" />
+      <path d="M56 32 L62 34 L56 36 Z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function IconLinkedListEmpty(props: IconProps) {
+  return (
+    <svg {...inkLine(props)}>
+      <circle cx="18" cy="32" r="6" />
+      <circle cx="34" cy="32" r="6" />
+      <circle cx="50" cy="32" r="6" />
+      <line x1="24" y1="32" x2="28" y2="32" marker-end="url(#ll-arrow)" />
+      <line x1="40" y1="32" x2="44" y2="32" marker-end="url(#ll-arrow)" />
+      <defs>
+        <marker id="ll-arrow" markerWidth="7" markerHeight="7" refX="4" refY="4" orient="auto-start-reverse">
+          <path d="M0 0 L7 4 L0 7 Z" fill="currentColor" />
+        </marker>
+      </defs>
+      <text x="56" y="36" fontSize="10" fontFamily="monospace" fill="currentColor">
+        NULL
+      </text>
+    </svg>
+  );
+}
+
+export function IconBstEmpty(props: IconProps) {
+  return (
+    <svg {...inkLine(props)}>
+      <line x1="32" y1="20" x2="20" y2="44" />
+      <line x1="32" y1="20" x2="44" y2="44" />
+      <circle cx="32" cy="20" r="5" />
+      <circle cx="20" cy="44" r="5" />
+      <circle cx="44" cy="44" r="5" />
+    </svg>
+  );
+}
+
 export function IconSun(props: IconProps) {
   return (
     <svg {...baseProps(props)}>

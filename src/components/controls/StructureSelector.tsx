@@ -62,11 +62,12 @@ export function StructureSelector({
     <div
       role="tablist"
       aria-label="Pilih struktur data"
-      className="flex items-center gap-1 overflow-x-auto"
+      className="flex flex-nowrap items-center gap-1 overflow-x-auto"
     >
       {STRUCTURES.map((structure, index) => {
         const meta = STRUCTURE_META[structure];
         const selected = structure === value;
+        const tabLabel = compact ? meta.shortLabel : meta.label;
 
         return (
           <button
@@ -79,15 +80,17 @@ export function StructureSelector({
             id={`tab-${structure}`}
             aria-selected={selected}
             aria-controls={`panel-${structure}`}
+            aria-label={compact ? `${meta.label} — ${meta.tagline}` : undefined}
+            title={compact ? meta.tagline : undefined}
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(structure)}
             onKeyDown={(event) => handleKeyDown(event, index)}
             className={[
-              "shrink-0 rounded-sm border-b-2 px-2 py-1.5 text-left transition-colors",
+              "shrink-0 rounded-sm border-b border-transparent px-2 py-1 text-left transition-colors",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
               selected
-                ? "border-primary text-primary"
-                : "border-transparent text-ink-muted hover:border-border-strong hover:text-ink",
+                ? "border-b-2 border-primary text-primary"
+                : "text-ink-muted hover:border-border-strong hover:text-ink",
             ].join(" ")}
           >
             <span
@@ -96,7 +99,7 @@ export function StructureSelector({
                 selected ? "font-semibold" : "font-medium",
               ].join(" ")}
             >
-              {meta.label}
+              {tabLabel}
             </span>
             {compact ? null : (
               <span className="mt-0.5 block text-[11px] leading-tight text-ink-muted">

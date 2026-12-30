@@ -1,7 +1,6 @@
 import type { NodeModel } from "../../models/types";
 import { getStatusVisual } from "./status";
 import { StatusBadge } from "./StatusBadge";
-import { IconArrowRight } from "../icons";
 
 export interface LinkedListViewProps {
   readonly nodes: readonly NodeModel[];
@@ -9,15 +8,35 @@ export interface LinkedListViewProps {
   readonly onPickValue?: (value: number) => void;
 }
 
-function PointerArrow() {
+/* Panah pointer "next" antar node dengan marker tegas. */
+function NextArrow({ index }: { readonly index: number }) {
   return (
-    <div
-      className="flex flex-col items-center justify-center px-1 pt-6"
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 14 14"
+      fill="none"
+      stroke="var(--color-border-strong)"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
+      className="shrink-0"
     >
-      <IconArrowRight width="26" height="14" className="text-ink-muted" />
-      <span className="text-[10px] leading-none text-ink-muted">next</span>
-    </div>
+      <defs>
+        <marker
+          id={`ll-arrow-${index}`}
+          markerWidth="8"
+          markerHeight="8"
+          refX="4"
+          refY="4"
+          orient="auto-start-reverse"
+        >
+          <path d="M0 0 L8 4 L0 8 Z" fill="var(--color-border-strong)" />
+        </marker>
+      </defs>
+      <line x1="3" y1="7" x2="11" y2="7" markerEnd={`url(#ll-arrow-${index})`} />
+    </svg>
   );
 }
 
@@ -73,8 +92,8 @@ export function LinkedListView({ nodes, onPickValue }: LinkedListViewProps) {
                   }
                 }}
                 className={[
-                  "flex flex-col items-center gap-1.5 rounded-lg node-transition",
-                  isActive ? "node-pulse" : "",
+                  "flex flex-col items-center gap-1.5 rounded node-transition",
+                  isActive ? "ring-2 ring-primary ring-offset-1 node-active" : "",
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                 ].join(" ")}
               >
@@ -94,8 +113,8 @@ export function LinkedListView({ nodes, onPickValue }: LinkedListViewProps) {
                     <span className="font-mono text-lg font-bold leading-none tabular-nums text-ink">
                       {node.value}
                     </span>
-                    <span className="text-[10px] leading-none text-ink-muted">
-                      {node.id}
+                    <span className="text-[10px] leading-none text-ink-muted font-mono tabular-nums">
+                      {node.id} · idx:{index}
                     </span>
                   </span>
                   <span
@@ -107,7 +126,7 @@ export function LinkedListView({ nodes, onPickValue }: LinkedListViewProps) {
                 </span>
               </button>
 
-              <PointerArrow />
+              {index < lastIndex ? <NextArrow index={index} /> : null}
             </li>
           );
         })}

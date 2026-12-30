@@ -119,13 +119,11 @@ export function ExplanationPanel({
             </div>
           </>
         ) : (
-          <div className="border border-border rounded-sm bg-surface-muted p-3 text-center">
-            <p className="text-sm text-ink-muted leading-relaxed">
-              Belum ada operasi yang dijalankan pada struktur ini. Pilih
-              operasi di sebelah kanan, lalu jalankan untuk melihat penjelasan
-              setiap langkah.
-            </p>
-          </div>
+          <p className="text-sm text-ink-muted leading-relaxed">
+            Belum ada operasi yang dijalankan pada struktur ini. Pilih
+            operasi di sebelah kanan, lalu jalankan untuk melihat penjelasan
+            setiap langkah.
+          </p>
         )}
       </div>
     </section>

@@ -10,7 +10,12 @@ import { LinkedListView } from "./LinkedListView";
 import { BstView } from "./BstView";
 import { InfoStrip } from "./InfoStrip";
 import { STATUS_ORDER, STATUS_VISUAL } from "./status";
-import { IconEmpty } from "../icons";
+import {
+  IconBstEmpty,
+  IconLinkedListEmpty,
+  IconQueueEmpty,
+  IconStackEmpty,
+} from "../icons";
 
 export interface VisualizerProps {
   readonly structure: StructureType;
@@ -20,6 +25,8 @@ export interface VisualizerProps {
   readonly isWarning: boolean;
   /** Jika diisi, klik node pada Linked List / BST diisi ke input nilai form. */
   readonly onPickValue?: (value: number) => void;
+  /** Jika diisi, tombol "Muat Contoh Data" muncul pada empty state. */
+  readonly onLoadDefaultPreset?: () => void;
 }
 
 export function Visualizer({
@@ -29,6 +36,7 @@ export function Visualizer({
   playback,
   isWarning,
   onPickValue,
+  onLoadDefaultPreset,
 }: VisualizerProps) {
   const meta = STRUCTURE_META[structure];
   const hasRun = stepCount > 0;
@@ -77,18 +85,35 @@ export function Visualizer({
 
       <div className="canvas-drafting flex min-h-[340px] flex-1 flex-col">
         {isEmpty ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-2 px-4 py-10 text-center">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-dashed border-border-strong bg-surface text-ink-muted">
-              <IconEmpty width="22" height="22" aria-hidden="true" />
-            </span>
+          <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 px-6 py-12 text-center">
+            <div className="flex h-16 w-28 items-center justify-center text-ink-muted">
+              {structure === "stack" ? (
+                <IconStackEmpty width="96" height="64" strokeWidth={1.5} aria-hidden="true" />
+              ) : structure === "queue" ? (
+                <IconQueueEmpty width="96" height="64" strokeWidth={1.5} aria-hidden="true" />
+              ) : structure === "linked-list" ? (
+                <IconLinkedListEmpty width="96" height="64" strokeWidth={1.5} aria-hidden="true" />
+              ) : (
+                <IconBstEmpty width="96" height="64" strokeWidth={1.5} aria-hidden="true" />
+              )}
+            </div>
             <h3 className="text-sm font-semibold text-ink">
-              {hasRun ? "Tidak ada node pada langkah ini" : `${meta.label} masih kosong`}
+              {hasRun ? "Tidak ada node pada langkah ini" : `${meta.label} kosong`}
             </h3>
-            <p className="max-w-md text-[10px] leading-relaxed text-ink-muted">
+            <p className="max-w-xs text-[10px] leading-relaxed text-ink-muted">
               {hasRun
                 ? "Langkah ini menampilkan struktur kosong, misalnya setelah node terakhir dihapus."
                 : meta.emptyHint}
             </p>
+            {onLoadDefaultPreset ? (
+              <button
+                type="button"
+                onClick={onLoadDefaultPreset}
+                className="inline-flex items-center gap-1.5 rounded-sm border border-primary bg-primary px-3 py-1.5 text-xs font-semibold text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                Muat Contoh Data
+              </button>
+            ) : null}
           </div>
         ) : (
           <div className="min-w-0 px-2 py-2 sm:px-4">

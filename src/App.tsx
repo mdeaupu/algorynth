@@ -7,7 +7,7 @@ import type {
 import { OPERATIONS_BY_STRUCTURE } from "./core/constants";
 import { useSimulation } from "./controller/useSimulation";
 import { executeOperation } from "./core/engines";
-import type { Preset } from "./core/samples";
+import { loadSamplePreset, type Preset } from "./core/samples";
 import { StructureSelector } from "./components/controls/StructureSelector";
 import { OperationForm } from "./components/controls/OperationForm";
 import { PlaybackControls } from "./components/controls/PlaybackControls";
@@ -31,6 +31,15 @@ function loadTheme(): "light" | "dark" {
   }
   return "light";
 }
+
+// Operasi penambahan tunggal yang menambahkan nilai dari input `Nilai`.
+const SINGLE_ADD_OPERATIONS: readonly OperationName[] = [
+  "push",
+  "enqueue",
+  "insertHead",
+  "insertTail",
+  "insert",
+];
 
 export default function App() {
   const {
@@ -110,9 +119,22 @@ export default function App() {
 
   const handleRunOperation = useCallback(
     (request: OperationRequest) => {
+      const outcome = executeOperation(
+        structure,
+        session.committedNodes,
+        request,
+        session.nextIdCounter,
+      );
       runOperation(request);
+      // Kosongkan input Nilai hanya bila operasi tunggal berhasil.
+      if (
+        SINGLE_ADD_OPERATIONS.includes(request.operation) &&
+        outcome.result.success
+      ) {
+        setValueByStructure((previous) => ({ ...previous, [structure]: "" }));
+      }
     },
-    [runOperation],
+    [runOperation, structure, session],
   );
 
   const handleLoadPreset = useCallback(
@@ -165,22 +187,19 @@ export default function App() {
     <div className="min-h-screen bg-canvas">
       <header className="border-b border-border bg-surface">
         <div className="mx-auto max-w-7xl px-4 py-2 lg:py-0">
-          <div
-            className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 items-center
-            lg:grid-cols-[1fr_auto_1fr] lg:h-14 lg:gap-y-0"
-          >
+          <div className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 lg:grid-cols-[1fr_auto_1fr] lg:h-14 lg:gap-y-0">
             {/* Kiri: judul + badge versi. */}
             <div className="flex shrink-0 items-center gap-2 lg:col-start-1">
               <h1 className="font-serif text-[20px] font-semibold leading-none tracking-tight text-ink">
                 Algorynth
               </h1>
-              <span className="inline-flex items-center rounded-sm border border-primary-soft bg-primary-soft px-1.5 py-0.5 text-[10px] font-semibold leading-none text-primary">
+              <span className="inline-flex shrink-0 items-center rounded-sm border border-primary-soft bg-primary-soft px-1.5 py-0.5 text-[10px] font-semibold leading-none text-primary">
                 v1.0
               </span>
             </div>
 
             {/* Tengah (desktop) / baris penuh (mobile): pemilih struktur. */}
-            <div className="col-span-2 lg:col-start-2 lg:justify-self-center lg:min-w-0">
+            <div className="col-span-2 min-w-0 lg:col-span-1 lg:col-start-2 lg:flex lg:justify-center">
               <StructureSelector
                 value={structure}
                 onChange={handleSelectStructure}
@@ -199,7 +218,7 @@ export default function App() {
                     : "Ganti ke tema terang"
                 }
                 onClick={handleToggleTheme}
-                className="inline-flex items-center justify-center gap-1.5 rounded-sm border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-sm border border-border bg-surface px-2.5 py-1.5 text-xs font-medium leading-none text-ink transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 {theme === "light" ? (
                   <IconMoon width="15" height="15" />
@@ -226,6 +245,9 @@ export default function App() {
               playback={playback}
               isWarning={isWarning}
               onPickValue={(value) => handlePickNodeValue(structure, value)}
+              onLoadDefaultPreset={() =>
+                handleLoadPreset(loadSamplePreset(structure))
+              }
             />
             <PlaybackControls
               playback={playback}

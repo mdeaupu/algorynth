@@ -6,7 +6,6 @@ import {
   IconPlay,
   IconPause,
 } from "../icons";
-import { PLAYBACK_STATUS_LABELS } from "../labels";
 import type { PlaybackStatus } from "../../models/types";
 
 export interface PlaybackControlsProps {
@@ -53,7 +52,6 @@ export function PlaybackControls({
   const atEnd = stepIndex >= stepCount - 1;
   const isPlaying = playback === "playing";
   const canPlay = hasRun && !atEnd;
-  const status = PLAYBACK_STATUS_LABELS[playback];
   const displayStep = hasRun ? stepIndex + 1 : 0;
   const scrubberMax = Math.max(0, stepCount - 1);
 
@@ -192,6 +190,32 @@ export function PlaybackControls({
         </span>
       </div>
 
+      {/* Mini timeline dots: klik langsung ke langkah dengan presisi. */}
+      {stepCount > 0 && stepCount <= 20 && (
+        <div className="flex flex-col items-center gap-1 min-w-[150px]">
+          <span className="text-[9px] uppercase tracking-wider font-semibold text-ink-muted">
+            Langkah
+          </span>
+          <div className="flex items-center gap-1">
+            {[...Array(stepCount)].map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => onGoToStep(i)}
+                aria-label={`Langkah ${i + 1}`}
+                aria-current={i === stepIndex ? "step" : undefined}
+                disabled={playback === "playing"}
+                className={`h-2 w-2 rounded-full transition-colors disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                  i === stepIndex
+                    ? "bg-primary"
+                    : "bg-border hover:bg-border-strong"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
       <div
         role="radiogroup"
         aria-label="Kecepatan simulasi"
@@ -219,19 +243,31 @@ export function PlaybackControls({
         })}
       </div>
 
-      <div className="flex shrink-0 items-center gap-1.5 text-[10px] text-ink-muted">
-        <span
-          className={[
-            "inline-flex items-center gap-1 rounded-sm border px-1.5 py-0.5 font-medium",
-            status.className,
-          ].join(" ")}
+      <div className="flex shrink-0 items-center gap-1.5 text-[10px] text-ink-muted border-l border-border pl-3 ml-2">
+        <kbd
+          className="rounded-sm border border-border bg-surface px-1 py-0.5 font-mono"
+          title="Putar / jeda langkah (Space)"
         >
-          {status.label}
-        </span>
-        <kbd className="rounded-sm border border-border bg-surface px-1 py-0.5 font-mono">Space</kbd>
-        <kbd className="rounded-sm border border-border bg-surface px-1 py-0.5 font-mono">←</kbd>
-        <kbd className="rounded-sm border border-border bg-surface px-1 py-0.5 font-mono">→</kbd>
-        <kbd className="rounded-sm border border-border bg-surface px-1 py-0.5 font-mono">R</kbd>
+          Space
+        </kbd>
+        <kbd
+          className="rounded-sm border border-border bg-surface px-1 py-0.5 font-mono"
+          title="Langkah sebelumnya (←)"
+        >
+          ←
+        </kbd>
+        <kbd
+          className="rounded-sm border border-border bg-surface px-1 py-0.5 font-mono"
+          title="Langkah berikutnya (→)"
+        >
+          →
+        </kbd>
+        <kbd
+          className="rounded-sm border border-border bg-surface px-1 py-0.5 font-mono"
+          title="Ulangi simulasi (R)"
+        >
+          R
+        </kbd>
       </div>
     </section>
   );

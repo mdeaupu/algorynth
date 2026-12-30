@@ -14,15 +14,14 @@ export function ComplexityPanel({ complexity, hasRun }: ComplexityPanelProps) {
   const columns: ReadonlyArray<{ readonly key: keyof ComplexityInfo; readonly label: string }> = COMPLEXITY_ROWS;
 
   return (
-    <section aria-labelledby="complexity-heading" className="flex min-w-0 flex-col border border-border rounded-sm bg-surface">
+    <section aria-labelledby="complexity-heading" className="mt-3 flex min-w-0 flex-col border border-border rounded-sm bg-surface">
       <header className="border-b border-border px-3 py-2">
         <div>
           <h2 id="complexity-heading" className="text-sm font-semibold text-ink">
             Big-O
           </h2>
           <p className="mt-0.5 text-[10px] text-ink-muted">
-            {hasValues ? `Operasi: ${operationLabel}` : "Belum ada operasi aktif"}
-            · Teoretis, bukan benchmark.
+            {hasValues ? `Operasi: ${operationLabel}` : "Belum ada operasi aktif"} · Teoretis, bukan benchmark.
           </p>
         </div>
       </header>
@@ -67,7 +66,7 @@ export function ComplexityPanel({ complexity, hasRun }: ComplexityPanelProps) {
           </p>
         )}
 
-        <div className="mt-3 flex items-start gap-1.5 rounded-sm border border-info bg-info-soft p-2.5 text-info">
+        <div className="mt-3 flex items-start gap-1.5 border-t border-border pt-2.5 text-ink-muted">
           <IconInfo width="14" height="14" className="mt-0.5 shrink-0" />
           <p className="text-[10px] leading-relaxed">
             Big-O adalah kompleksitas teoretis algoritma, bukan hasil
