@@ -13,7 +13,7 @@ export interface PseudocodePanelProps {
 
 const ROW_BASE =
   "flex items-start gap-1.5 px-2 py-1.5 text-sm leading-relaxed";
-const NUMBER_BASE = "w-5 text-[11px] font-mono font-semibold tabular-nums";
+const NUMBER_BASE = "w-5 text-meta font-mono font-semibold tabular-nums";
 
 export function PseudocodePanel({
   structure,
@@ -25,14 +25,8 @@ export function PseudocodePanel({
   const isActive = activeLine !== null;
 
   return (
-    <section aria-labelledby="pseudocode-heading" className="flex min-w-0 flex-col border border-border rounded-sm bg-surface">
-      <header className="border-b border-border px-3 py-2">
-        <h2 id="pseudocode-heading" className="text-sm font-semibold text-ink">
-          Pseudocode
-        </h2>
-      </header>
-
-      <div className="px-3 py-3 space-y-1">
+    <section aria-labelledby="pseudocode-heading" className="flex min-w-0 flex-col rounded-sm">
+      <div className="space-y-1">
         {!isActive || !hasLines ? (
           <p className="text-sm text-ink-muted leading-relaxed">
             Belum ada operasi aktif. Jalankan operasi untuk melihat

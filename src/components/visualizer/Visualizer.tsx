@@ -46,24 +46,24 @@ export function Visualizer({
   return (
     <section
       aria-label={`Visualisasi ${meta.label}`}
-      className="flex min-w-0 flex-1 flex-col border border-border rounded-sm bg-surface"
+      className="flex min-h-0 min-w-0 flex-1 flex-col bg-surface"
     >
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-3 py-2">
         <div className="min-w-0">
           <h2 className="text-sm font-semibold text-ink">{meta.label}</h2>
-          <p className="text-[10px] text-ink-muted">{meta.tagline}</p>
+          <p className="text-meta text-ink-muted">{meta.tagline}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           {hasRun && isWarning ? (
-            <span className="inline-flex items-center gap-1 rounded-sm border border-warning bg-warning-soft px-2 py-0.5 text-[10px] font-medium text-warning">
+            <span className="inline-flex items-center gap-1 rounded-sm border border-warning bg-warning-soft px-2 py-0.5 text-meta font-medium text-warning">
               <span aria-hidden="true">!</span>
               Nilai tidak ditemukan
             </span>
           ) : null}
           <span
             className={[
-              "inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 text-[10px] font-medium",
+              "inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 text-meta font-medium",
               playbackVisual.className,
             ].join(" ")}
           >
@@ -100,7 +100,7 @@ export function Visualizer({
             <h3 className="text-sm font-semibold text-ink">
               {hasRun ? "Tidak ada node pada langkah ini" : `${meta.label} kosong`}
             </h3>
-            <p className="max-w-xs text-[10px] leading-relaxed text-ink-muted">
+            <p className="max-w-xs text-meta leading-relaxed text-ink-muted">
               {hasRun
                 ? "Langkah ini menampilkan struktur kosong, misalnya setelah node terakhir dihapus."
                 : meta.emptyHint}
@@ -130,7 +130,7 @@ export function Visualizer({
       </div>
 
       <footer className="border-t border-border px-3 py-2">
-        <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-muted">
+        <p className="mb-1.5 text-meta font-semibold uppercase tracking-wide text-ink-muted">
           Legenda status node{" "}
           <span className="font-normal normal-case">
             (warna, label, simbol)
@@ -143,14 +143,14 @@ export function Visualizer({
               <li key={status} className="inline-flex items-center gap-1.5">
                 <span
                   className={[
-                    "inline-flex h-5 min-w-5 items-center justify-center px-1 text-[10px] font-bold",
+                    "inline-flex h-5 min-w-5 items-center justify-center px-1 text-meta font-bold",
                     visual.boxClass,
                   ].join(" ")}
                   aria-hidden="true"
                 >
                   {visual.symbol || "–"}
                 </span>
-                <span className="text-[10px] font-medium text-ink">
+                <span className="text-meta font-medium text-ink">
                   {visual.label}
                 </span>
               </li>

@@ -50,7 +50,7 @@ export function InfoStrip({ structure, nodes }: InfoStripProps) {
   }
 
   return (
-    <div className="border-b border-border px-3 py-1 flex flex-nowrap items-center justify-between gap-3 min-w-0">
+    <div className="border-b border-border px-3 py-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 min-w-0">
       <div className="flex flex-nowrap items-center gap-3 text-xs leading-tight min-w-0">
         <span className="font-semibold text-ink-muted">Ukuran:</span>
         <span className="font-mono text-ink tabular-nums">{nodes.length}</span>
@@ -74,7 +74,7 @@ export function InfoStrip({ structure, nodes }: InfoStripProps) {
             ? "Invariant struktur data terpenuhi"
             : "Invariant struktur data tidak terpenuhi"
         }
-        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-sm border text-[10px] font-bold tracking-wide uppercase ${valid ? "border-success bg-success-soft text-success" : "border-danger bg-danger-soft text-danger"}`}
+        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-sm border text-meta font-bold tracking-wide uppercase ${valid ? "border-success bg-success-soft text-success" : "border-danger bg-danger-soft text-danger"}`}
       >
         {valid ? "Struktur Valid" : "Struktur Tidak Valid"}
       </span>

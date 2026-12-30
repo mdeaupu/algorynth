@@ -32,7 +32,11 @@ const SPEED_PRESETS: readonly {
 ];
 
 const BUTTON_BASE =
-  "inline-flex shrink-0 items-center justify-center gap-1 rounded-sm border px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-45";
+  "inline-flex shrink-0 items-center justify-center gap-1 rounded-sm border h-8 px-2.5 text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-45";
+
+// Elemen yang memakai Space secara native untuk aktivasi (klik tombol, toggle summary).
+const SPACE_ACTIVATED_SELECTOR =
+  "button, a, summary, [contenteditable='true']";
 
 export function PlaybackControls({
   playback,
@@ -55,8 +59,7 @@ export function PlaybackControls({
   const displayStep = hasRun ? stepIndex + 1 : 0;
   const scrubberMax = Math.max(0, stepCount - 1);
 
-  // Pintasan keyboard hanya aktif saat fokus bukan pada elemen input teks,
-  // sehingga mengetik di dalam form tetap aman.
+  // Pintasan keyboard tidak boleh merampas Space dari kontrol yang sedang fokus.
   useEffect(() => {
     const handleKeyDown = (event: globalThis.KeyboardEvent) => {
       const target = event.target;
@@ -67,9 +70,15 @@ export function PlaybackControls({
       ) {
         return;
       }
+      const spaceHandledNatively =
+        target instanceof Element &&
+        target.closest(SPACE_ACTIVATED_SELECTOR) !== null;
 
       switch (event.key) {
         case " ":
+          if (spaceHandledNatively) {
+            break;
+          }
           event.preventDefault();
           if (isPlaying) {
             onPause();
@@ -109,65 +118,69 @@ export function PlaybackControls({
   return (
     <section
       aria-label="Kontrol pemutaran langkah"
-      className="border border-border border-t-0 rounded-sm bg-surface px-3 py-2 flex flex-wrap items-center gap-x-3 gap-y-2"
+      className="flex flex-wrap items-center gap-x-2 gap-y-2 px-2 py-2 sm:px-3"
     >
-      <div className="flex shrink-0 items-center gap-1.5">
+      <div className="flex shrink-0 items-center gap-1">
         <button
           type="button"
+          aria-label="Sebelumnya"
           disabled={!hasRun || atStart}
           onClick={onStepBackward}
           title="Langkah sebelumnya (←)"
           className={`${BUTTON_BASE} border-border bg-surface text-ink hover:bg-surface-muted`}
         >
           <IconStepBackward width="13" height="13" />
-          Prev
+          <span className="hidden sm:inline">Sebelumnya</span>
         </button>
 
         <button
           type="button"
+          aria-label={isPlaying ? "Jeda" : "Putar"}
           disabled={!canPlay}
           onClick={isPlaying ? onPause : onPlay}
           aria-pressed={isPlaying}
-          title="Play / Jeda (Space)"
+          title="Putar / jeda langkah (Space)"
           className={`${BUTTON_BASE} border-primary bg-primary text-on-primary hover:bg-primary-hover`}
         >
           {isPlaying ? (
             <>
               <IconPause width="13" height="13" />
-              Pause
+              <span className="hidden sm:inline">Jeda</span>
             </>
           ) : (
             <>
               <IconPlay width="13" height="13" />
-              Play
+              <span className="hidden sm:inline">Putar</span>
             </>
           )}
         </button>
 
         <button
           type="button"
+          aria-label="Berikutnya"
           disabled={!hasRun || atEnd}
           onClick={onStepForward}
           title="Langkah berikutnya (→)"
           className={`${BUTTON_BASE} border-border bg-surface text-ink hover:bg-surface-muted`}
         >
-          Next
+          <span className="hidden sm:inline">Berikutnya</span>
           <IconStepForward width="13" height="13" />
         </button>
 
         <button
           type="button"
+          aria-label="Ulangi"
           disabled={!hasRun}
           onClick={onReplay}
           title="Ulangi langkah (R)"
           className={`${BUTTON_BASE} border-border bg-surface text-ink hover:bg-surface-muted`}
         >
           <IconReplay width="13" height="13" />
-          Ulangi
+          <span className="hidden sm:inline">Ulangi</span>
         </button>
       </div>
 
-      <div className="flex min-w-[160px] flex-1 items-center gap-2">
+      <div className="flex min-w-[140px] flex-1 items-center gap-2">
         <input
           type="range"
           min="0"
@@ -186,33 +199,33 @@ export function PlaybackControls({
           aria-live="polite"
           aria-atomic="true"
         >
-          {hasRun ? `${displayStep} / ${stepCount}` : "0 / 0"}
+          {hasRun ? `${displayStep}/${stepCount}` : "0/0"}
         </span>
       </div>
 
-      {/* Mini timeline dots: klik langsung ke langkah dengan presisi. */}
+      {/* Mini timeline dots: titik visual mungil, area klik 28px. */}
       {stepCount > 0 && stepCount <= 20 && (
-        <div className="flex flex-col items-center gap-1 min-w-[150px]">
-          <span className="text-[9px] uppercase tracking-wider font-semibold text-ink-muted">
-            Langkah
-          </span>
-          <div className="flex items-center gap-1">
-            {[...Array(stepCount)].map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => onGoToStep(i)}
-                aria-label={`Langkah ${i + 1}`}
-                aria-current={i === stepIndex ? "step" : undefined}
-                disabled={playback === "playing"}
-                className={`h-2 w-2 rounded-full transition-colors disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+        <div className="flex shrink-0 items-center gap-0.5">
+          {[...Array(stepCount)].map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => onGoToStep(i)}
+              aria-label={`Langkah ${i + 1}`}
+              aria-current={i === stepIndex ? "step" : undefined}
+              disabled={playback === "playing"}
+              className="group flex min-h-[28px] min-w-[28px] items-center justify-center rounded-sm disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <span
+                aria-hidden="true"
+                className={`h-2 w-2 rounded-full transition-colors ${
                   i === stepIndex
                     ? "bg-primary"
-                    : "bg-border hover:bg-border-strong"
+                    : "bg-border group-hover:bg-border-strong"
                 }`}
               />
-            ))}
-          </div>
+            </button>
+          ))}
         </div>
       )}
 
@@ -231,7 +244,7 @@ export function PlaybackControls({
               aria-checked={active}
               onClick={() => onSpeedChange(preset.speedMs)}
               className={[
-                "rounded-sm border px-2 py-1 text-[10px] font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                "rounded-sm border px-2 py-1 text-meta font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                 active
                   ? "border-primary bg-primary-soft text-primary"
                   : "border-border bg-surface text-ink-muted hover:bg-surface-muted",
@@ -243,7 +256,7 @@ export function PlaybackControls({
         })}
       </div>
 
-      <div className="flex shrink-0 items-center gap-1.5 text-[10px] text-ink-muted border-l border-border pl-3 ml-2">
+      <div className="hidden shrink-0 items-center gap-1.5 text-meta text-ink-muted border-l border-border pl-3 xl:flex">
         <kbd
           className="rounded-sm border border-border bg-surface px-1 py-0.5 font-mono"
           title="Putar / jeda langkah (Space)"

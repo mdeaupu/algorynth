@@ -130,7 +130,7 @@ export function OperationForm({
         <div
           role="radiogroup"
           aria-labelledby={`operation-label-${structure}`}
-          className="grid grid-cols-3 gap-1.5 sm:gap-2"
+          className="grid grid-cols-2 gap-1.5 sm:grid-cols-3"
         >
           {operations.map((operation) => {
             const active = operation === selectedOperation;
@@ -144,10 +144,10 @@ export function OperationForm({
                 aria-checked={active}
                 onClick={() => handleSelectOperation(operation)}
                 className={[
-                  "min-h-10 rounded-sm border px-2 py-2 text-sm font-medium leading-tight transition-colors",
+                  "min-h-10 min-w-0 rounded-sm border px-2 py-2 text-sm font-medium leading-tight transition-colors",
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                   active
-                    ? "border-primary bg-primary text-on-primary"
+                    ? "border-primary bg-primary-soft text-primary font-semibold"
                     : "border-border bg-surface text-ink hover:border-border-strong hover:bg-surface-muted",
                 ].join(" ")}
               >
@@ -156,7 +156,7 @@ export function OperationForm({
             );
           })}
         </div>
-        <p className="mt-1.5 text-xs leading-tight text-ink-muted">
+        <p className="mt-1.5 text-meta leading-snug text-ink-muted">
           {OPERATION_META[selectedOperation].hint}
         </p>
       </div>
@@ -184,7 +184,7 @@ export function OperationForm({
             aria-describedby={`value-help-${structure}`}
             className="w-full rounded-sm border border-border bg-surface px-3 py-2 text-ink placeholder:text-ink-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           />
-          <p id={`value-help-${structure}`} className="text-[10px] text-ink-muted">
+          <p id={`value-help-${structure}`} className="text-meta text-ink-muted">
             Hanya bilangan bulat biasa (bukan desimal atau notasi eksponen).
           </p>
         </div>
@@ -218,7 +218,7 @@ export function OperationForm({
                 placeholder="50, 30, 70, 20, 40"
                 className="w-full rounded-sm border border-border bg-surface px-3 py-2 text-ink placeholder:text-ink-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               />
-              <p className="text-[10px] text-ink-muted">
+              <p className="text-meta text-ink-muted">
                 Untuk input cepat beberapa angka sekaligus (dipisahkan koma);
                 tombol <strong>Tambah Semua</strong> hanya memproses daftar ini.
                 Proses berhenti pada angka pertama yang tidak valid.
@@ -288,7 +288,7 @@ export function OperationForm({
         >
           <IconError width="15" height="15" className="mt-0.5 shrink-0" />
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-wide">
+            <p className="text-meta font-bold uppercase tracking-wide">
               Tidak bisa dijalankan
             </p>
             <p className="mt-0.5 text-sm leading-relaxed break-words">
@@ -306,7 +306,7 @@ export function OperationForm({
         >
           <IconWarning width="15" height="15" className="mt-0.5 shrink-0" />
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-wide">
+            <p className="text-meta font-bold uppercase tracking-wide">
               Peringatan · nilai tidak ditemukan
             </p>
             <p className="mt-0.5 text-sm leading-relaxed break-words">

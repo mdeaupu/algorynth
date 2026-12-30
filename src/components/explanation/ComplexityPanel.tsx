@@ -14,13 +14,13 @@ export function ComplexityPanel({ complexity, hasRun }: ComplexityPanelProps) {
   const columns: ReadonlyArray<{ readonly key: keyof ComplexityInfo; readonly label: string }> = COMPLEXITY_ROWS;
 
   return (
-    <section aria-labelledby="complexity-heading" className="mt-3 flex min-w-0 flex-col border border-border rounded-sm bg-surface">
+    <section aria-labelledby="complexity-heading" className="flex min-w-0 flex-col rounded-sm bg-surface">
       <header className="border-b border-border px-3 py-2">
         <div>
           <h2 id="complexity-heading" className="text-sm font-semibold text-ink">
             Big-O
           </h2>
-          <p className="mt-0.5 text-[10px] text-ink-muted">
+          <p className="mt-0.5 text-meta text-ink-muted">
             {hasValues ? `Operasi: ${operationLabel}` : "Belum ada operasi aktif"} · Teoretis, bukan benchmark.
           </p>
         </div>
@@ -38,7 +38,7 @@ export function ComplexityPanel({ complexity, hasRun }: ComplexityPanelProps) {
                   <th
                     key={row.key}
                     scope="col"
-                    className="py-1.5 pr-3 text-[10px] uppercase tracking-wide font-semibold text-ink-muted text-right"
+                    className="py-1.5 pr-3 text-meta uppercase tracking-wide font-semibold text-ink-muted text-right"
                   >
                     {row.label}
                   </th>
@@ -68,7 +68,7 @@ export function ComplexityPanel({ complexity, hasRun }: ComplexityPanelProps) {
 
         <div className="mt-3 flex items-start gap-1.5 border-t border-border pt-2.5 text-ink-muted">
           <IconInfo width="14" height="14" className="mt-0.5 shrink-0" />
-          <p className="text-[10px] leading-relaxed">
+          <p className="text-meta leading-relaxed">
             Big-O adalah kompleksitas teoretis algoritma, bukan hasil
             benchmark atau waktu eksekusi aktual.
           </p>

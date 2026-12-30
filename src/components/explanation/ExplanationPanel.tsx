@@ -29,7 +29,7 @@ export function ExplanationPanel({
     if (output.kind === "value") {
       return (
         <span className="flex items-baseline gap-1">
-          <span className="text-[10px] font-bold uppercase tracking-wide text-ink-muted">
+          <span className="text-meta font-bold uppercase tracking-wide text-ink-muted">
             Nilai
           </span>
           <code className="font-mono text-sm font-semibold text-ink">
@@ -49,36 +49,30 @@ export function ExplanationPanel({
 
     return (
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-[10px] font-bold uppercase tracking-wide text-ink-muted">
+        <span className="text-meta font-bold uppercase tracking-wide text-ink-muted">
           Hasil kunjungan
         </span>
         {output.values.map((value) => (
           <span
             key={value}
-            className="inline-flex items-center gap-1 rounded-sm border border-border bg-surface px-2 py-0.5 text-[10px] font-medium text-ink tabular-nums"
+            className="inline-flex items-center gap-1 rounded-sm border border-border bg-surface px-2 py-0.5 text-meta font-medium text-ink tabular-nums"
           >
             {value}
           </span>
         ))}
-        <span className="ml-2 text-[10px] text-ink-muted">
+        <span className="ml-2 text-meta text-ink-muted">
           {output.values.length} nilai
         </span>
       </div>
     );
   }
   return (
-    <section aria-labelledby="explanation-heading" className="flex min-w-0 flex-col border border-border rounded-sm bg-surface">
-      <header className="border-b border-border px-3 py-2">
-        <h2 id="explanation-heading" className="text-sm font-semibold text-ink">
-          Penjelasan Langkah
-        </h2>
-      </header>
-
-      <div className="px-3 py-3 space-y-3">
+    <section aria-labelledby="explanation-heading" className="flex min-w-0 flex-col rounded-sm">
+      <div className="space-y-2">
         {hasRun ? (
           <>
             <div className="border border-border rounded-sm bg-surface-muted p-2.5">
-              <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-ink-muted">
+              <p className="mb-1 text-meta font-semibold uppercase tracking-wide text-ink-muted">
                 Langkah aktif
               </p>
               <p className="text-sm leading-relaxed text-ink" aria-live="polite" aria-atomic="true">
@@ -103,7 +97,7 @@ export function ExplanationPanel({
                   <IconSuccess width="15" height="15" className="mt-0.5 shrink-0" />
                 )}
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-wide">
+                  <p className="text-meta font-bold uppercase tracking-wide">
                     {isWarning ? "Peringatan · nilai tidak ditemukan" : "Hasil operasi"}
                   </p>
                   <p className="mt-0.5 text-ink break-words">{message}</p>
@@ -112,7 +106,7 @@ export function ExplanationPanel({
             ) : null}
 
             <div className="border border-border rounded-sm p-2.5">
-              <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-ink-muted">
+              <p className="mb-1 text-meta font-semibold uppercase tracking-wide text-ink-muted">
                 Output
               </p>
               <div className="text-sm leading-relaxed">{renderOperationOutput(output)}</div>
@@ -121,7 +115,7 @@ export function ExplanationPanel({
         ) : (
           <p className="text-sm text-ink-muted leading-relaxed">
             Belum ada operasi yang dijalankan pada struktur ini. Pilih
-            operasi di sebelah kanan, lalu jalankan untuk melihat penjelasan
+            operasi di rel kiri, lalu jalankan untuk melihat penjelasan
             setiap langkah.
           </p>
         )}
