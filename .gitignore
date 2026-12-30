@@ -24,3 +24,5 @@ dist-ssr
 *.sw?
 
 .kilo/
+AGENTS.md
+docs/

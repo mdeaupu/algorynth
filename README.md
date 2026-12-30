@@ -1,7 +1,5 @@
 # Algorynth
 
-**Live Demo:** https://algorynth-mdeaupu.vercel.app
-
 **Algorynth** adalah aplikasi web edukatif untuk mengeksplorasi operasi **Stack**, **Queue**, **Singly Linked List**, dan **Binary Search Tree (BST)** melalui visualisasi langkah demi langkah. Setiap operasi menampilkan perubahan state, pseudocode yang sedang aktif, penjelasan proses, serta kompleksitas Big-O teoretis.
 
 Seluruh simulasi berjalan di browser (client-side) tanpa backend, database, akun pengguna, maupun telemetry. Antarmuka dan dokumentasi tersedia dalam bahasa Indonesia.
