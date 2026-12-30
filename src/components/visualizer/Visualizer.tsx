@@ -9,6 +9,7 @@ import { QueueView } from "./QueueView";
 import { LinkedListView } from "./LinkedListView";
 import { BstView } from "./BstView";
 import { InfoStrip } from "./InfoStrip";
+import { PanZoomSurface } from "./camera/PanZoomSurface";
 import { STATUS_ORDER, STATUS_VISUAL } from "./status";
 import {
   IconBstEmpty,
@@ -42,6 +43,11 @@ export function Visualizer({
   const hasRun = stepCount > 0;
   const isEmpty = nodes.length === 0;
   const playbackVisual = PLAYBACK_STATUS_LABELS[playback];
+  // Auto-fit saat ganti struktur, muat preset (stepCount 0), atau konten baru.
+  // Saat playback berjalan, key tetap per struktur agar kamera manual tidak direset.
+  const autoFitKey = hasRun
+    ? structure
+    : `${structure}:${nodes.map((node) => `${node.id}:${node.value}`).join("|")}`;
 
   return (
     <section
@@ -83,9 +89,9 @@ export function Visualizer({
 
       <InfoStrip structure={structure} nodes={nodes} />
 
-      <div className="canvas-drafting flex min-h-[340px] flex-1 flex-col">
+      <div className="relative flex min-h-[340px] flex-1 flex-col">
         {isEmpty ? (
-          <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 px-6 py-12 text-center">
+          <div className="canvas-drafting flex min-h-0 flex-1 flex-col items-center justify-center gap-3 px-6 py-12 text-center">
             <div className="flex h-16 w-28 items-center justify-center text-ink-muted">
               {structure === "stack" ? (
                 <IconStackEmpty width="96" height="64" strokeWidth={1.5} aria-hidden="true" />
@@ -116,16 +122,21 @@ export function Visualizer({
             ) : null}
           </div>
         ) : (
-          <div className="min-w-0 px-2 py-2 sm:px-4">
-            {structure === "stack" ? <StackView nodes={nodes} /> : null}
-            {structure === "queue" ? <QueueView nodes={nodes} /> : null}
-            {structure === "linked-list" ? (
-              <LinkedListView nodes={nodes} onPickValue={onPickValue} />
-            ) : null}
-            {structure === "bst" ? (
-              <BstView nodes={nodes} onPickValue={onPickValue} />
-            ) : null}
-          </div>
+          <PanZoomSurface
+            autoFitKey={autoFitKey}
+            ariaLabel={`Kanvas visualisasi ${meta.label}`}
+          >
+            <div className="min-w-0 px-2 py-2 sm:px-4">
+              {structure === "stack" ? <StackView nodes={nodes} /> : null}
+              {structure === "queue" ? <QueueView nodes={nodes} /> : null}
+              {structure === "linked-list" ? (
+                <LinkedListView nodes={nodes} onPickValue={onPickValue} />
+              ) : null}
+              {structure === "bst" ? (
+                <BstView nodes={nodes} onPickValue={onPickValue} />
+              ) : null}
+            </div>
+          </PanZoomSurface>
         )}
       </div>
 
