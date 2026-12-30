@@ -84,8 +84,8 @@ export function QueueView({ nodes }: QueueViewProps) {
             >
               <div className="flex flex-col items-center gap-1.5">
                 <div className="flex min-h-5 items-center justify-center gap-1">
-                  {isFront ? <EdgeTag label="DEPAN (Front)" tone="front" /> : null}
-                  {isBack ? <EdgeTag label="BELAKANG (Back)" tone="back" /> : null}
+                  {isFront ? <EdgeTag label="DEPAN" tone="front" /> : null}
+                  {isBack ? <EdgeTag label="BELAKANG" tone="back" /> : null}
                 </div>
                 <div
                   className={[

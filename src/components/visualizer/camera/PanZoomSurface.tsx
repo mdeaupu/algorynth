@@ -428,15 +428,16 @@ export function PanZoomSurface({
           onClick={fit}
           className={hudButtonClass}
         >
-          Fit
+          Pas
         </button>
         <button
           type="button"
           aria-label="Pusatkan tampilan"
+          title="Pusatkan tampilan"
           onClick={center}
           className={hudButtonClass}
         >
-          Pusatkan
+          Tengah
         </button>
       </div>
     </div>

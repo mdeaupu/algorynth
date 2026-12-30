@@ -67,23 +67,25 @@ export function Visualizer({
               Nilai tidak ditemukan
             </span>
           ) : null}
-          <span
-            className={[
-              "inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 text-meta font-medium",
-              playbackVisual.className,
-            ].join(" ")}
-          >
-            <span aria-hidden="true">
-              {playback === "playing"
-                ? "▸"
-                : playback === "paused"
-                  ? "‖"
-                  : playback === "completed"
-                    ? "✓"
-                    : "○"}
+          {hasRun && playback !== "idle" ? (
+            <span
+              className={[
+                "inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 text-meta font-medium",
+                playbackVisual.className,
+              ].join(" ")}
+            >
+              <span aria-hidden="true">
+                {playback === "playing"
+                  ? "▸"
+                  : playback === "paused"
+                    ? "‖"
+                    : playback === "completed"
+                      ? "✓"
+                      : "○"}
+              </span>
+              {playbackVisual.label}
             </span>
-            {playbackVisual.label}
-          </span>
+          ) : null}
         </div>
       </header>
 
@@ -142,10 +144,7 @@ export function Visualizer({
 
       <footer className="border-t border-border px-3 py-2">
         <p className="mb-1.5 text-meta font-semibold uppercase tracking-wide text-ink-muted">
-          Legenda status node{" "}
-          <span className="font-normal normal-case">
-            (warna, label, simbol)
-          </span>
+          Status
         </p>
         <ul className="flex flex-wrap gap-x-3 gap-y-1.5">
           {STATUS_ORDER.map((status) => {

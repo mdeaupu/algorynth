@@ -206,9 +206,6 @@ export default function App() {
           <h1 className="font-serif text-xl font-semibold leading-none tracking-tight text-ink">
             Algorynth
           </h1>
-          <span className="inline-flex shrink-0 items-center rounded-sm border border-primary-soft bg-primary-soft px-1.5 py-0.5 text-meta font-semibold leading-none text-primary">
-            v1.0
-          </span>
         </div>
 
         <div className="order-3 flex min-w-0 basis-full justify-center lg:order-none lg:flex-1 lg:basis-auto">
@@ -312,10 +309,7 @@ export default function App() {
                 className="flex w-full items-center justify-between gap-2 rounded-t-sm border border-b-0 border-border bg-surface px-3 py-1.5 text-left text-xs font-medium text-ink transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <span className="truncate font-mono tabular-nums">
-                  Langkah {displayStep}/{stepCount} ·{" "}
-                  <span className="font-sans text-ink-muted">
-                    {notesOpen ? "tutup catatan" : "klik untuk catatan"}
-                  </span>
+                  {hasRun ? `Catatan · ${displayStep}/${stepCount}` : "Catatan"}
                 </span>
                 <span aria-hidden="true" className="shrink-0 text-ink-muted">
                   {notesOpen ? "▾" : "▴"}

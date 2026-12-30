@@ -20,13 +20,13 @@ export const STRUCTURE_META: Readonly<Record<StructureType, StructureMeta>> = {
   stack: {
     label: "Stack",
     shortLabel: "Stack",
-    tagline: "LIFO · bottom → top",
+    tagline: "LIFO · dasar → puncak",
     emptyHint: "Muat preset atau jalankan Push.",
   },
   queue: {
     label: "Queue",
     shortLabel: "Queue",
-    tagline: "FIFO · front → back",
+    tagline: "FIFO · depan → belakang",
     emptyHint: "Muat preset atau jalankan Enqueue.",
   },
   "linked-list": {

@@ -125,12 +125,16 @@ export function OperationForm({
           id={`operation-label-${structure}`}
           className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-ink-muted"
         >
-          Operasi yang didukung
+          Operasi
         </p>
         <div
           role="radiogroup"
           aria-labelledby={`operation-label-${structure}`}
-          className="grid grid-cols-2 gap-1.5 sm:grid-cols-3"
+          className={
+            structure === "linked-list"
+              ? "grid grid-cols-2 gap-1.5"
+              : "grid grid-cols-2 gap-1.5 sm:grid-cols-3"
+          }
         >
           {operations.map((operation) => {
             const active = operation === selectedOperation;
@@ -144,7 +148,7 @@ export function OperationForm({
                 aria-checked={active}
                 onClick={() => handleSelectOperation(operation)}
                 className={[
-                  "min-h-10 min-w-0 rounded-sm border px-2 py-2 text-sm font-medium leading-tight transition-colors",
+                  "min-h-10 min-w-0 rounded-sm border px-2 py-2 text-sm font-medium leading-tight transition-colors whitespace-nowrap",
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                   active
                     ? "border-primary bg-primary-soft text-primary font-semibold"
@@ -167,10 +171,7 @@ export function OperationForm({
             htmlFor={`value-${structure}`}
             className="text-sm font-medium text-ink"
           >
-            Nilai{" "}
-            <span className="font-normal text-ink-muted">
-              (bilangan bulat −999 sampai 999)
-            </span>
+            Nilai
           </label>
           <input
             id={`value-${structure}`}
@@ -185,7 +186,7 @@ export function OperationForm({
             className="w-full rounded-sm border border-border bg-surface px-3 py-2 text-ink placeholder:text-ink-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           />
           <p id={`value-help-${structure}`} className="text-meta text-ink-muted">
-            Hanya bilangan bulat biasa (bukan desimal atau notasi eksponen).
+            Bilangan bulat −999 sampai 999
           </p>
         </div>
       ) : null}
@@ -198,7 +199,7 @@ export function OperationForm({
             className="inline-flex items-center gap-1 rounded-sm border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <span aria-hidden="true">{batchOpen ? "▾" : "▸"}</span>
-            Input Cepat / Batch Build
+            Tambah banyak nilai
           </button>
           {batchOpen && (
             <div className="space-y-1.5 rounded-sm border border-border bg-surface-muted p-2.5">
@@ -266,7 +267,7 @@ export function OperationForm({
             id={`preset-${structure}`}
             value=""
             onChange={handlePresetChange}
-            className="w-full rounded-sm border border-border bg-surface px-3 py-2 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="w-full rounded-sm border border-border bg-surface px-3 py-2 text-ink focus:border-primary focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <option value="" disabled>
               Pilih preset…
