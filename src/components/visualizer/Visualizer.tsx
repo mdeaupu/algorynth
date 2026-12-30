@@ -106,11 +106,11 @@ export function Visualizer({
               )}
             </div>
             <h3 className="text-sm font-semibold text-ink">
-              {hasRun ? "Tidak ada node pada langkah ini" : `${meta.label} kosong`}
+              {hasRun ? "Tidak ada node pada langkah ini." : `${meta.label} kosong`}
             </h3>
             <p className="max-w-xs text-meta leading-relaxed text-ink-muted">
               {hasRun
-                ? "Langkah ini menampilkan struktur kosong, misalnya setelah node terakhir dihapus."
+                ? "Struktur kosong pada langkah ini, misalnya setelah node terakhir dihapus."
                 : meta.emptyHint}
             </p>
             {onLoadDefaultPreset ? (

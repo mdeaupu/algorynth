@@ -1,4 +1,4 @@
-# Algorynth — Data Structure Visualizer — Business Rules
+# Algorynth - Business Rules
 
 **Versi:** 1.0.0 | **Platform:** Web | **Bahasa UI:** Indonesia
 
@@ -19,7 +19,7 @@ Dokumen ini adalah sumber kebenaran untuk validasi, batasan, operasi kanonik, se
 
 ## Operasi Kanonik dan Label UI
 
-Nama operasi berikut adalah identifier kanonik untuk model dan core. Label UI berbahasa Indonesia boleh berbeda dan ditentukan pada tahap UI, tetapi harus memetakan satu-ke-satu ke identifier ini.
+Nama operasi berikut adalah identifier kanonik untuk model dan core. Label UI berbahasa Indonesia boleh berbeda, tetapi harus memetakan satu-ke-satu ke identifier ini.
 
 | Struktur | Operasi kanonik | Operasi yang membutuhkan nilai |
 |---|---|---|
@@ -28,11 +28,11 @@ Nama operasi berikut adalah identifier kanonik untuk model dan core. Label UI be
 | Singly Linked List | `insertHead`, `insertTail`, `delete`, `search` | `insertHead`, `insertTail`, `delete`, `search` |
 | Binary Search Tree | `insert`, `search`, `delete`, `inOrder`, `preOrder`, `postOrder` | `insert`, `search`, `delete` |
 
-## BR-DSV-01 — Pemilihan struktur data
+## BR-DSV-01 - Pemilihan struktur data
 
 Pengguna hanya dapat menjalankan operasi yang didukung oleh struktur data yang sedang dipilih. Operasi yang tidak relevan tidak boleh ditampilkan atau dijalankan. Permintaan dengan kombinasi struktur dan operasi yang tidak didukung ditolak dengan `UNSUPPORTED_OPERATION` tanpa mengubah state.
 
-## BR-DSV-02 — Validasi nilai input
+## BR-DSV-02 - Validasi nilai input
 
 1. Semua operasi yang membutuhkan nilai wajib menerima integer pada rentang `-999` sampai `999`, inklusif.
 2. Validasi dilakukan ketat di core sebelum operasi dijalankan:
@@ -45,7 +45,7 @@ Pengguna hanya dapat menjalankan operasi yang didukung oleh struktur data yang s
 4. Validasi tidak boleh hanya bergantung pada tombol disabled atau atribut `min`/`max` pada elemen HTML. Nilai yang tidak valid harus tetap ditolak oleh core walaupun UI keliru mengirimkannya.
 5. Input tidak valid ditolak dengan `INVALID_VALUE`, tanpa mengubah state, tanpa membuat run langkah baru, dan dengan pesan yang jelas.
 
-## BR-DSV-03 — Stack
+## BR-DSV-03 - Stack
 
 1. Stack mengikuti prinsip **LIFO** (Last In, First Out).
 2. `push` menambahkan nilai yang valid ke puncak stack. Jika jumlah node sudah 12, `push` ditolak dengan `CAPACITY_EXCEEDED` tanpa mutasi. Nilai duplikat diizinkan.
@@ -54,7 +54,7 @@ Pengguna hanya dapat menjalankan operasi yang didukung oleh struktur data yang s
 5. Urutan node kanonik adalah bottom → top; puncak adalah elemen terakhir.
 6. Output sukses: `push` tidak memiliki output nilai; `pop` dan `peek` mengembalikan nilai puncak. `pop` mengubah state, sedangkan `peek` tidak.
 
-## BR-DSV-04 — Queue
+## BR-DSV-04 - Queue
 
 1. Queue mengikuti prinsip **FIFO** (First In, First Out).
 2. `enqueue` menambahkan nilai yang valid ke belakang queue. Jika jumlah node sudah 12, `enqueue` ditolak dengan `CAPACITY_EXCEEDED` tanpa mutasi. Nilai duplikat diizinkan.
@@ -63,7 +63,7 @@ Pengguna hanya dapat menjalankan operasi yang didukung oleh struktur data yang s
 5. Urutan node kanonik adalah front → back; front adalah elemen pertama.
 6. Output sukses: `enqueue` tidak memiliki output nilai; `dequeue` dan `peekFront` mengembalikan nilai front. `dequeue` mengubah state, sedangkan `peekFront` tidak.
 
-## BR-DSV-05 — Singly Linked List
+## BR-DSV-05 - Singly Linked List
 
 1. Operasi kanonik: `insertHead`, `insertTail`, `delete`, `search`. Nilai duplikat diizinkan.
 2. `insertHead` menambahkan node baru di head. `insertTail` menambahkan node baru di tail. Jika jumlah node sudah 12, kedua operasi ditolak dengan `CAPACITY_EXCEEDED` tanpa mutasi.
@@ -74,7 +74,7 @@ Pengguna hanya dapat menjalankan operasi yang didukung oleh struktur data yang s
 7. Output sukses: `insertHead` dan `insertTail` tidak memiliki output nilai; `search` mengembalikan nilai yang ditemukan; `delete` mengembalikan nilai yang dihapus.
 8. ID node baru memakai prefix `ll-` dengan counter deterministik per sesi. Node yang tersisa mempertahankan ID-nya setelah insert/delete.
 
-## BR-DSV-06 — Binary Search Tree
+## BR-DSV-06 - Binary Search Tree
 
 1. Untuk nilai yang berbeda, setiap node memenuhi aturan BST: seluruh nilai subtree kiri lebih kecil dan seluruh nilai subtree kanan lebih besar dari nilai node. Operasi `insert` dengan nilai yang sudah ada ditolak dengan `DUPLICATE_VALUE` tanpa mutasi.
 2. Kapasitas maksimal 15 node. `insert` pada BST yang sudah berisi 15 node ditolak dengan `CAPACITY_EXCEEDED` tanpa mutasi.
@@ -90,7 +90,7 @@ Pengguna hanya dapat menjalankan operasi yang didukung oleh struktur data yang s
 8. Traversal `inOrder`, `preOrder`, dan `postOrder` tidak mengubah struktur. Output sukses berupa urutan nilai yang dikunjungi sesuai traversal. `finalNodes` sama dengan state awal.
 9. ID node baru memakai prefix `bst-` dengan counter deterministik per sesi. Node yang tidak dihapus mempertahankan ID-nya.
 
-## BR-DSV-07 — Visualisasi langkah
+## BR-DSV-07 - Visualisasi langkah
 
 1. Setiap langkah visualisasi merepresentasikan satu pemeriksaan atau perubahan algoritma yang terdefinisi dan benar-benar dijalankan oleh engine. Tidak boleh ada langkah dekoratif yang tidak sesuai algoritma.
 2. Langkah pertama (`stepIndex` 0) adalah snapshot state awal operasi sebelum perubahan. Langkah terakhir pada operasi sukses identik dengan `finalNodes`.
@@ -101,7 +101,7 @@ Pengguna hanya dapat menjalankan operasi yang didukung oleh struktur data yang s
 7. Untuk `VALUE_NOT_FOUND` pada `search`/`delete` Linked List atau BST, langkah penelusuran tetap dibuat dan ditampilkan, dengan state struktur tidak berubah.
 8. Seluruh ID node dalam satu snapshot unik, dan ID tersebut deterministik untuk urutan operasi yang sama dalam satu sesi.
 
-## BR-DSV-08 — Kontrol simulasi, reset, dan perpindahan struktur
+## BR-DSV-08 - Kontrol simulasi, reset, dan perpindahan struktur
 
 1. Maju/mundur langkah, play, pause, "Ulangi langkah", dan "Kosongkan struktur" tidak boleh menghasilkan state yang saling bertentangan. Indeks langkah harus selalu berada pada rentang langkah yang valid.
 2. Play menjalankan langkah secara berurutan sampai langkah terakhir, lalu berhenti pada status selesai. Pause menghentikan timer tanpa mengubah indeks langkah. Timer harus dibersihkan saat pause, reset, perpindahan struktur, atau unmount.
@@ -111,13 +111,13 @@ Pengguna hanya dapat menjalankan operasi yang didukung oleh struktur data yang s
 6. Operasi baru yang valid dijalankan dari state akhir operasi valid terakhir pada struktur tersebut. Error validasi/aturan tidak membuat run langkah baru dan tidak mengubah state. `VALUE_NOT_FOUND` boleh membuat run penelusuran untuk ditampilkan, tetapi state akhirnya tetap sama dengan state awal.
 7. Status playback yang valid: idle (belum ada run), playing, paused, dan completed. Aksi yang tidak relevan harus diabaikan atau ditolak secara aman tanpa merusak state.
 
-## BR-DSV-09 — Kompleksitas
+## BR-DSV-09 - Kompleksitas
 
 1. Panel Big-O menampilkan kompleksitas **teoretis** yang sesuai dengan struktur dan operasi yang sedang dipilih, bukan klaim waktu eksekusi aktual atau hasil benchmark runtime.
 2. Nilai Big-O harus konsisten dengan algoritma yang diimplementasikan dan operasi yang sama yang ditampilkan pada penjelasan dan langkah visual.
 3. Contoh acuan: operasi Stack/Queue `O(1)`; `insertHead`/`insertTail` Linked List `O(1)`; `delete`/`search` Linked List `O(n)`; `insert`/`search`/`delete` BST rata-rata `O(log n)` dan terburuk `O(n)`; traversal BST `O(n)`. Detail string kompleksitas final ditetapkan bersama engine dan test.
 
-## BR-DSV-10 — Batas data dan privasi
+## BR-DSV-10 - Batas data dan privasi
 
 1. MVP berjalan sepenuhnya di sisi klien. State disimpan di memori browser, bukan database, server, atau layanan pihak ketiga.
 2. Tidak ada login, akun, cloud save, analytics, telemetry, atau pengiriman input/aktivitas pengguna ke layanan eksternal.
@@ -125,7 +125,7 @@ Pengguna hanya dapat menjalankan operasi yang didukung oleh struktur data yang s
 4. Contoh data yang disediakan harus mematuhi batas nilai, kapasitas, kedalaman, dan kebijakan duplikasi.
 5. Jika persistensi ditambahkan kelak, format, versioning, validasi, dan aturan privasi harus didefinisikan terlebih dahulu.
 
-## BR-DSV-11 — Penanganan kesalahan
+## BR-DSV-11 - Penanganan kesalahan
 
 1. Core mengembalikan `OperationResult` dengan `success: false` dan `errorCode` yang termasuk dalam union tertutup berikut:
    - `INVALID_VALUE` — nilai tidak ada, bukan integer, atau di luar rentang;
@@ -140,6 +140,6 @@ Pengguna hanya dapat menjalankan operasi yang didukung oleh struktur data yang s
 4. Aplikasi tidak boleh crash, membocorkan detail environment/secret, atau menampilkan state yang korup. Pesan error harus memberi arahan, bukan hanya kode internal.
 5. Tombol disabled bukan satu-satunya lapisan validasi; core tetap memvalidasi setiap permintaan.
 
-## BR-DSV-12 — Konsistensi pembelajaran
+## BR-DSV-12 - Konsistensi pembelajaran
 
 Deskripsi operasi, pseudocode/penjelasan, highlight visual, output, dan hasil akhir harus mengacu pada algoritma yang sama. Tidak boleh ada langkah yang menampilkan pemeriksaan atau perubahan yang tidak dilakukan oleh engine. Label UI berbahasa Indonesia, sedangkan identifier operasi kanonik tetap dipakai di model dan core.

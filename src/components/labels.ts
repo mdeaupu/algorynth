@@ -21,25 +21,25 @@ export const STRUCTURE_META: Readonly<Record<StructureType, StructureMeta>> = {
     label: "Stack",
     shortLabel: "Stack",
     tagline: "LIFO · dasar → puncak",
-    emptyHint: "Muat preset atau jalankan Push.",
+    emptyHint: "Jalankan Push untuk mulai.",
   },
   queue: {
     label: "Queue",
     shortLabel: "Queue",
     tagline: "FIFO · depan → belakang",
-    emptyHint: "Muat preset atau jalankan Enqueue.",
+    emptyHint: "Jalankan Enqueue untuk mulai.",
   },
   "linked-list": {
     label: "Singly Linked List",
     shortLabel: "Linked List",
-    tagline: "Node berantai · head → tail",
-    emptyHint: "Muat preset atau jalankan Insert Head / Insert Tail.",
+    tagline: "Node berantai · kepala → ekor",
+    emptyHint: "Jalankan Insert Head untuk mulai.",
   },
   bst: {
     label: "Binary Search Tree",
     shortLabel: "BST",
-    tagline: "Pohon · kiri < node < kanan",
-    emptyHint: "Muat preset atau jalankan Insert.",
+    tagline: "Pohon biner · kiri < node < kanan",
+    emptyHint: "Jalankan Insert untuk mulai.",
   },
 } as const satisfies Readonly<Record<StructureType, StructureMeta>>;
 
@@ -55,35 +55,35 @@ export interface OperationMeta {
 export const OPERATION_META: Readonly<Record<OperationName, OperationMeta>> = {
   push: {
     label: "Push",
-    hint: "Tambah nilai ke puncak (top).",
+    hint: "Tambah nilai ke puncak.",
   },
   pop: {
     label: "Pop",
-    hint: "Ambil dan hapus nilai puncak (top).",
+    hint: "Ambil dan hapus nilai puncak.",
   },
   peek: {
     label: "Peek",
-    hint: "Lihat nilai puncak (top) tanpa menghapus.",
+    hint: "Lihat nilai puncak tanpa menghapus.",
   },
   enqueue: {
     label: "Enqueue",
-    hint: "Tambah nilai ke belakang (back).",
+    hint: "Tambah nilai ke belakang.",
   },
   dequeue: {
     label: "Dequeue",
-    hint: "Ambil dan hapus nilai depan (front).",
+    hint: "Ambil dan hapus nilai depan.",
   },
   peekFront: {
     label: "Peek Front",
-    hint: "Lihat nilai depan (front) tanpa menghapus.",
+    hint: "Lihat nilai depan tanpa menghapus.",
   },
   insertHead: {
     label: "Insert Head",
-    hint: "Tambah node baru di awal (head).",
+    hint: "Tambah node baru di awal.",
   },
   insertTail: {
     label: "Insert Tail",
-    hint: "Tambah node baru di akhir (tail).",
+    hint: "Tambah node baru di akhir.",
   },
   delete: {
     label: "Delete",

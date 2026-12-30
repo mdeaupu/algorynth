@@ -1,4 +1,4 @@
-# Algorynth — Data Structure Visualizer — PRD
+# Algorynth - PRD
 
 **Versi:** 1.0.0 | **Platform:** Web | **Estimasi MVP:** 3–4 minggu | **Bahasa UI/README:** Indonesia
 
@@ -104,7 +104,7 @@ MVP berjalan end-to-end; kebutuhan inti teruji; error dan warning jelas; tidak a
 | BST skewed menyebabkan node overlap atau batas kedalaman tidak konsisten | Kunci definisi kedalaman (root depth 0, maks 5 edge); layout in-order di `src/core/layouts/`; test batas dan pohon skewed. |
 | Input invalid lolos karena hanya divalidasi di UI | Validasi ketat di core untuk semua operasi; test input ekstrem; tombol disabled bukan satu-satunya lapisan validasi. |
 | Scope creep ke backend, database, ekspor, atau struktur data lain | Cantumkan non-goal secara eksplisit; fitur di luar MVP menunggu versi awal selesai, diuji, dan didokumentasikan. |
-| Konfigurasi test/tipe tidak sinkron sehingga test RTL gagal typecheck | Setup `@testing-library/jest-dom/vitest`, tipe Vitest global, dan TypeScript strict diverifikasi sejak Tahap 1. |
+| Konfigurasi test/tipe tidak sinkron sehingga test RTL gagal typecheck | Setup `@testing-library/jest-dom/vitest`, tipe Vitest global, dan TypeScript strict diverifikasi melalui verifikasi CI (`npm test`, typecheck, dan lint). |
 
 ## 13. Pengembangan Berikutnya
 

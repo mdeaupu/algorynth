@@ -62,15 +62,6 @@ export function IconReplay(props: IconProps) {
   );
 }
 
-export function IconSample(props: IconProps) {
-  return (
-    <svg {...baseProps(props)}>
-      <rect x="4" y="4" width="16" height="16" rx="3" />
-      <path d="M8 9h8M8 12h8M8 15h5" />
-    </svg>
-  );
-}
-
 export function IconClear(props: IconProps) {
   return (
     <svg {...baseProps(props)}>
@@ -120,25 +111,7 @@ export function IconInfo(props: IconProps) {
   );
 }
 
-export function IconArrowRight(props: IconProps) {
-  return (
-    <svg {...baseProps(props)}>
-      <path d="M4 12h15" />
-      <path d="m13 6 6 6-6 6" />
-    </svg>
-  );
-}
-
-export function IconEmpty(props: IconProps) {
-  return (
-    <svg {...baseProps(props)}>
-      <rect x="3.5" y="5" width="17" height="14" rx="3" strokeDasharray="4 3" />
-      <path d="M9 12h6" />
-    </svg>
-  );
-}
-
-/* Ilustrasi kosong bergaris tinta (ink line art) per struktur data.
+/* Ilustrasi garis tinta per struktur data.
    Semua warna diturunkan dari currentColor / variabel tema. */
 function inkLine(props: IconProps) {
   return baseProps({

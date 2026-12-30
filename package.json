@@ -1,7 +1,9 @@
 {
   "name": "algorynth",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Aplikasi belajar struktur data: Stack, Queue, Singly Linked List, dan BST dengan langkah visual, pseudocode, dan kompleksitas Big-O.",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",

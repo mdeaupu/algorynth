@@ -6,7 +6,7 @@ export interface StatusBadgeProps {
 }
 
 /**
- * Lencana bulat berisi simbol status (▶, ?, ✓, ✕). Status "default" tidak
+ * Lencana kecil berisi simbol status (▶, ?, ✓, ✕). Status "default" tidak
  * memiliki simbol sehingga tidak menampilkan lencana.
  */
 export function StatusBadge({ status }: StatusBadgeProps) {

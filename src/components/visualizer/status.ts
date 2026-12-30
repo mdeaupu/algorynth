@@ -14,7 +14,7 @@ export interface StatusVisual {
 
 export const STATUS_VISUAL: Readonly<Record<NodeStatus, StatusVisual>> = {
   default: {
-    label: "Default",
+    label: "Normal",
     symbol: "",
     boxClass: "border-2 border-border-strong bg-surface text-ink rounded-sm",
     badgeClass: "",
@@ -28,7 +28,7 @@ export const STATUS_VISUAL: Readonly<Record<NodeStatus, StatusVisual>> = {
       "rounded-sm bg-primary text-on-primary [font-variant:small-caps] text-meta font-bold",
   },
   highlight: {
-    label: "Highlight",
+    label: "Disorot",
     symbol: "?",
     boxClass:
       "border-2 border-warning bg-warning-soft text-warning border-dashed rounded-sm",
@@ -44,7 +44,7 @@ export const STATUS_VISUAL: Readonly<Record<NodeStatus, StatusVisual>> = {
       "rounded-sm bg-success text-on-success [font-variant:small-caps] text-meta font-bold",
   },
   error: {
-    label: "Error",
+    label: "Gagal",
     symbol: "✕",
     boxClass:
       "border-2 border-danger bg-danger-soft text-danger border-dotted rounded-sm",

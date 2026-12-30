@@ -200,7 +200,7 @@ export default function App() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-canvas lg:h-dvh lg:overflow-hidden">
-      {/* Lapisan 1 — baris atas tipis: judul, segmented selector, toggle tema. */}
+      {/* Header: judul, pemilih struktur, dan toggle tema. */}
       <header className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b border-border bg-surface px-3 py-2 lg:flex-nowrap lg:px-4">
         <div className="flex shrink-0 items-center gap-2">
           <h1 className="font-serif text-xl font-semibold leading-none tracking-tight text-ink">
@@ -218,8 +218,7 @@ export default function App() {
 
         <button
           type="button"
-          aria-pressed={theme === "dark"}
-          aria-label={theme === "light" ? "Ganti ke tema gelap" : "Ganti ke tema terang"}
+          aria-label={theme === "light" ? "Aktifkan tema gelap" : "Aktifkan tema terang"}
           onClick={handleToggleTheme}
           className="ml-auto inline-flex shrink-0 items-center justify-center gap-1.5 rounded-sm border border-border bg-surface px-2.5 py-1.5 text-xs font-medium leading-none text-ink transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
@@ -250,7 +249,7 @@ export default function App() {
       </div>
 
       <div className="flex min-h-0 min-w-0 flex-1 flex-col lg:flex-row">
-        {/* Lapisan 2 — rel operasi kiri. */}
+        {/* Rel operasi kiri. */}
         <aside
           id="operation-rail"
           aria-label="Operasi"
@@ -298,7 +297,7 @@ export default function App() {
             />
           </div>
 
-          {/* Lapisan 4 — lembar catatan kanan bawah (collapsible). */}
+          {/* Lembar catatan (dapat dilipat di kanan bawah). */}
           <div className="pointer-events-none relative z-10 flex justify-end px-2">
             <div className="pointer-events-auto w-full lg:max-w-[460px]">
               <button
@@ -379,7 +378,7 @@ export default function App() {
             </div>
           </div>
 
-          {/* Lapisan 3 — transport bawah menempel di tepi bawah kanvas. */}
+          {/* Kontrol pemutaran di bawah kanvas. */}
           <div className="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-t border-border bg-surface px-2 py-1 sm:px-3">
             {hasComplexity ? (
               <div className="flex shrink-0 items-center gap-1.5">

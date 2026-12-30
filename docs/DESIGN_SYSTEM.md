@@ -1,10 +1,10 @@
-# Algorynth — Data Structure Visualizer — Design System / Panduan Antarmuka
+# Algorynth - Design System / Panduan Antarmuka
 
 **Versi:** 1.0.0 | **Platform:** Web | **Bahasa UI:** Indonesia | **Target HTML:** `<html lang="id">`
 
 ## 1. Visi Desain
 
-Gaya **Kanvas Kerja (Arah B)**: netral matte dingin (grafit-abu kehijauan) dengan satu aksen amber untuk kontrol utama dan item aktif. Kanvas mendominasi layar; panel dan kontrol memakai pemisah hairline, bukan kartu mengambang. Kontras mengikuti WCAG AA (teks normal ≥ 4.5:1), status tidak pernah bergantung pada warna saja, dan hue status konsisten di tema terang maupun gelap (`found`/`success` hijau, `warning` amber-oranye, `danger` rose, `info` biru). Spacing kelipatan 4 px. Visualisasi menjadi area utama; kontrol langkah dapat dipause dan diakses keyboard.
+Gaya **Kanvas Kerja**: netral matte dingin (grafit-abu kehijauan) dengan satu aksen amber untuk kontrol utama dan item aktif. Kanvas mendominasi layar; panel dan kontrol memakai pemisah hairline, bukan kartu mengambang. Kontras mengikuti WCAG AA (teks normal ≥ 4.5:1), status tidak pernah bergantung pada warna saja, dan hue status konsisten di tema terang maupun gelap (`found`/`success` hijau, `warning` amber-oranye, `danger` rose, `info` biru). Spacing kelipatan 4 px. Visualisasi menjadi area utama; kontrol langkah dapat dipause dan diakses keyboard.
 
 ## 2. Prinsip
 
@@ -61,8 +61,6 @@ Semua pasangan `--color-on-*` pada tema gelap memakai `#111417` (kontras `info` 
 
 **Kontras acuan (Tema Terang)** — `ink` di atas `canvas`/`surface` 15.1–16.6:1; `ink-muted` di atas `canvas`/`surface` 5.5–6.0:1; `primary` di atas `surface` 5.9:1 dan `#ffffff` di atas `primary` 6.3:1; status di atas `surface` 6.7–8.1:1. Perubahan token wajib dihitung ulang.
 
-**Alias kompatibilitas**: nama token lama (`--color-canvas`, `--color-surface`, `--color-ink`, dst.) dipertahankan; nilai dan peran semantiknya sama. Komponen yang belum dimigrasi ke utility baru tetap valid tanpa perubahan.
-
 **Tipografi (tanpa dependency baru)**
 
 - Judul: serif — `Georgia, Cambria, "Times New Roman", serif` (`font-serif`).
@@ -79,7 +77,7 @@ Semua pasangan `--color-on-*` pada tema gelap memakai `#111417` (kontras `info` 
 | Subjudul | 18 px | `text-lg` |
 | Judul halaman (H1) | 20 px | `text-xl` |
 
-- **Minimum 12 px** untuk semua teks yang terlihat, termasuk metadata dan legenda. Ukuran 9–10 px (`text-[9px]`, `text-[10px]`) dianggap utang desain dan dimigrasi bertahap ke `text-meta` atau `text-sm` (sisa ukuran lama dilacak saat redesign komponen).
+- **Minimum 12 px** untuk semua teks yang terlihat, termasuk metadata dan legenda. Ukuran 9–10 px (`text-[9px]`, `text-[10px]`) tidak digunakan; gunakan `text-meta` atau `text-sm`.
 - Utility `text-meta` (0.75rem, line-height 1.35) menjadi satu-satunya ukuran kecil baru.
 
 **Motion token**
@@ -99,7 +97,7 @@ Semua pasangan `--color-on-*` pada tema gelap memakai `#111417` (kontras `info` 
 
 **Safe-area kamera kanvas**
 
-- Kanvas (`min-h-[340px]`) tidak boleh memotong node, label, pointer, atau badge status di tepi: sisakan padding aman minimal 8 px (16 px di `sm:` ke atas) di sekeliling gambar.
+- Kanvas tidak boleh memotong node, label, pointer, atau badge status di tepi: sisakan padding aman minimal 8 px (16 px di `sm:` ke atas) di sekeliling gambar.
 - Visualisasi lebar (BST, Linked List) memakai `overflow-x-auto` pada pembungkus dan `inline-flex min-w-max` / SVG `max-w-none` sehingga pengguna bisa menggeser; **jangan** mengecilkan font atau node untuk memaksa muat.
 - Semua node dan label harus berada utuh di dalam `viewBox`/batas gulir; label pointer (`Top`, `Front`, `Back`, `Head`, `Tail`) dan nomor indeks tidak boleh terpotong atau menumpuk node.
 - Area aman atas kanvas dikecualikan dari kontrol mengambang; kontrol playback berada di bawah kanvas, bukan menimpa node.
@@ -119,13 +117,13 @@ MVP memiliki komponen berikut:
 - pesan error/warning;
 - contoh data dan bantuan singkat penggunaan.
 
-**Layout Workbench (Tahap 7.6A)**
+**Layout aktual**
 
-- Header 1 baris ringkas (`h-14` desktop, adaptif mobile): judul **Algorynth** (serif) + badge `v1.0` di kiri, `StructureSelector` ringkas di tengah (sub-bar tipis di mobile), tombol toggle Tema di kanan.
-- Grid utama `grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px]` dengan garis pemisah hairline `1px` tegas, bukan tumpukan card berjarak jauh:
-  - Kolom kiri: `Visualizer` (kanvas `min-h-[340px]`) → `PlaybackControls` (1 baris horizontal penuh tepat di bawah kanvas) → dock bawah 2 kolom sejajar (`ExplanationPanel` + `PseudocodePanel` — tersedia langsung dalam viewport 1280×720).
-  - Kolom kanan (Inspector Sidebar `340px`): `OperationForm` ringkas → `ComplexityPanel` (grid monospace kompak) → `HistoryPanel` (ringkas, scrollable).
-- Footer 1 baris minimalis: `Algorynth · Interactive Data Structure Visualizer · Client-side`.
+- Header 1 baris ringkas: judul **Algorynth** (serif) di kiri, `StructureSelector` ringkas di tengah (tidak ada sub-bar; drop-down di mobile), tombol toggle Tema di kanan. Tidak ada badge versi.
+- Kolom kiri (layar lebar): rel operasi `OperationForm` dengan lebar `296px`, disembunyikan pada layar selang/selap.
+- Tengah: `Visualizer` dengan `InfoStrip` di atas kanvas, `PanZoomSurface` yang memuat `StackView`, `QueueView`, `LinkedListView`, atau `BstView`, dan lembar `Catatan` (tab Penjelasan/Pseudocode/Big-O/Riwayat) yang dapat dilipat di kanan bawah (`lg:max-w-[460px]`).
+- Bawah kanvas: `PlaybackControls` sebagai transport tunggal, tidak menimpa node.
+- Tidak ada footer; visualisasi dapat digulir secara horizontal agar label tetap terbaca.
 
 Layout harus responsif. Visualisasi lebar (BST atau Linked List) boleh memakai area scroll horizontal agar label tetap terbaca; jangan mengecilkan teks hingga tidak terbaca.
 
@@ -168,10 +166,10 @@ Layout harus responsif. Visualisasi lebar (BST atau Linked List) boleh memakai a
 
 ## 9. Strip Info Live dan Riwayat Operasi Sesi
 
-- Strip metrik live di area Visualizer menampilkan `Ukuran: X/Y`, pointer kontekstual (`Top` untuk Stack; `Front`/`Back` untuk Queue; `Head`/`Tail` untuk Singly Linked List; `Depth: X/5` untuk BST), dan badge `Invariant Valid` yang memverifikasi invariant snapshot node saat ini.
+- Strip metrik live di area Visualizer menampilkan `Ukuran: X/Y`, pointer kontekstual (`Puncak` untuk Stack; `Depan`/`Belakang` untuk Queue; `Kepala`/`Ekor` untuk Singly Linked List; `Kedalaman: X / 5` untuk BST), dan badge `Struktur Tidak Valid` yang hanya muncul saat invariant snapshot node gagal.
 - Riwayat operasi sesi (`history` dari `useSimulation`) ditampilkan dalam panel kolapsibel yang dapat discroll, dan otomatis dikosongkan pada `CLEAR_STRUCTURE` maupun `LOAD_PRESET`.
 
 ## 10. Tindakan Cepat Klik Node
 
-- Node pada Singly Linked List dan BST dapat diklik, dan juga diakses keyboard (`Enter` atau `Spasi`) dengan `tabIndex={0}` serta `aria-label` yang jelas.
+- Node pada Singly Linked List dan BST dapat diklik, dan juga diakses keyboard (`Enter` atau `Spasi`) dengan `aria-label` yang jelas.
 - Klik node otomatis mengisi nilai node ke input nilai pada form operasi, sehingga pengguna segera dapat menjalankan `Search` atau `Delete`.

@@ -15,7 +15,7 @@ export function StackView({ nodes }: StackViewProps) {
       <div className="flex w-full justify-center px-2 pb-1 pt-3">
         {/* Metafora tabung LIFO: sisi kiri-kanan-bawah tertutup, atas terbuka. */}
         <ul
-          aria-label="Isi Stack dari puncak (top) ke dasar (bottom)"
+          aria-label="Isi Stack dari puncak ke dasar"
           className="flex w-56 flex-col gap-0.5 rounded-b-sm border-x-2 border-b-2 border-border-strong bg-surface-muted/50 px-1.5 pb-1.5 pt-1"
         >
           {rows.map(({ node, index }) => {
@@ -30,14 +30,14 @@ export function StackView({ nodes }: StackViewProps) {
               <li
                 key={node.id}
                 className="relative"
-                aria-label={`Node bernilai ${node.value}, status ${visual.label}, indeks ${index}${isTop ? ", posisi puncak (top)" : ""}${isBottom ? ", posisi dasar (bottom)" : ""}`}
+                aria-label={`Node bernilai ${node.value}, status ${visual.label}, indeks ${index}${isTop ? ", posisi puncak" : ""}${isBottom ? ", posisi dasar" : ""}`}
               >
                 <div
                   className={[
                     "node-transition relative flex h-8 min-w-0 items-center justify-between gap-2 overflow-visible px-2.5",
                     visual.boxClass,
                     isActive
-                      ? "node-active ring-2 ring-primary ring-offset-1"
+                      ? "node-active ring-2 ring-primary ring-offset-1 ring-offset-surface"
                       : "",
                     isPulsing ? "node-pulse" : "",
                   ].join(" ")}
@@ -54,11 +54,11 @@ export function StackView({ nodes }: StackViewProps) {
                     ) : null}
                     {isBottom ? (
                       <span className="inline-flex h-5 items-center rounded-sm border border-border bg-surface-muted px-1.5 text-meta font-semibold leading-none text-ink-muted whitespace-nowrap">
-                        DASAR
+                        Dasar
                       </span>
                     ) : null}
                     <span className="font-mono text-meta leading-none text-ink-muted tabular-nums">
-                      idx:{index}
+                      #{index}
                     </span>
                   </span>
                 </div>

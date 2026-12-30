@@ -67,7 +67,7 @@ export function LinkedListView({ nodes, onPickValue }: LinkedListViewProps) {
   return (
     <div className="py-4">
       <ul
-        aria-label="Isi Singly Linked List dari head ke tail"
+        aria-label="Isi Singly Linked List dari kepala ke ekor"
         className="inline-flex min-w-max items-center gap-1 px-4"
       >
         {nodes.map((node, index) => {
@@ -82,28 +82,21 @@ export function LinkedListView({ nodes, onPickValue }: LinkedListViewProps) {
             <li key={node.id} className="flex items-center">
               <button
                 type="button"
-                tabIndex={0}
                 aria-label={`Pilih node bernilai ${node.value} (${visual.label}, posisi ${index + 1} dari ${nodes.length}) untuk diisi ke input nilai`}
                 onClick={() => {
                   onPickValue?.(node.value);
                 }}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    onPickValue?.(node.value);
-                  }
-                }}
                 className={[
                   "node-transition flex flex-col items-center gap-1.5 rounded",
                   isActive
-                    ? "node-active ring-2 ring-primary ring-offset-1"
+                    ? "node-active ring-2 ring-primary ring-offset-1 ring-offset-surface"
                     : "",
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                 ].join(" ")}
               >
                 <span className="flex h-5 items-center gap-1">
-                  {isHead ? <EndTag label="HEAD" tone="head" /> : null}
-                  {isTail ? <EndTag label="TAIL" tone="tail" /> : null}
+                  {isHead ? <EndTag label="Kepala" tone="head" /> : null}
+                  {isTail ? <EndTag label="Ekor" tone="tail" /> : null}
                 </span>
 
                 <span
@@ -119,7 +112,7 @@ export function LinkedListView({ nodes, onPickValue }: LinkedListViewProps) {
                       {node.value}
                     </span>
                     <span className="text-meta leading-none text-ink-muted font-mono tabular-nums">
-                      idx:{index}
+                      #{index}
                     </span>
                   </span>
                   <span
@@ -138,7 +131,7 @@ export function LinkedListView({ nodes, onPickValue }: LinkedListViewProps) {
 
         <li
           className="flex flex-col items-center gap-1.5"
-          aria-label="Akhir rantai: NULL"
+          aria-label="Akhir rantai: NULL (tidak ada node berikutnya)"
         >
           <div className="h-5" aria-hidden="true" />
           <div className="flex h-10 items-center gap-1">

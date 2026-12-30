@@ -1,6 +1,5 @@
 import type { ComplexityInfo } from "../../models/types";
-import { OPERATION_META } from "../labels";
-import { COMPLEXITY_ROWS } from "../labels";
+import { COMPLEXITY_ROWS, OPERATION_META } from "../labels";
 import { IconInfo } from "../icons";
 
 export interface ComplexityPanelProps {
@@ -21,7 +20,7 @@ export function ComplexityPanel({ complexity, hasRun }: ComplexityPanelProps) {
             Big-O
           </h2>
           <p className="mt-0.5 text-meta text-ink-muted">
-            {hasValues ? `Operasi: ${operationLabel}` : "Belum ada operasi aktif"} · Teoretis, bukan benchmark.
+            {hasValues ? `Operasi: ${operationLabel}` : "Belum ada operasi aktif"}
           </p>
         </div>
       </header>
@@ -62,7 +61,7 @@ export function ComplexityPanel({ complexity, hasRun }: ComplexityPanelProps) {
           </table>
         ) : (
           <p className="text-sm text-ink-muted text-center">
-            Kompleksitas Big-O akan muncul di sini setelah operasi dijalankan.
+            Jalankan operasi untuk melihat Big-O.
           </p>
         )}
 

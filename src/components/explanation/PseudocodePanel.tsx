@@ -26,14 +26,16 @@ export function PseudocodePanel({
 
   return (
     <section aria-labelledby="pseudocode-heading" className="flex min-w-0 flex-col rounded-sm">
+      <h2 id="pseudocode-heading" className="sr-only">
+        Pseudocode
+      </h2>
       <div className="space-y-1">
         {!isActive || !hasLines ? (
           <p className="text-sm text-ink-muted leading-relaxed">
-            Belum ada operasi aktif. Jalankan operasi untuk melihat
-            pseudocode langkah demi langkahnya.
+            Jalankan operasi untuk melihat pseudocode.
           </p>
         ) : (
-          <ol role="list" className="divide-y divide-border">
+          <ol className="divide-y divide-border">
             {lines.map((line, index) => {
               const number = index + 1;
               const current = activeLine === number;

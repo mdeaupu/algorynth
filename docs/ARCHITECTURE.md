@@ -1,4 +1,4 @@
-# Algorynth — Data Structure Visualizer — Architecture
+# Algorynth - Architecture
 
 **Versi:** 1.0.0 | **Gaya:** Modular sesuai scope MVP | **Platform:** Web client-side
 
@@ -52,7 +52,7 @@ Detail field, relasi, ID deterministik, dan aturan snapshot ada di `docs/DATA_SC
 | `src/components/` | Struktur visual React: kontrol, visualizer SVG/HTML, penjelasan, pseudocode, Big-O, error/warning. | Presentasional; tidak menduplikasi aturan bisnis; validasi tetap di core. |
 | `src/test/` dan `__tests__/` | Setup Vitest/RTL, unit test core, test reducer, test komponen, dan test integrasi alur utama. | Tidak menonaktifkan validasi untuk membuat test lulus. |
 
-Core (`src/core/`) dan model (`src/models/`) tidak boleh mengimpor React atau DOM API. Aturan batas ini akan ditegakkan dengan konfigurasi ESLint pada Tahap 2.
+Core (`src/core/`) dan model (`src/models/`) tidak boleh mengimpor React atau DOM API. Aturan batas ini ditegakkan melalui konfigurasi ESLint (`no-restricted-imports` dan `no-restricted-globals`).
 
 ## 5. Layout BST
 
@@ -85,7 +85,7 @@ Modul layout BST ditempatkan di `src/core/layouts/` dan tidak bergantung pada Re
 
 | Risiko | Mitigasi |
 |---|---|
-| Core diam-diam mengimpor React/DOM | Pisahkan modul sesuai tabel batas; aturan ESLint `no-restricted-imports`/globals pada Tahap 2; unit test core berjalan di lingkungan non-DOM bila memungkinkan. |
+| Core diam-diam mengimpor React/DOM | Pisahkan modul sesuai tabel batas; aturan ESLint `no-restricted-imports` dan `no-restricted-globals`; unit test core berjalan di lingkungan non-DOM bila memungkinkan. |
 | Visual tidak sinkron dengan state internal | Engine menghasilkan snapshot immutable; visualizer hanya membaca `VisualizationState` turunan; test membandingkan langkah terakhir dengan `finalNodes`. |
 | Stale closure pada play/pause | Reducer murni menjadi satu-satunya pemilik transisi; timer mengirim aksi; test dengan fake timer. |
 | Node BST overlap pada pohon skewed | Layout in-order dengan X unik dan test properti jarak minimum; batas kedalaman 5 edge. |

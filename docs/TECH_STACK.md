@@ -1,4 +1,4 @@
-# Algorynth — Data Structure Visualizer — Tech Stack
+# Algorynth - Tech Stack
 
 **Versi:** 1.0.0 | **Target:** MVP satu developer | **Bahasa UI/README:** Indonesia
 
@@ -6,18 +6,18 @@
 
 TypeScript, React, Vite, Tailwind CSS, SVG/HTML, Vitest, React Testing Library, jsdom, dan ESLint.
 
-Versi aktual mengikuti `package.json` dan `package-lock.json`. Baseline Tahap 1 yang terpasang: Node `22.16.0`, TypeScript `6.0.3`, React `19.3.1`, Vite `8.4.6`, Tailwind CSS `4.3.5` + `@tailwindcss/vite` `4.3.5`, Vitest `5.1.2`, jsdom `29.1.1`, React Testing Library `16.3.3`, `@testing-library/jest-dom` `8.0.0`, dan ESLint `10.17.0`. Tidak ada upgrade dependency pada Tahap 1.
+Versi aktual mengikuti `package.json` dan `package-lock.json`. Versi yang terpasang saat ini: Node `22.16.0`, TypeScript `6.0.3`, React `19.3.1`, Vite `8.4.6`, Tailwind CSS `4.3.5` + `@tailwindcss/vite` `4.3.5`, Vitest `5.1.2`, jsdom `29.1.1`, React Testing Library `16.3.3`, `@testing-library/jest-dom` `8.0.0`, dan ESLint `10.17.0`.
 
 ## 2. Peran dan Alasan
 
 - **TypeScript strict** untuk tipe data, model internal, dan kontrak hasil operasi.
 - **React** untuk UI deklaratif dan komponen visual.
 - **Vite** untuk development server dan build.
-- **Tailwind CSS v4** melalui plugin Vite resmi (`@tailwindcss/vite`) dan `@import "tailwindcss"` untuk styling; token tema final ditetapkan pada Tahap 7.
+- **Tailwind CSS v4** melalui plugin Vite resmi (`@tailwindcss/vite`) dan `@import "tailwindcss"` untuk styling; token tema ditetapkan di `@theme` pada `src/index.css`.
 - **SVG/HTML** untuk node, edge, dan visualisasi struktur; layout BST dihitung di core murni.
 - **Vitest + jsdom + React Testing Library** untuk unit test core, test reducer/playback, dan test interaksi UI.
 - **@testing-library/jest-dom** melalui `@testing-library/jest-dom/vitest` untuk matcher DOM pada Vitest 5.
-- **ESLint** dengan flat config untuk kualitas kode; batas core terhadap React/DOM ditambahkan pada Tahap 2.
+- **ESLint** dengan flat config untuk kualitas kode; batas core terhadap React/DOM ditegakkan lewat konfigurasi ESLint flat.
 
 Stack dipilih untuk mengurangi kompleksitas dan mendukung pembelajaran tanpa layanan yang tidak diperlukan.
 
@@ -61,7 +61,7 @@ Engine, validator, layout, dan model core tidak bergantung pada React/DOM. Detai
 - Test reducer/playback untuk step maju/mundur, play/pause, "Ulangi langkah", "Kosongkan struktur", perpindahan struktur, dan timer tanpa stale closure.
 - Test React Testing Library untuk alur utama, error/warning state, aksesibilitas keyboard, dan empty state.
 - Script yang tersedia: `npm test` (`vitest run`), `npm run test:watch`, `npm run lint`, `npm run build`, `npm run dev`, dan `npm run preview`.
-- Verifikasi baseline Tahap 1: `npx tsc --noEmit -p tsconfig.app.json`, `npx tsc --noEmit -p tsconfig.node.json`, `npm test`, `npm run lint`.
+- Verifikasi: `npx tsc --noEmit -p tsconfig.app.json`, `npx tsc --noEmit -p tsconfig.node.json`, `npm test`, `npm run lint`.
 
 ## 7. Tidak Digunakan pada MVP
 

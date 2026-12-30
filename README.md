@@ -1,5 +1,7 @@
 # Algorynth
 
+**Live Demo:** https://algorynth-mdeaupu.vercel.app
+
 **Algorynth** adalah aplikasi web edukatif untuk mengeksplorasi operasi **Stack**, **Queue**, **Singly Linked List**, dan **Binary Search Tree (BST)** melalui visualisasi langkah demi langkah. Setiap operasi menampilkan perubahan state, pseudocode yang sedang aktif, penjelasan proses, serta kompleksitas Big-O teoretis.
 
 Seluruh simulasi berjalan di browser (client-side) tanpa backend, database, akun pengguna, maupun telemetry. Antarmuka dan dokumentasi tersedia dalam bahasa Indonesia.
@@ -15,25 +17,25 @@ Seluruh simulasi berjalan di browser (client-side) tanpa backend, database, akun
 
 ### Kanvas Kerja interaktif
 
-* **Zoom berjangkar kursor:** gunakan `Ctrl`/`⌘` + scroll, pinch dua jari pada trackpad/layar sentuh, atau tombol **`+`** / **`−`**.
+* **Zoom berjangkar kursor:** gunakan `Ctrl`/`⌘` + scroll, cubit dua jari pada trackpad/layar sentuh, atau tombol **`+`** / **`−`**.
 * **Geser (pan):** drag area kosong kanvas atau gunakan scroll biasa di dalam kanvas.
-* **Kontrol kamera:** tombol **`Pas`** untuk menyesuaikan ukuran diagram ke layar dan **`Tengah`** untuk memusatkan tampilan, dengan *dot-grid* yang ikut bergerak mengikuti kamera.
-* **Quick-pick node:** klik node (atau fokus lalu tekan `Enter`/`Space`) pada Linked List dan BST untuk mengisi kotak **Nilai** secara cepat.
+* **Kontrol kamera:** tombol **`Pas`** untuk menyesuaikan ukuran diagram ke layar dan **`Tengah`** untuk memusatkan tampilan, dengan kisi titik yang ikut bergerak mengikuti kamera.
+* **Pilih node cepat:** klik node (atau fokus lalu tekan `Enter`/`Space`) pada Linked List dan BST untuk mengisi kotak **Nilai** secara cepat.
 
 ### Kontrol langkah & pemutaran
 
 * Visualisasi dapat diputar otomatis atau dikendalikan manual dengan pilihan kecepatan **Lambat**, **Normal**, dan **Cepat**.
-* Kontrol playback mencakup **Sebelumnya**, **Putar/Jeda**, **Berikutnya**, dan **Ulangi**, dilengkapi timeline scrubber.
+* Kontrol playback mencakup **Sebelumnya**, **Putar/Jeda**, **Berikutnya**, dan **Ulangi**, dilengkapi slider langkah.
 * Baris pseudocode yang sedang dieksekusi ditandai secara aktif menggunakan `aria-current="step"`.
 
 ### Lembar catatan & kompleksitas
 
 Panel **Catatan** yang dapat dibuka dan ditutup di kanan bawah menyediakan empat tab:
 
-* **Penjelasan** — uraian proses pada setiap langkah.
-* **Pseudocode** — alur logika operasi yang dijalankan.
-* **Big-O** — kompleksitas waktu dan ruang teoretis.
-* **Riwayat** — daftar operasi yang telah dijalankan pada sesi berjalan.
+* **Penjelasan**: uraian proses pada setiap langkah.
+* **Pseudocode**: alur logika operasi yang dijalankan.
+* **Big-O**: kompleksitas waktu dan ruang teoretis.
+* **Riwayat**: daftar operasi yang telah dijalankan pada sesi berjalan.
 
 ### Preset & input banyak nilai
 
@@ -49,7 +51,7 @@ Seluruh input dan aturan struktur divalidasi oleh core engine. Operasi yang tida
 
 | Tombol | Aksi |
 | :--- | :--- |
-| `Space` | Putar atau jeda simulasi (tidak memblokir fokus pada tombol/input) |
+| `Spasi` | Putar atau jeda simulasi (tidak memblokir fokus pada tombol/input) |
 | `←` / `→` | Mundur atau maju satu langkah |
 | `R` | Mengulang langkah ke awal |
 | `+` / `-` / `0` | Zoom in, zoom out, atau `Pas` saat kanvas sedang fokus |

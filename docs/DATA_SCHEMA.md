@@ -1,4 +1,4 @@
-# Algorynth — Data Structure Visualizer — Rancangan Data / Schema
+# Algorynth - Rancangan Data / Schema
 
 **Versi:** 1.0.0 | **Database:** Tidak digunakan pada MVP | **Penyimpanan:** Memori browser
 

@@ -52,8 +52,8 @@ describe("PlaybackControls", () => {
     setup();
 
     expect(screen.getByRole("button", { name: "Sebelumnya" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Putar" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Putar atau jeda" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Berikutnya" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Ulangi" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Ulangi langkah" })).toBeInTheDocument();
   });
 });

@@ -38,6 +38,14 @@ export interface OperationFormProps {
 
 const INTEGER_PATTERN = /^-?\d+$/;
 
+// Placeholder batch sesuai struktur aktif agar contoh tidak tertukar.
+const BATCH_PLACEHOLDER: Readonly<Record<StructureType, string>> = {
+  stack: "10, 20, 30",
+  queue: "8, 4, 2",
+  "linked-list": "12, 7, 3",
+  bst: "50, 30, 70, 20, 40",
+};
+
 /** Operasi penambahan yang mendukung batch build (input cepat). */
 const BATCH_OPERATIONS: ReadonlySet<OperationName> = new Set([
   "push",
@@ -186,7 +194,7 @@ export function OperationForm({
             className="w-full rounded-sm border border-border bg-surface px-3 py-2 text-ink placeholder:text-ink-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           />
           <p id={`value-help-${structure}`} className="text-meta text-ink-muted">
-            Bilangan bulat −999 sampai 999
+            Bilangan bulat -999 sampai 999
           </p>
         </div>
       ) : null}
@@ -199,7 +207,7 @@ export function OperationForm({
             className="inline-flex items-center gap-1 rounded-sm border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <span aria-hidden="true">{batchOpen ? "▾" : "▸"}</span>
-            Tambah banyak nilai
+            Tambah beberapa nilai
           </button>
           {batchOpen && (
             <div className="space-y-1.5 rounded-sm border border-border bg-surface-muted p-2.5">
@@ -207,7 +215,7 @@ export function OperationForm({
                 htmlFor={`batch-${structure}`}
                 className="text-sm font-medium text-ink"
               >
-                Masukkan beberapa nilai sekaligus
+                Daftar nilai
               </label>
               <input
                 id={`batch-${structure}`}
@@ -216,13 +224,11 @@ export function OperationForm({
                 autoComplete="off"
                 value={batchText}
                 onChange={(event) => setBatchText(event.currentTarget.value)}
-                placeholder="50, 30, 70, 20, 40"
+                placeholder={BATCH_PLACEHOLDER[structure]}
                 className="w-full rounded-sm border border-border bg-surface px-3 py-2 text-ink placeholder:text-ink-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               />
               <p className="text-meta text-ink-muted">
-                Untuk input cepat beberapa angka sekaligus (dipisahkan koma);
-                tombol <strong>Tambah Semua</strong> hanya memproses daftar ini.
-                Proses berhenti pada angka pertama yang tidak valid.
+                Pisahkan dengan koma. Nilai tidak valid pertama menghentikan proses.
               </p>
               <button
                 type="button"
@@ -270,7 +276,7 @@ export function OperationForm({
             className="w-full rounded-sm border border-border bg-surface px-3 py-2 text-ink focus:border-primary focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <option value="" disabled>
-              Pilih preset…
+              Pilih contoh data…
             </option>
             {presets.map((preset) => (
               <option key={preset.id} value={preset.id}>
@@ -284,7 +290,6 @@ export function OperationForm({
       {feedback !== null ? (
         <div
           role="alert"
-          aria-live="assertive"
           className="flex items-start gap-1.5 rounded-sm border border-danger bg-danger-soft p-2.5 text-danger"
         >
           <IconError width="15" height="15" className="mt-0.5 shrink-0" />
@@ -301,19 +306,12 @@ export function OperationForm({
 
       {warning !== null ? (
         <div
-          role="status"
-          aria-live="polite"
           className="flex items-start gap-1.5 rounded-sm border border-warning bg-warning-soft p-2.5 text-warning"
         >
           <IconWarning width="15" height="15" className="mt-0.5 shrink-0" />
-          <div className="min-w-0">
-            <p className="text-meta font-bold uppercase tracking-wide">
-              Peringatan · nilai tidak ditemukan
-            </p>
-            <p className="mt-0.5 text-sm leading-relaxed break-words">
-              {warning}
-            </p>
-          </div>
+          <p className="mt-0.5 text-sm leading-relaxed break-words">
+            {warning}
+          </p>
         </div>
       ) : null}
     </form>

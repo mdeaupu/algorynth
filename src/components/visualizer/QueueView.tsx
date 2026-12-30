@@ -65,7 +65,7 @@ export function QueueView({ nodes }: QueueViewProps) {
   return (
     <div className="py-4">
       <ul
-        aria-label="Isi Queue dari depan (front) ke belakang (back)"
+        aria-label="Isi Queue dari depan ke belakang"
         className="inline-flex min-w-max items-start gap-2 px-4"
       >
         {nodes.map((node, index) => {
@@ -80,19 +80,19 @@ export function QueueView({ nodes }: QueueViewProps) {
             <li
               key={node.id}
               className="flex items-center"
-              aria-label={`Node bernilai ${node.value}, status ${visual.label}, indeks ${index}${isFront ? ", posisi depan (front)" : ""}${isBack ? ", posisi belakang (back)" : ""}`}
+              aria-label={`Node bernilai ${node.value}, status ${visual.label}, indeks ${index}${isFront ? ", posisi depan" : ""}${isBack ? ", posisi belakang" : ""}`}
             >
               <div className="flex flex-col items-center gap-1.5">
                 <div className="flex min-h-5 items-center justify-center gap-1">
-                  {isFront ? <EdgeTag label="DEPAN" tone="front" /> : null}
-                  {isBack ? <EdgeTag label="BELAKANG" tone="back" /> : null}
+                  {isFront ? <EdgeTag label="Depan" tone="front" /> : null}
+                  {isBack ? <EdgeTag label="Belakang" tone="back" /> : null}
                 </div>
                 <div
                   className={[
                     "node-transition relative flex min-w-24 flex-col items-center gap-0.5 overflow-visible px-4 py-2 text-center",
                     visual.boxClass,
                     isActive
-                      ? "node-active ring-2 ring-primary ring-offset-1"
+                      ? "node-active ring-2 ring-primary ring-offset-1 ring-offset-surface"
                       : "",
                     isPulsing ? "node-pulse" : "",
                   ].join(" ")}
@@ -102,7 +102,7 @@ export function QueueView({ nodes }: QueueViewProps) {
                     {node.value}
                   </span>
                   <span className="text-meta leading-tight text-ink-muted font-mono tabular-nums">
-                    idx:{index}
+                    #{index}
                   </span>
                 </div>
               </div>

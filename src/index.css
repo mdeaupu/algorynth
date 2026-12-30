@@ -38,7 +38,7 @@ html.dark {
 }
 
 @theme {
-  /* Arah B "Kanvas Kerja" — netral matte dingin + satu aksen amber. Kontras WCAG AA. */
+  /* Kanvas Kerja: netral matte dingin + satu aksen amber. Kontras WCAG AA. */
   --color-canvas: #eceeea;
   --color-surface: #f7f8f5;
   --color-surface-muted: #e4e8e4;
@@ -98,6 +98,18 @@ html.dark {
     margin: 0;
     /* Data, indeks, dan Big-O selalu sejajar kolom. */
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Teks yang diseleksi pakai aksen tema. */
+  ::selection {
+    background-color: var(--color-primary-soft);
+    color: var(--color-ink);
+  }
+
+  /* Scrollbar tipis dengan warna lanar agar tidak mencolok pada tema gelap Windows. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
   }
 
   /** Fokus jelas pada node interaktif di visualisasi SVG (BST). */

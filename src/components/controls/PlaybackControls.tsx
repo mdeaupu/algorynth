@@ -135,11 +135,11 @@ export function PlaybackControls({
 
         <button
           type="button"
-          aria-label={isPlaying ? "Jeda" : "Putar"}
+          aria-label="Putar atau jeda"
           disabled={!canPlay}
           onClick={isPlaying ? onPause : onPlay}
           aria-pressed={isPlaying}
-          title="Putar / jeda langkah (Space)"
+          title="Putar / jeda langkah (Spasi)"
           className={`${BUTTON_BASE} border-primary bg-primary text-on-primary hover:bg-primary-hover`}
         >
           {isPlaying ? (
@@ -169,7 +169,7 @@ export function PlaybackControls({
 
         <button
           type="button"
-          aria-label="Ulangi"
+          aria-label="Ulangi langkah"
           disabled={!hasRun}
           onClick={onReplay}
           title="Ulangi langkah (R)"
@@ -259,9 +259,9 @@ export function PlaybackControls({
       <div className="hidden shrink-0 items-center gap-1.5 text-meta text-ink-muted border-l border-border pl-3 xl:flex">
         <kbd
           className="rounded-sm border border-border bg-surface px-1 py-0.5 font-mono"
-          title="Putar / jeda langkah (Space)"
+          title="Putar / jeda langkah (Spasi)"
         >
-          Space
+          Spasi
         </kbd>
         <kbd
           className="rounded-sm border border-border bg-surface px-1 py-0.5 font-mono"
@@ -277,7 +277,7 @@ export function PlaybackControls({
         </kbd>
         <kbd
           className="rounded-sm border border-border bg-surface px-1 py-0.5 font-mono"
-          title="Ulangi simulasi (R)"
+          title="Ulangi langkah (R)"
         >
           R
         </kbd>

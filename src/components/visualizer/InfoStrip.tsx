@@ -40,13 +40,13 @@ export function InfoStrip({ structure, nodes }: InfoStripProps) {
 
   let pointer: string | null = null;
   if (structure === "stack") {
-    pointer = `Top: ${last?.value ?? "–"}`;
+    pointer = `Puncak: ${last?.value ?? "–"}`;
   } else if (structure === "queue") {
-    pointer = `Front: ${first?.value ?? "–"} · Back: ${last?.value ?? "–"}`;
+    pointer = `Depan: ${first?.value ?? "–"} · Belakang: ${last?.value ?? "–"}`;
   } else if (structure === "linked-list") {
-    pointer = `Head: ${first?.value ?? "–"} · Tail: ${last?.value ?? "–"}`;
+    pointer = `Kepala: ${first?.value ?? "–"} · Ekor: ${last?.value ?? "–"}`;
   } else if (structure === "bst") {
-    pointer = `Depth: ${maxBstDepth(nodes)} / ${BST_MAX_DEPTH}`;
+    pointer = `Kedalaman: ${maxBstDepth(nodes)} / ${BST_MAX_DEPTH}`;
   }
 
   return (
@@ -70,7 +70,7 @@ export function InfoStrip({ structure, nodes }: InfoStripProps) {
       </div>
       {!valid ? (
         <span
-          title="Invariant struktur data tidak terpenuhi"
+          title="Data tidak konsisten, muat ulang contoh data"
           className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm border text-meta font-bold tracking-wide uppercase border-danger bg-danger-soft text-danger"
         >
           Struktur Tidak Valid

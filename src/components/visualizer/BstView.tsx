@@ -28,7 +28,7 @@ const SVG_STATUS: Readonly<Record<NodeStatus, SvgStatusStyle>> = {
     symbol: "",
     symbolFill: "var(--color-border-strong)",
     symbolText: "var(--color-ink)",
-    label: "Default",
+    label: "Normal",
   },
   active: {
     fill: "var(--color-primary-soft)",
@@ -47,7 +47,7 @@ const SVG_STATUS: Readonly<Record<NodeStatus, SvgStatusStyle>> = {
     symbol: "?",
     symbolFill: "var(--color-warning)",
     symbolText: "var(--color-on-warning)",
-    label: "Highlight",
+    label: "Disorot",
   },
   found: {
     fill: "var(--color-success-soft)",
@@ -66,7 +66,7 @@ const SVG_STATUS: Readonly<Record<NodeStatus, SvgStatusStyle>> = {
     symbol: "✕",
     symbolFill: "var(--color-danger)",
     symbolText: "var(--color-on-danger)",
-    label: "Error",
+    label: "Gagal",
   },
 };
 
@@ -99,15 +99,11 @@ export function BstView({ nodes, onPickValue }: BstViewProps) {
     layout.positionedNodes.map((node) => [node.id, node.depth]),
   );
 
-  const summary = layout.positionedNodes
-    .map((node) => `${node.id} bernilai ${node.value} (${SVG_STATUS[node.status].label})`)
-    .join(", ");
-
   return (
     <div className="py-4">
       <svg
         role="group"
-        aria-label={`Visualisasi Binary Search Tree dengan ${layout.positionedNodes.length} node: ${summary}`}
+        aria-label={`Visualisasi Binary Search Tree, ${layout.positionedNodes.length} node`}
         width={svgWidth}
         height={svgHeight}
         viewBox={`${-viewPadding.left} ${-viewPadding.top} ${svgWidth} ${svgHeight}`}
@@ -165,7 +161,7 @@ export function BstView({ nodes, onPickValue }: BstViewProps) {
                 role="button"
                 tabIndex={0}
                 className="svg-node"
-                aria-label={`Node bernilai ${node.value}, status ${style.label}, depth ${depthById.get(node.id) ?? 0}`}
+                aria-label={`Node bernilai ${node.value}, ${style.label.toLowerCase()}, kedalaman ${depthById.get(node.id) ?? 0}`}
                 onClick={() => {
                   onPickValue?.(node.value);
                 }}
@@ -213,7 +209,7 @@ export function BstView({ nodes, onPickValue }: BstViewProps) {
                   fontSize="12.5"
                   fontWeight="700"
                   fill="var(--color-ink)"
-                  fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+                  fontFamily="var(--font-mono)"
                   style={{ userSelect: "none" }}
                 >
                   {node.value}
@@ -224,7 +220,7 @@ export function BstView({ nodes, onPickValue }: BstViewProps) {
                   textAnchor="middle"
                   fontSize="12"
                   fill="var(--color-ink-muted)"
-                  fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+                  fontFamily="var(--font-mono)"
                   letterSpacing="0.2"
                 >
                   d:{depthById.get(node.id) ?? 0}

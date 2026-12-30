@@ -79,7 +79,7 @@ export function StructureSelector({
             role="tab"
             id={`tab-${structure}`}
             aria-selected={selected}
-            aria-label={compact ? `${meta.label} — ${meta.tagline}` : undefined}
+            aria-label={compact ? `${meta.label}: ${meta.tagline}` : undefined}
             title={compact ? meta.tagline : undefined}
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(structure)}

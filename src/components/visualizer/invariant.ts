@@ -3,8 +3,7 @@ import { BST_MAX_DEPTH, MAX_CAPACITY } from "../../core/constants";
 
 /**
  * Memeriksa invariant struktural pada snapshot node yang divisualisasikan.
- * Badge "Invariant Valid" menampilkan hasilnya agar pembelajar tahu bahwa
- * state yang ditampilkan tetap mematuhi aturan struktur data.
+ * Badge peringatan "Struktur Tidak Valid" hanya muncul saat pemeriksaan gagal.
  */
 export function isStructureInvariantValid(
   structure: StructureType,

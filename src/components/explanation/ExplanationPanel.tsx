@@ -68,6 +68,9 @@ export function ExplanationPanel({
   }
   return (
     <section aria-labelledby="explanation-heading" className="flex min-w-0 flex-col rounded-sm">
+      <h2 id="explanation-heading" className="sr-only">
+        Penjelasan
+      </h2>
       <div className="space-y-2">
         {hasRun ? (
           <>
@@ -83,7 +86,6 @@ export function ExplanationPanel({
             {message ? (
               <div
                 role="status"
-                aria-live="polite"
                 className={[
                   "flex items-start gap-1.5 rounded-sm border p-2.5 text-sm leading-relaxed",
                   isWarning
@@ -114,9 +116,7 @@ export function ExplanationPanel({
           </>
         ) : (
           <p className="text-sm text-ink-muted leading-relaxed">
-            Belum ada operasi yang dijalankan pada struktur ini. Pilih
-            operasi di rel kiri, lalu jalankan untuk melihat penjelasan
-            setiap langkah.
+            Belum ada operasi. Jalankan operasi untuk melihat penjelasan tiap langkah.
           </p>
         )}
       </div>
