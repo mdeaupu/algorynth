@@ -173,12 +173,11 @@ function createRun(
     readonly errorCode?: ErrorCode;
   },
   isWarning: boolean,
-  autoPlay: boolean,
 ): SimulationRun {
   const run: SimulationRun = {
     steps: result.steps,
     stepIndex: 0,
-    playback: autoPlay ? "playing" : "paused",
+    playback: result.steps.length > 1 ? "playing" : "completed",
     finalNodes: result.finalNodes,
     output: result.output,
     complexity: result.complexity,
@@ -246,7 +245,7 @@ export function simulationReducer(
           nextIdCounter: result.success
             ? outcome.nextIdCounter
             : session.nextIdCounter,
-          run: createRun(result, isWarning, action.autoPlay === true),
+          run: createRun(result, isWarning),
           feedback: null,
         };
         const entry: HistoryEntry = {

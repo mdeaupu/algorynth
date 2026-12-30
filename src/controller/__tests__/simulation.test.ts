@@ -134,7 +134,7 @@ describe("simulationReducer — RUN_OPERATION", () => {
     expect(session.run).not.toBeNull();
     expect(session.run?.steps).toHaveLength(2);
     expect(session.run?.stepIndex).toBe(0);
-    expect(session.run?.playback).toBe("paused");
+    expect(session.run?.playback).toBe("playing");
     expect(session.run?.isWarning).toBe(false);
     expect(session.run?.errorCode).toBeUndefined();
     expect(session.run?.finalNodes).toEqual(session.committedNodes);
@@ -186,7 +186,7 @@ describe("simulationReducer — RUN_OPERATION", () => {
     expect(session.run?.isWarning).toBe(true);
     expect(session.run?.errorCode).toBe("VALUE_NOT_FOUND");
     expect(session.run?.stepIndex).toBe(0);
-    expect(session.run?.playback).toBe("paused");
+    expect(session.run?.playback).toBe("playing");
     expect(session.run?.finalNodes).toEqual(committedBefore);
     expect(session.run?.output).toEqual({ kind: "none" });
     expect(session.run?.steps.length).toBeGreaterThanOrEqual(2);
@@ -349,7 +349,7 @@ describe("simulationReducer — kontrol playback", () => {
 
     expect(state.sessions.stack.run?.steps).toHaveLength(3);
     expect(state.sessions.stack.run?.stepIndex).toBe(0);
-    expect(state.sessions.stack.run?.playback).toBe("paused");
+    expect(state.sessions.stack.run?.playback).toBe("playing");
     const committed = state.sessions.stack.committedNodes;
     const counter = state.sessions.stack.nextIdCounter;
 
@@ -512,7 +512,7 @@ describe("selectVisualizationState", () => {
     expect(visualization.nodes).toBe(run.steps[0].nodes);
     expect(visualization.stepIndex).toBe(0);
     expect(visualization.stepCount).toBe(run.steps.length);
-    expect(visualization.playback).toBe("paused");
+    expect(visualization.playback).toBe("playing");
     expect(visualization.description).toBe(run.steps[0].description);
     expect(visualization.output).toEqual({ kind: "value", value: 20 });
     expect(visualization.complexity).toEqual(run.complexity);
