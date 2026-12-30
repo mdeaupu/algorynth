@@ -4,7 +4,7 @@
 
 ## 1. Visi Desain
 
-Gaya **Warm Editorial / Technical Monograph**: edukatif, bersih, dan fokus pada visualisasi sebagai kanvas utama. Palet tanah hangat (copper/coklat kekuningan) dengan kontras yang telah disesuaikan WCAG AA, highlight node aktif/hasil, dan status yang tetap terbaca tanpa warna. H1 20–30 px, body 12–16 px, spacing kelipatan 4 px. Visualisasi menjadi area utama; panel operasi dan penjelasan dipisahkan. Kontrol langkah dapat dipause dan diakses keyboard.
+Gaya **Kanvas Kerja (Arah B)**: netral matte dingin (grafit-abu kehijauan) dengan satu aksen amber untuk kontrol utama dan item aktif. Kanvas mendominasi layar; panel dan kontrol memakai pemisah hairline, bukan kartu mengambang. Kontras mengikuti WCAG AA (teks normal ≥ 4.5:1), status tidak pernah bergantung pada warna saja, dan hue status konsisten di tema terang maupun gelap (`found`/`success` hijau, `warning` amber-oranye, `danger` rose, `info` biru). Spacing kelipatan 4 px. Visualisasi menjadi area utama; kontrol langkah dapat dipause dan diakses keyboard.
 
 ## 2. Prinsip
 
@@ -21,29 +21,72 @@ Gaya **Warm Editorial / Technical Monograph**: edukatif, bersih, dan fokus pada 
 
 | Token | Nilai | Digunakan untuk |
 |---|---|---|
-| `--color-canvas` | `#f4efe6` | Latar halaman |
-| `--color-surface` | `#faf6ef` | Latar komponen |
-| `--color-surface-muted` | `#efe9e0` | Latar area non-aktif / ringan |
-| `--color-border` | `#c9bba3` | Garis pemisah |
-| `--color-border-strong` | `#9c8a74` | Garis tegas / legacy |
-| `--color-ink` | `#26201a` | Teks utama |
-| `--color-ink-muted` | `#615749` | Teks sekunder |
-| `--color-primary` | `#9a4e10` | Kontrol utama / item aktif |
-| `--color-primary-hover` | `#7d3e0a` | Hover kontrol utama |
-| `--color-primary-soft` | `#efe1cd` | Latar aktif lembut (copper) |
-| `--color-on-primary` | `#ffffff` | Teks di atas primer |
-| `--color-info` | `#1a4971` | Keterangan |
-| `--color-success` | `#256b42` | Berhasil / ditemukan |
-| `--color-warning` | `#92400e` | Perhatian / nilai tidak ditemukan |
-| `--color-danger` | `#a61b1b` | Gagal validasi |
+| `--color-canvas` | `#eceeea` | Latar halaman / kanvas |
+| `--color-surface` | `#f7f8f5` | Latar panel dan komponen |
+| `--color-surface-muted` | `#e4e8e4` | Latar area non-aktif / ringan |
+| `--color-border` | `#c6cecb` | Garis pemisah hairline |
+| `--color-border-strong` | `#87918e` | Garis tegas, dot-grid, edge SVG |
+| `--color-ink` | `#16191b` | Teks utama |
+| `--color-ink-muted` | `#5a6063` | Teks sekunder / metadata |
+| `--color-primary` | `#9a4a06` | Kontrol utama / item aktif (amber) |
+| `--color-primary-hover` | `#7c3b05` | Hover kontrol utama |
+| `--color-primary-soft` | `#f8ebda` | Latar aktif lembut |
+| `--color-on-primary` | `#ffffff` | Teks di atas primer terang |
+| `--color-info` | `#1e4e79` | Keterangan |
+| `--color-success` | `#166534` | Berhasil / ditemukan |
+| `--color-warning` | `#b45309` | Perhatian / nilai tidak ditemukan |
+| `--color-danger` | `#9f1239` | Gagal validasi |
 
-**Warna semantik (Tema Gelap, `html.dark`)** — kontras menyesuaikan, latar mendalam `#171411` / `#211d18`, primary `#d9822b`, semantic lainnya menyesuaikan agar kontras teks tetap tinggi di kedua tema.
+**Warna semantik (Tema Gelap, `html.dark`)**
+
+| Token | Nilai | Catatan |
+|---|---|---|
+| `--color-canvas` | `#111417` | Kanvas |
+| `--color-surface` | `#181c1f` | Panel |
+| `--color-surface-muted` | `#22282b` | Area ringan |
+| `--color-border` | `#2c3438` | Hairline |
+| `--color-border-strong` | `#5d6b72` | Garis tegas / dot-grid |
+| `--color-ink` | `#e7e9e4` | Teks utama |
+| `--color-ink-muted` | `#98a2a0` | Teks sekunder |
+| `--color-primary` | `#f59e0b` | Amber terang |
+| `--color-primary-hover` | `#fbbf24` | Hover |
+| `--color-primary-soft` | `#3a2b12` | Latar aktif lembut |
+| `--color-on-primary` | `#111417` | **Tinta gelap di atas amber, bukan putih** |
+| `--color-info` / `-soft` | `#7db7e5` / `#162c3c` | Keluarga biru |
+| `--color-success` / `-soft` | `#4ade80` / `#12362a` | Keluarga hijau |
+| `--color-warning` / `-soft` | `#fb923c` / `#3d2712` | Keluarga amber-oranye |
+| `--color-danger` / `-soft` | `#fb7185` / `#401a26` | Keluarga rose |
+
+Semua pasangan `--color-on-*` pada tema gelap memakai `#111417` (kontras `info` 8.6:1, `success` 10.6:1, `warning` 8.2:1, `danger` 6.9:1, `primary` 8.6:1). Hue status di tema gelap adalah versi lebih terang dari hue yang sama di tema terang, bukan warna acak baru.
+
+**Kontras acuan (Tema Terang)** — `ink` di atas `canvas`/`surface` 15.1–16.6:1; `ink-muted` di atas `canvas`/`surface` 5.5–6.0:1; `primary` di atas `surface` 5.9:1 dan `#ffffff` di atas `primary` 6.3:1; status di atas `surface` 6.7–8.1:1. Perubahan token wajib dihitung ulang.
+
+**Alias kompatibilitas**: nama token lama (`--color-canvas`, `--color-surface`, `--color-ink`, dst.) dipertahankan; nilai dan peran semantiknya sama. Komponen yang belum dimigrasi ke utility baru tetap valid tanpa perubahan.
 
 **Tipografi (tanpa dependency baru)**
 
 - Judul: serif — `Georgia, Cambria, "Times New Roman", serif` (`font-serif`).
 - UI: sans sistem — `ui-sans-serif, system-ui, …` (`font-sans`, default).
-- Angka, kode, dan Big-O: monospace tabular — `ui-monospace, Consolas, Menlo, monospace` (`font-mono` + `tabular-nums`).
+- Angka, kode, dan Big-O: monospace tabular — `ui-monospace, Consolas, Menlo, monospace` (`font-mono`). `body` sudah memakai `font-variant-numeric: tabular-nums` sehingga data, indeks, ukuran, langkah, dan Big-O sejajar di semua komponen.
+
+**Skala tipografi**
+
+| Peran | Ukuran | Utility |
+|---|---|---|
+| Metadata, label status, legenda | 12 px (`--text-meta`) | `text-meta` |
+| Kontrol, tab, teks rapat | 14 px | `text-sm` |
+| Body / paragraf | 16 px | `text-base` |
+| Subjudul | 18 px | `text-lg` |
+| Judul halaman (H1) | 20 px | `text-xl` |
+
+- **Minimum 12 px** untuk semua teks yang terlihat, termasuk metadata dan legenda. Ukuran 9–10 px (`text-[9px]`, `text-[10px]`) dianggap utang desain dan dimigrasi bertahap ke `text-meta` atau `text-sm` (sisa ukuran lama dilacak saat redesign komponen).
+- Utility `text-meta` (0.75rem, line-height 1.35) menjadi satu-satunya ukuran kecil baru.
+
+**Motion token**
+
+- `--ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1)` — kurva default untuk semua transisi.
+- `--duration-fast: 120ms` (hover/pressed), `--duration-base: 200ms` (status node, buka-tutup).
+- Tailwind default transisi diarahkan ke kurva dan durasi ini lewat `@theme`, sehingga `transition-colors` mengikuti tanpa kelas tambahan.
 
 **Radius dan kedalaman**
 
@@ -53,6 +96,14 @@ Gaya **Warm Editorial / Technical Monograph**: edukatif, bersih, dan fokus pada 
 **Tekstur kanvas**
 
 - `.canvas-drafting` di `src/index.css`: dot-grid halus lewat `radial-gradient` warna `--color-border-strong` pada latar `--color-canvas`, untuk area Visualizer.
+
+**Safe-area kamera kanvas**
+
+- Kanvas (`min-h-[340px]`) tidak boleh memotong node, label, pointer, atau badge status di tepi: sisakan padding aman minimal 8 px (16 px di `sm:` ke atas) di sekeliling gambar.
+- Visualisasi lebar (BST, Linked List) memakai `overflow-x-auto` pada pembungkus dan `inline-flex min-w-max` / SVG `max-w-none` sehingga pengguna bisa menggeser; **jangan** mengecilkan font atau node untuk memaksa muat.
+- Semua node dan label harus berada utuh di dalam `viewBox`/batas gulir; label pointer (`Top`, `Front`, `Back`, `Head`, `Tail`) dan nomor indeks tidak boleh terpotong atau menumpuk node.
+- Area aman atas kanvas dikecualikan dari kontrol mengambang; kontrol playback berada di bawah kanvas, bukan menimpa node.
+- Jika kamera/zoom ditambahkan kelak, batas pan harus menahan konten di dalam area aman di atas dan tidak boleh menggeser node ke balik header/info strip.
 
 ## 4. Layout dan Komponen MVP
 
@@ -108,9 +159,12 @@ Layout harus responsif. Visualisasi lebar (BST atau Linked List) boleh memakai a
 
 ## 8. Animasi dan Transisi
 
-- Perubahan status node (warna dan border) menggunakan transisi halus melalui kelas `node-transition`.
-- Node yang sedang aktif (`active`) mendapat animasi ringan `node-pulse`.
-- Seluruh animasi dan transisi dihentikan otomatis saat `@media (prefers-reduced-motion: reduce)` aktif.
+- **Kurva tunggal**: `--ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1)`. Durasi: `--duration-fast: 120ms` untuk hover/pressed, `--duration-base: 200ms` untuk status node dan buka-tutup.
+- Perubahan status node (warna, border, transform) memakai transisi `node-transition` dengan token di atas.
+- Node aktif (`active`) memakai `node-active` (geser -2 px) ditambah `node-pulse`: cincin `::after` yang hanya menganimasikan `transform: scale` dan `opacity` — tidak ada animasi `box-shadow`, `width`, atau `top/left`, sehingga berjalan di compositor dan tidak memicu layout.
+- Satu-satunya animasi berulang adalah `node-pulse` (siklus 1,6 dtk). Tidak ada animasi dekoratif di kanvas.
+- `@media (prefers-reduced-motion: reduce)` mematikan seluruh transisi/animasi, menghapus `node-transition`, mematikan `node-pulse::after`, dan menghilangkan `transform` pada `node-active`. Status aktif tetap terbaca lewat ring, label, dan simbol.
+- Motion tidak boleh menjadi satu-satunya penanda state; warna + label/simbol tetap wajib.
 
 ## 9. Strip Info Live dan Riwayat Operasi Sesi
 

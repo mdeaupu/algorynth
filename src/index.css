@@ -6,65 +6,66 @@ html {
 
 html.dark {
   color-scheme: dark;
-  --color-canvas: #171411;
-  --color-surface: #211d18;
-  --color-surface-muted: #2a251f;
-  --color-border: #433a30;
-  --color-border-strong: #6e6152;
-  --color-ink: #ece4d8;
-  --color-ink-muted: #aea192;
+  --color-canvas: #111417;
+  --color-surface: #181c1f;
+  --color-surface-muted: #22282b;
+  --color-border: #2c3438;
+  --color-border-strong: #5d6b72;
+  --color-ink: #e7e9e4;
+  --color-ink-muted: #98a2a0;
 
-  --color-primary: #d9822b;
-  --color-primary-hover: #e59646;
-  --color-primary-soft: #382714;
-  --color-on-primary: #171411;
+  --color-primary: #f59e0b;
+  --color-primary-hover: #fbbf24;
+  --color-primary-soft: #3a2b12;
+  --color-on-primary: #111417;
 
-  --color-info: #93c5fd;
-  --color-info-soft: #2d4a66;
-  --color-on-info: #ece4d8;
+  /* Satu keluarga hue dengan versi terang: green / amber / rose / blue. */
+  --color-info: #7db7e5;
+  --color-info-soft: #162c3c;
+  --color-on-info: #111417;
 
   --color-success: #4ade80;
-  --color-success-soft: #164e3b;
-  --color-on-success: #171411;
+  --color-success-soft: #12362a;
+  --color-on-success: #111417;
 
-  --color-warning: #fcd34d;
-  --color-warning-soft: #453a03;
-  --color-on-warning: #171411;
+  --color-warning: #fb923c;
+  --color-warning-soft: #3d2712;
+  --color-on-warning: #111417;
 
-  --color-danger: #f87171;
-  --color-danger-soft: #521b1b;
-  --color-on-danger: #171411;
+  --color-danger: #fb7185;
+  --color-danger-soft: #401a26;
+  --color-on-danger: #111417;
 }
 
 @theme {
-  /* Warm Editorial / Technical Monograph — kontras telah disesuaikan WCAG AA. */
-  --color-canvas: #f4efe6;
-  --color-surface: #faf6ef;
-  --color-surface-muted: #efe9e0;
-  --color-border: #c9bba3;
-  --color-border-strong: #9c8a74;
-  --color-ink: #26201a;
-  --color-ink-muted: #615749;
+  /* Arah B "Kanvas Kerja" — netral matte dingin + satu aksen amber. Kontras WCAG AA. */
+  --color-canvas: #eceeea;
+  --color-surface: #f7f8f5;
+  --color-surface-muted: #e4e8e4;
+  --color-border: #c6cecb;
+  --color-border-strong: #87918e;
+  --color-ink: #16191b;
+  --color-ink-muted: #5a6063;
 
-  --color-primary: #9a4e10;
-  --color-primary-hover: #7d3e0a;
-  --color-primary-soft: #efe1cd;
+  --color-primary: #9a4a06;
+  --color-primary-hover: #7c3b05;
+  --color-primary-soft: #f8ebda;
   --color-on-primary: #ffffff;
 
-  --color-info: #1a4971;
+  --color-info: #1e4e79;
   --color-info-soft: #e3edf6;
   --color-on-info: #ffffff;
 
-  --color-success: #256b42;
-  --color-success-soft: #e1efe4;
+  --color-success: #166534;
+  --color-success-soft: #e3efe7;
   --color-on-success: #ffffff;
 
-  --color-warning: #92400e;
-  --color-warning-soft: #fef3c7;
+  --color-warning: #b45309;
+  --color-warning-soft: #fef4e4;
   --color-on-warning: #ffffff;
 
-  --color-danger: #a61b1b;
-  --color-danger-soft: #fee2e2;
+  --color-danger: #9f1239;
+  --color-danger-soft: #fbe7ec;
   --color-on-danger: #ffffff;
 
   --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
@@ -72,12 +73,16 @@ html.dark {
   --font-serif: Georgia, Cambria, "Times New Roman", serif;
   --font-mono: ui-monospace, Consolas, Menlo, monospace;
 
-  /* Latar teks pada latar berwarna primer di kedua tema. */
-  --color-on-primary: #ffffff;
-  --color-on-info: #ffffff;
-  --color-on-success: #ffffff;
-  --color-on-warning: #ffffff;
-  --color-on-danger: #ffffff;
+  /* Skala tipografi: meta 12px (minimum) → sm 14 → base 16 → lg 18 → xl 20. */
+  --text-meta: 0.75rem;
+  --text-meta--line-height: 1.35;
+
+  /* Motion: satu kurva, dua durasi. */
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --default-transition-duration: var(--duration-base);
+  --default-transition-timing-function: var(--ease-standard);
 }
 
 @layer base {
@@ -91,6 +96,8 @@ html.dark {
     background-color: var(--color-canvas);
     color: var(--color-ink);
     margin: 0;
+    /* Data, indeks, dan Big-O selalu sejajar kolom. */
+    font-variant-numeric: tabular-nums;
   }
 
   /** Fokus jelas pada node interaktif di visualisasi SVG (BST). */
@@ -102,28 +109,41 @@ html.dark {
 
 /* Haluskan perubahan status node agar tidak tiba-tiba. */
 .node-transition {
-  transition: color 0.2s ease, background-color 0.2s ease,
-    border-color 0.2s ease, transform 0.2s ease;
+  transition: color var(--duration-base) var(--ease-standard),
+    background-color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard);
 }
 
-/* Animasi ringan pada node yang sedang aktif. */
+/* Cincin pulse compositor-friendly: hanya transform + opacity. */
 @keyframes algorynth-node-pulse {
   0% {
-    box-shadow: 0 0 0 0 var(--color-primary);
+    transform: scale(0.96);
+    opacity: 0.7;
   }
-  70% {
-    box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-primary), transparent 80%);
-  }
+  70%,
   100% {
-    box-shadow: 0 0 0 0 var(--color-primary);
+    transform: scale(1.06);
+    opacity: 0;
   }
 }
 
 .node-pulse {
-  animation: algorynth-node-pulse 2s ease-in-out infinite;
+  position: relative;
 }
 
-/* Node aktif: halo copper (ring) + geser mekanis halus pada HTML.
+.node-pulse::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--color-primary);
+  border-radius: inherit;
+  pointer-events: none;
+  animation: algorynth-node-pulse calc(var(--duration-base) * 8)
+    var(--ease-standard) infinite;
+}
+
+/* Node aktif: geser mekanis halus pada HTML.
    Diubah menjadi diam saat prefers-reduced-motion. */
 .node-active {
   transform: translateY(-2px);
@@ -194,7 +214,14 @@ input[type="range"]:disabled::-moz-range-thumb {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .node-transition {
+    transition: none !important;
+  }
   .node-active {
     transform: none !important;
+  }
+  .node-pulse::after {
+    animation: none !important;
+    opacity: 0;
   }
 }
