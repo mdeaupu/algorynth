@@ -70,6 +70,9 @@ const SVG_STATUS: Readonly<Record<NodeStatus, SvgStatusStyle>> = {
   },
 };
 
+const SVG_TRANSITION =
+  "fill var(--duration-base) var(--ease-standard), stroke var(--duration-base) var(--ease-standard), opacity var(--duration-base) var(--ease-standard), transform var(--duration-base) var(--ease-standard)";
+
 export function BstView({ nodes, onPickValue }: BstViewProps) {
   const layout = layoutBST(nodes);
 
@@ -79,7 +82,7 @@ export function BstView({ nodes, onPickValue }: BstViewProps) {
 
   // layout sudah menyisakan padding 32px di sekeliling node; margin tambahan di
   // sini memberi ruang untuk ring fokus/badge di tepi dan label mikro
-  // `{id} · d:{depth}` di baris daun (sampai depth 5 / Rantai Miring).
+  // `d:{depth}` di baris daun (sampai depth 5 / Rantai Miring).
   const viewPadding = { top: 12, right: 16, bottom: 34, left: 12 } as const;
   const svgWidth = Math.max(
     layout.width + viewPadding.left + viewPadding.right,
@@ -101,14 +104,14 @@ export function BstView({ nodes, onPickValue }: BstViewProps) {
     .join(", ");
 
   return (
-    <div className="overflow-x-auto py-4">
+    <div className="py-4">
       <svg
         role="group"
         aria-label={`Visualisasi Binary Search Tree dengan ${layout.positionedNodes.length} node: ${summary}`}
         width={svgWidth}
         height={svgHeight}
         viewBox={`${-viewPadding.left} ${-viewPadding.top} ${svgWidth} ${svgHeight}`}
-        className="mx-auto block max-w-none"
+        className="mx-auto block max-w-none overflow-visible"
       >
         <g aria-hidden="true">
           <defs>
@@ -137,10 +140,10 @@ export function BstView({ nodes, onPickValue }: BstViewProps) {
                     ? "var(--color-border-strong)"
                     : "var(--color-ink-muted)"
                 }
-                strokeWidth="2"
+                strokeWidth="1.5"
                 strokeLinecap="round"
                 markerEnd="url(#bst-edge-arrow)"
-                style={{ transition: "stroke 0.2s ease" }}
+                style={{ transition: SVG_TRANSITION }}
               />
             );
           })}
@@ -150,9 +153,11 @@ export function BstView({ nodes, onPickValue }: BstViewProps) {
           {layout.positionedNodes.map((node) => {
             const style = SVG_STATUS[node.status];
             const radius = layout.nodeRadius;
-            const badgeRadius = 8;
+            const badgeRadius = 9;
             const badgeX = node.x + radius * 0.72;
             const badgeY = node.y - radius * 0.72;
+            const isPulsing =
+              node.status === "active" || node.status === "highlight";
 
             return (
               <g
@@ -160,7 +165,7 @@ export function BstView({ nodes, onPickValue }: BstViewProps) {
                 role="button"
                 tabIndex={0}
                 className="svg-node"
-                aria-label={`Node ${node.id} bernilai ${node.value}, status ${style.label}, depth ${depthById.get(node.id) ?? 0}`}
+                aria-label={`Node bernilai ${node.value}, status ${style.label}, depth ${depthById.get(node.id) ?? 0}`}
                 onClick={() => {
                   onPickValue?.(node.value);
                 }}
@@ -170,8 +175,23 @@ export function BstView({ nodes, onPickValue }: BstViewProps) {
                     onPickValue?.(node.value);
                   }
                 }}
-                style={{ cursor: "pointer" }}
+                style={{
+                  cursor: "pointer",
+                  transition: SVG_TRANSITION,
+                }}
               >
+                {isPulsing ? (
+                  <circle
+                    className="node-pulse-ring"
+                    cx={node.x}
+                    cy={node.y}
+                    r={radius}
+                    fill="none"
+                    stroke={style.stroke}
+                    strokeWidth="2"
+                    aria-hidden="true"
+                  />
+                ) : null}
                 <circle
                   cx={node.x}
                   cy={node.y}
@@ -181,7 +201,7 @@ export function BstView({ nodes, onPickValue }: BstViewProps) {
                   strokeWidth={style.strokeWidth}
                   strokeDasharray={style.dash}
                   style={{
-                    transition: "fill 0.2s ease, stroke 0.2s ease",
+                    transition: SVG_TRANSITION,
                     cursor: "pointer",
                   }}
                 />
@@ -202,12 +222,12 @@ export function BstView({ nodes, onPickValue }: BstViewProps) {
                   x={node.x}
                   y={node.y + radius + 16}
                   textAnchor="middle"
-                  fontSize="10"
+                  fontSize="12"
                   fill="var(--color-ink-muted)"
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
                   letterSpacing="0.2"
                 >
-                  {node.id} · d:{depthById.get(node.id) ?? 0}
+                  d:{depthById.get(node.id) ?? 0}
                 </text>
 
                 {style.symbol !== "" ? (
@@ -225,7 +245,7 @@ export function BstView({ nodes, onPickValue }: BstViewProps) {
                       y={badgeY + 0.5}
                       textAnchor="middle"
                       dominantBaseline="middle"
-                      fontSize="9"
+                      fontSize="11"
                       fontWeight="700"
                       fill={style.symbolText}
                     >

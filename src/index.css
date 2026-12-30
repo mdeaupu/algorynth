@@ -143,6 +143,15 @@ html.dark {
     var(--ease-standard) infinite;
 }
 
+/* Cincin pulse versi SVG (BST): lingkaran terpisah karena ::after tidak ada di SVG. */
+.node-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  pointer-events: none;
+  animation: algorynth-node-pulse calc(var(--duration-base) * 8)
+    var(--ease-standard) infinite;
+}
+
 /* Node aktif: geser mekanis halus pada HTML.
    Diubah menjadi diam saat prefers-reduced-motion. */
 .node-active {
@@ -220,7 +229,8 @@ input[type="range"]:disabled::-moz-range-thumb {
   .node-active {
     transform: none !important;
   }
-  .node-pulse::after {
+  .node-pulse::after,
+  .node-pulse-ring {
     animation: none !important;
     opacity: 0;
   }

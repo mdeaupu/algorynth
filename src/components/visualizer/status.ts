@@ -25,7 +25,7 @@ export const STATUS_VISUAL: Readonly<Record<NodeStatus, StatusVisual>> = {
     boxClass:
       "border-2 border-primary bg-primary-soft text-primary ring-1 ring-primary/30 rounded-sm",
     badgeClass:
-      "rounded-sm bg-primary text-on-primary [font-variant:small-caps] text-[10px] font-bold",
+      "rounded-sm bg-primary text-on-primary [font-variant:small-caps] text-meta font-bold",
   },
   highlight: {
     label: "Highlight",
@@ -33,7 +33,7 @@ export const STATUS_VISUAL: Readonly<Record<NodeStatus, StatusVisual>> = {
     boxClass:
       "border-2 border-warning bg-warning-soft text-warning border-dashed rounded-sm",
     badgeClass:
-      "rounded-sm bg-warning text-on-warning [font-variant:small-caps] text-[10px] font-bold",
+      "rounded-sm bg-warning text-on-warning [font-variant:small-caps] text-meta font-bold",
   },
   found: {
     label: "Ditemukan",
@@ -41,7 +41,7 @@ export const STATUS_VISUAL: Readonly<Record<NodeStatus, StatusVisual>> = {
     boxClass:
       "border-2 border-success bg-success-soft text-success rounded-sm",
     badgeClass:
-      "rounded-sm bg-success text-on-success [font-variant:small-caps] text-[10px] font-bold",
+      "rounded-sm bg-success text-on-success [font-variant:small-caps] text-meta font-bold",
   },
   error: {
     label: "Error",
@@ -49,7 +49,7 @@ export const STATUS_VISUAL: Readonly<Record<NodeStatus, StatusVisual>> = {
     boxClass:
       "border-2 border-danger bg-danger-soft text-danger border-dotted rounded-sm",
     badgeClass:
-      "rounded-sm bg-danger text-on-danger [font-variant:small-caps] text-[10px] font-bold",
+      "rounded-sm bg-danger text-on-danger [font-variant:small-caps] text-meta font-bold",
   },
 } as const satisfies Readonly<Record<NodeStatus, StatusVisual>>;
 

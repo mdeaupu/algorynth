@@ -8,16 +8,16 @@ export interface LinkedListViewProps {
   readonly onPickValue?: (value: number) => void;
 }
 
-/* Panah pointer "next" antar node dengan marker tegas. */
+/* Panah pointer "next" antar node dengan goresan tipis. */
 function NextArrow({ index }: { readonly index: number }) {
   return (
     <svg
-      width="14"
+      width="24"
       height="14"
-      viewBox="0 0 14 14"
+      viewBox="0 0 24 14"
       fill="none"
       stroke="var(--color-border-strong)"
-      strokeWidth="1.5"
+      strokeWidth="1.25"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -26,16 +26,16 @@ function NextArrow({ index }: { readonly index: number }) {
       <defs>
         <marker
           id={`ll-arrow-${index}`}
-          markerWidth="8"
-          markerHeight="8"
-          refX="4"
-          refY="4"
+          markerWidth="6"
+          markerHeight="6"
+          refX="5"
+          refY="3"
           orient="auto-start-reverse"
         >
-          <path d="M0 0 L8 4 L0 8 Z" fill="var(--color-border-strong)" />
+          <path d="M0 0 L6 3 L0 6 Z" fill="var(--color-border-strong)" />
         </marker>
       </defs>
-      <line x1="3" y1="7" x2="11" y2="7" markerEnd={`url(#ll-arrow-${index})`} />
+      <line x1="3" y1="7" x2="19" y2="7" markerEnd={`url(#ll-arrow-${index})`} />
     </svg>
   );
 }
@@ -50,10 +50,10 @@ function EndTag({
   return (
     <span
       className={[
-        "inline-flex h-5 items-center rounded-sm border px-1.5 text-[10px] font-bold tracking-wide",
+        "inline-flex h-5 items-center rounded-sm border px-1.5 text-meta font-semibold leading-none tracking-wide",
         tone === "head"
-          ? "border-info bg-info-soft text-info"
-          : "border-success bg-success-soft text-success",
+          ? "border-primary bg-primary-soft text-primary"
+          : "border-border bg-surface-muted text-ink-muted",
       ].join(" ")}
     >
       {label}
@@ -65,7 +65,7 @@ export function LinkedListView({ nodes, onPickValue }: LinkedListViewProps) {
   const lastIndex = nodes.length - 1;
 
   return (
-    <div className="overflow-x-auto py-4">
+    <div className="py-4">
       <ul
         aria-label="Isi Singly Linked List dari head ke tail"
         className="inline-flex min-w-max items-center gap-1 px-4"
@@ -75,13 +75,15 @@ export function LinkedListView({ nodes, onPickValue }: LinkedListViewProps) {
           const isTail = index === lastIndex;
           const visual = getStatusVisual(node.status);
           const isActive = node.status === "active";
+          const isPulsing =
+            node.status === "active" || node.status === "highlight";
 
           return (
             <li key={node.id} className="flex items-center">
               <button
                 type="button"
                 tabIndex={0}
-                aria-label={`Pilih node ${node.id} bernilai ${node.value} (${visual.label}, posisi ${index + 1} dari ${nodes.length}) untuk diisi ke input nilai`}
+                aria-label={`Pilih node bernilai ${node.value} (${visual.label}, posisi ${index + 1} dari ${nodes.length}) untuk diisi ke input nilai`}
                 onClick={() => {
                   onPickValue?.(node.value);
                 }}
@@ -92,8 +94,10 @@ export function LinkedListView({ nodes, onPickValue }: LinkedListViewProps) {
                   }
                 }}
                 className={[
-                  "flex flex-col items-center gap-1.5 rounded node-transition",
-                  isActive ? "ring-2 ring-primary ring-offset-1 node-active" : "",
+                  "node-transition flex flex-col items-center gap-1.5 rounded",
+                  isActive
+                    ? "node-active ring-2 ring-primary ring-offset-1"
+                    : "",
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                 ].join(" ")}
               >
@@ -104,8 +108,9 @@ export function LinkedListView({ nodes, onPickValue }: LinkedListViewProps) {
 
                 <span
                   className={[
-                    "relative flex h-20 w-32 items-stretch",
+                    "relative flex h-20 w-32 items-stretch overflow-visible",
                     visual.boxClass,
+                    isPulsing ? "node-pulse" : "",
                   ].join(" ")}
                 >
                   <StatusBadge status={node.status} />
@@ -113,12 +118,12 @@ export function LinkedListView({ nodes, onPickValue }: LinkedListViewProps) {
                     <span className="font-mono text-lg font-bold leading-none tabular-nums text-ink">
                       {node.value}
                     </span>
-                    <span className="text-[10px] leading-none text-ink-muted font-mono tabular-nums">
-                      {node.id} · idx:{index}
+                    <span className="text-meta leading-none text-ink-muted font-mono tabular-nums">
+                      idx:{index}
                     </span>
                   </span>
                   <span
-                    className="flex w-9 flex-col items-center justify-center border-l-2 border-ink/20 text-[10px] font-semibold text-ink-muted"
+                    className="flex w-9 flex-col items-center justify-center border-l-2 border-ink/20 text-meta font-semibold text-ink-muted"
                     aria-hidden="true"
                   >
                     next
